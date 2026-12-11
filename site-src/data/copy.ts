@@ -22,6 +22,8 @@ type Copy = {
   cvShort: string;
   themeLabel: string;
   langLabel: string;
+  openMenu: string;
+  closeMenu: string;
   langSwitch: string;
   eyebrow: string;
   lede: string;
@@ -73,6 +75,8 @@ export const copy: Record<Locale, Copy> = {
     cvShort: 'CV',
     themeLabel: 'Switch theme',
     langLabel: 'التبديل إلى العربية',
+    openMenu: 'Open the section menu',
+    closeMenu: 'Close the section menu',
     langSwitch: 'العربية',
     eyebrow: 'Software engineer · Dakahlia, Egypt',
     lede: 'I build Laravel systems that businesses actually run on: invoicing, stock, orders and roles, with REST APIs for Flutter clients and the tests that keep the numbers right.',
@@ -200,6 +204,8 @@ export const copy: Record<Locale, Copy> = {
     cvShort: 'السيرة',
     themeLabel: 'تبديل الوضع',
     langLabel: 'Switch to English',
+    openMenu: 'فتح قائمة الأقسام',
+    closeMenu: 'إغلاق قائمة الأقسام',
     langSwitch: 'EN',
     eyebrow: 'مهندس برمجيات · الدقهلية، مصر',
     lede: 'أبني أنظمة Laravel تعمل عليها شركات فعلًا: فواتير ومخزون وطلبات وصلاحيات، مع واجهات REST لتطبيقات Flutter، والاختبارات التي تحفظ الأرقام.',

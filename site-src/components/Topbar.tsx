@@ -11,6 +11,7 @@ export default function Topbar({ lang }: { lang: Locale }) {
   const other: Locale = lang === 'ar' ? 'en' : 'ar';
   const pathname = usePathname() || '/';
   const [light, setLight] = useState(false);
+  const [menu, setMenu] = useState(false);
 
   const clean = stripLang(pathname);
   const href = (p: string) => `${base(lang)}${p}` || '/';
@@ -22,6 +23,24 @@ export default function Topbar({ lang }: { lang: Locale }) {
     { path: '/about/', label: t.nav.about },
     { path: '/contact/', label: t.nav.contact },
   ];
+
+  useEffect(() => {
+    setMenu(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenu(false);
+    };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [menu]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -79,6 +98,24 @@ export default function Topbar({ lang }: { lang: Locale }) {
         </nav>
 
         <div className="topbar-actions">
+          <button
+            className="icon-btn menu-btn"
+            type="button"
+            aria-label={menu ? t.closeMenu : t.openMenu}
+            aria-expanded={menu ? 'true' : 'false'}
+            aria-controls="site-menu"
+            onClick={() => setMenu((v) => !v)}
+          >
+            <svg className="i-grid" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+              <rect x="3.6" y="3.6" width="6.4" height="6.4" rx="1.6" />
+              <rect x="14" y="3.6" width="6.4" height="6.4" rx="1.6" />
+              <rect x="3.6" y="14" width="6.4" height="6.4" rx="1.6" />
+              <rect x="14" y="14" width="6.4" height="6.4" rx="1.6" />
+            </svg>
+            <svg className="i-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+              <path d="M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" />
+            </svg>
+          </button>
           <a className="icon-btn lang-toggle" href={otherHref} aria-label={t.langLabel} hrefLang={other} title={t.langLabel}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="8.6" />
@@ -107,6 +144,30 @@ export default function Topbar({ lang }: { lang: Locale }) {
             <span className="btn-label-sm">{t.cvShort}</span>
           </a>
         </div>
+      </div>
+
+      <div className={`menu-sheet${menu ? ' is-open' : ''}`} id="site-menu" hidden={!menu}>
+        <div className="menu-panel" role="dialog" aria-modal="true" aria-label={t.navLabel}>
+          <ul>
+            {items.map((item, i) => (
+              <li key={item.path}>
+                <a
+                  className="menu-link"
+                  href={href(item.path)}
+                  aria-current={isActive(item.path) ? 'page' : undefined}
+                  onClick={() => setMenu(false)}
+                >
+                  <span className="menu-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="menu-label">{item.label}</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 5.5l6.5 6.5L9 18.5" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <button className="menu-backdrop" type="button" aria-label={t.closeMenu} onClick={() => setMenu(false)} />
       </div>
     </header>
   );
