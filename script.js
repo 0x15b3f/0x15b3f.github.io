@@ -56,10 +56,15 @@
   items.forEach(function (el) { io.observe(el); });
 
   /* anything already in view on load gets its reveal immediately, staggered by its --d */
-  window.setTimeout(function () {
+  function revealInView() {
     items.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in');
     });
-  }, 60);
+  }
+
+  window.setTimeout(revealInView, 60);
+  /* belt and braces: if the observer never fires, nothing stays hidden */
+  window.setTimeout(revealInView, 1200);
+  window.addEventListener('load', revealInView);
 })();

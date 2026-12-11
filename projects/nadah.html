@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nadah — QR alerts for vehicles · Ismail Mohamed</title>
+<meta name="description" content="A QR sticker for a car, bike or truck: whoever needs the owner scans it and sends an alert without ever seeing the phone number. Laravel 12 API, Sanctum, Pest, Flutter.">
+<meta name="author" content="Ismail Mohamed">
+<link rel="canonical" href="https://0x15b3f.github.io/projects/nadah.html">
+<meta name="theme-color" content="#0a0d11" id="theme-color">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nadah — QR alerts for vehicles">
+<meta property="og:description" content="A QR sticker for a car, bike or truck: whoever needs the owner scans it and sends an alert without ever seeing the phone number. Laravel 12 API, Sanctum, Pest, Flutter.">
+<meta property="og:url" content="https://0x15b3f.github.io/projects/nadah.html">
+<meta property="og:image" content="https://0x15b3f.github.io/assets/shots/placeholder-none.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var saved = localStorage.getItem('theme');
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Ismail Mohamed, back to the home page">
+      <span class="brand-mark" aria-hidden="true">IM</span>
+      <span class="brand-text">Ismail Mohamed</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#stack">Stack</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="../assets/ismail-mohamed-cv.pdf" download="Ismail-Mohamed-CV.pdf">
+        <span class="btn-label">Download CV</span><span class="btn-label-sm">CV</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="p-hero">
+    <div class="wrap">
+      <a class="back reveal" href="../index.html#work">&larr; All work</a>
+      <p class="eyebrow reveal" style="--d:60ms">Project 03 · Product</p>
+      <h1 class="reveal" style="--d:120ms">Nadah <span class="project-alt">ندّه</span></h1>
+      <p class="lede reveal" style="--d:180ms">QR alerts for vehicles</p>
+      <ul class="chips reveal" style="--d:240ms"><li>Laravel 12</li><li>Sanctum</li><li>Pest</li><li>Flutter</li></ul>
+      <div class="cta reveal" style="--d:300ms"><a class="btn btn-primary" href="mailto:xrazerz.dev@gmail.com?subject=Nadah">Ask me about it</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap p-body">
+      <div class="prose">
+<p>Nadah is a QR sticker for a vehicle. Someone who needs the owner, because the tyre is flat, the lights are on or the car is blocking a gate, scans the sticker, picks a reason, and the owner gets the alert without their phone number ever being shown.</p>
+<p>The reply travels the other way: the visitor sees it in the browser, and on WhatsApp if they left a number. Stickers are ordered for cars, motorcycles, trucks, microbuses, buses and tuk-tuks.</p>
+<p>Behind it sits a Laravel 12 API with Sanctum tokens, a 14-table schema, and a Flutter app of ten Arabic screens. The scan, alert and reply flow is covered by 41 tests.</p>
+<h2>What is in it</h2>
+<ul class="p-list">
+<li>Owner phone number hidden by default, revealed only if the owner chooses</li>
+<li>Public scan page that works in a browser before the app is installed</li>
+<li>Reason list tuned to how people actually park in Egypt</li>
+<li>41 automated tests across the API</li>
+</ul>
+<div class="note"><strong>Not deployed right now.</strong> The demo instance on alwaysdata stopped answering (502 on 11 December 2026), so I have no screenshots to show. I would rather say that than draw a mockup and call it a screenshot.</div>
+</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>Ismail Mohamed &middot; 0x15b3f</span>
+    <span class="footer-note">Hand-written HTML and CSS. No framework, no build step.</span>
+    <a class="to-top" href="#main">Back to top</a>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
