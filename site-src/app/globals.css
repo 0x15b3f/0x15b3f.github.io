@@ -43,6 +43,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -659,11 +660,12 @@ ul { list-style: none; }
   object-position: 50% 18%;
 }
 
-/* soft accent wash behind the photo */
+/* soft accent wash behind the photo - no horizontal bleed, it used to push
+   the whole RTL page sideways on phones */
 .portrait::before {
   content: "";
   position: absolute;
-  inset: 12% -12% -8% -12%;
+  inset: 12% 0 -8% 0;
   background: radial-gradient(60% 60% at 50% 60%, var(--accent-soft), transparent 72%);
   z-index: -1;
   pointer-events: none;
@@ -1020,12 +1022,11 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
 
 /* ---------- language toggle ---------- */
 .lang-toggle {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
   color: var(--text);
-  min-width: 42px;
 }
 .lang-toggle:hover { color: var(--accent); }
 
@@ -1088,10 +1089,17 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
 [dir="rtl"] .nav { margin-left: 0.5rem; margin-right: auto; }
 [dir="rtl"] .stat { border-left: 0; border-right: 1px solid var(--line-soft); }
 [dir="rtl"] .stat:first-child { border-right: 0; padding-right: 0; }
-[dir="rtl"] .card-meta,
-[dir="rtl"] .contact-link { flex-direction: row-reverse; }
 
 /* Arabic display type needs more vertical room than the serif */
 [dir="rtl"] h1, [dir="rtl"] .page-head h1, [dir="rtl"] .p-hero h1 { line-height: 1.28; padding-block: 0.08em; }
 [dir="rtl"] .card-name { line-height: 1.35; }
 [dir="rtl"] .more-title { line-height: 1.35; }
+
+/* contact rows must never push their value past the viewport */
+.contact-value { min-width: 0; }
+[dir="rtl"] .contact-link { direction: rtl; }
+[dir="rtl"] .contact-value { text-align: start; unicode-bidi: plaintext; }
+@media (max-width: 480px) {
+  .contact-link { gap: 0.35rem; }
+  .contact-value { font-size: 0.9rem; }
+}
