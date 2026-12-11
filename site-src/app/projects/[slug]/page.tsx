@@ -89,10 +89,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </>
         ) : null}
 
-        <h2>Screens</h2>
+        <h2 id="screens">Screens</h2>
         <div className="gallery">
-          {project.shots.map((shot) => (
-            <figure key={shot.src} className={shot.wide ? 'wide' : undefined}>
+          {project.shots.map((shot, i) => (
+            <figure
+              key={shot.src}
+              id={`shot-${i + 1}`}
+              className={shot.wide ? 'wide' : undefined}
+            >
               <img
                 src={shot.src}
                 alt={shot.alt}

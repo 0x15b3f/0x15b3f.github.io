@@ -965,3 +965,6 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
 /* project pages: hero sits inside the wrap, so give it the same rhythm as a section */
 .p-hero .project-alt { font-size: 0.42em; color: var(--muted); vertical-align: middle; margin-left: 0.6rem; }
 .prose .note { margin-bottom: 2.5rem; }
+
+/* anchors: keep the target clear of the sticky bar */
+.gallery figure[id], .prose h2[id] { scroll-margin-top: 96px; }
