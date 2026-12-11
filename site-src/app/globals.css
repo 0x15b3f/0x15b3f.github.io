@@ -1,8 +1,8 @@
 /* ---------- tokens ---------- */
 :root {
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --display: var(--font-display-serif), Georgia, "Times New Roman", serif;
 
   --bg: #0a0d11;
   --bg-soft: #0f141b;
@@ -879,3 +879,89 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery .wide { grid-column: 1 / -1; }
 }
+
+/* ---------- work cards ---------- */
+.cards {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.card-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card-num { color: var(--accent); }
+
+.card-name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
+}
+
+.card-name .project-alt { margin-left: 0.4rem; font-size: 0.78em; color: var(--muted); }
+
+.card-sub { font-size: 0.92rem; line-height: 1.5; color: var(--body); }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card:hover .card-name { color: var(--accent); }
+}
+
+@media (min-width: 620px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}
+
+@media (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* project pages: hero sits inside the wrap, so give it the same rhythm as a section */
+.p-hero .project-alt { font-size: 0.42em; color: var(--muted); vertical-align: middle; margin-left: 0.6rem; }
+.prose .note { margin-bottom: 2.5rem; }
