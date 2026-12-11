@@ -1,0 +1,11 @@
+# Netlify: project pages win over the GitHub-Pages redirect stubs
+/projects/durra      /projects/durra/index.html   200!
+/projects/durra/     /projects/durra/index.html   200!
+/projects/nadah      /projects/nadah/index.html   200!
+/projects/nadah/     /projects/nadah/index.html   200!
+/projects/dawaa      /projects/dawaa/index.html   200!
+/projects/dawaa/     /projects/dawaa/index.html   200!
+/projects/tera      /projects/tera/index.html   200!
+/projects/tera/     /projects/tera/index.html   200!
+/projects/phpstorm-theme      /projects/phpstorm-theme/index.html   200!
+/projects/phpstorm-theme/     /projects/phpstorm-theme/index.html   200!
