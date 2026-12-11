@@ -1,17 +1,31 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { copy, base, type Locale } from '../data/copy';
 
-export default function Topbar() {
+const stripLang = (p: string) => (p.startsWith('/ar/') ? p.slice(3) : p === '/ar' ? '/' : p);
+
+export default function Topbar({ lang }: { lang: Locale }) {
+  const t = copy[lang];
+  const other: Locale = lang === 'ar' ? 'en' : 'ar';
+  const pathname = usePathname() || '/';
   const [light, setLight] = useState(false);
+
+  const clean = stripLang(pathname);
+  const href = (p: string) => `${base(lang)}${p}` || '/';
+  const otherHref = `${base(other)}${clean === '/' ? '/' : clean}` || '/';
+
+  const items = [
+    { path: '/services/', label: t.nav.services },
+    { path: '/work/', label: t.nav.work },
+    { path: '/about/', label: t.nav.about },
+    { path: '/contact/', label: t.nav.contact },
+  ];
 
   useEffect(() => {
     const root = document.documentElement;
-    const current = root.getAttribute('data-theme') === 'light';
-    setLight(current);
-    const meta = document.getElementById('theme-color');
-    if (meta) meta.setAttribute('content', current ? '#fbf9f5' : '#0a0d11');
-
+    setLight(root.getAttribute('data-theme') === 'light');
     const media = window.matchMedia('(prefers-color-scheme: light)');
     const follow = (event: MediaQueryListEvent) => {
       let saved: string | null = null;
@@ -44,67 +58,48 @@ export default function Topbar() {
     }
   }
 
+  const isActive = (p: string) => clean === p || (p !== '/' && clean.startsWith(p));
+
   return (
     <header className="topbar">
       <div className="wrap topbar-inner">
-        <a className="brand" href="/#top" aria-label="Ismail Mohamed, back to top">
+        <a className="brand" href={href('/')} aria-label={t.footer.name}>
           <span className="brand-mark" aria-hidden="true">
             IM
           </span>
-          <span className="brand-text">Ismail Mohamed</span>
+          <span className="brand-text">{t.footer.name.split('·')[0].trim()}</span>
         </a>
 
-        <nav className="nav" aria-label="Sections">
-          <a href="/#work">Work</a>
-          <a href="/#stack">Stack</a>
-          <a href="/#about">About</a>
-          <a href="/#contact">Contact</a>
+        <nav className="nav" aria-label={t.navLabel}>
+          {items.map((item) => (
+            <a key={item.path} href={href(item.path)} aria-current={isActive(item.path) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         <div className="topbar-actions">
+          <a className="icon-btn lang-toggle" href={otherHref} aria-label={t.langLabel} hrefLang={other} title={t.langLabel}>
+            {t.langSwitch}
+          </a>
           <button
             className="icon-btn theme-toggle"
             type="button"
-            aria-label="Switch theme"
+            aria-label={t.themeLabel}
             aria-pressed={light ? 'true' : 'false'}
             onClick={toggle}
           >
-            <svg
-              className="i-sun"
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-            >
+            <svg className="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
               <circle cx="12" cy="12" r="4.2" />
               <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
             </svg>
-            <svg
-              className="i-moon"
-              viewBox="0 0 24 24"
-              width="18"
-              height="18"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
+            <svg className="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" />
             </svg>
           </button>
-          <a
-            className="btn btn-primary btn-sm"
-            href="/assets/ismail-mohamed-cv.pdf"
-            download="Ismail-Mohamed-CV.pdf"
-          >
-            <span className="btn-label">Download CV</span>
-            <span className="btn-label-sm">CV</span>
+          <a className="btn btn-primary btn-sm" href="/assets/ismail-mohamed-cv.pdf" download="Ismail-Mohamed-CV.pdf">
+            <span className="btn-label">{t.cv}</span>
+            <span className="btn-label-sm">{t.cvShort}</span>
           </a>
         </div>
       </div>

@@ -1,13 +1,14 @@
-export default function Footer() {
+import { copy, base, type Locale } from '../data/copy';
+
+export default function Footer({ lang }: { lang: Locale }) {
+  const t = copy[lang];
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
-        <span>Ismail Mohamed · 0x15b3f</span>
-        <span className="footer-note">
-          Next.js and hand-written CSS, exported as static files.
-        </span>
-        <a className="to-top" href="#top">
-          Back to top
+        <span>{t.footer.name}</span>
+        <span className="footer-note">{t.footer.note}</span>
+        <a className="to-top" href={`${base(lang)}/#top`}>
+          {t.footer.top}
         </a>
       </div>
     </footer>

@@ -76,14 +76,16 @@ ul { list-style: none; }
 
 .skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: 1rem;
   top: 0;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
   background: var(--accent);
   color: var(--on-accent);
   padding: 0.6rem 1rem;
   z-index: 100;
 }
-.skip-link:focus { left: 1rem; top: 1rem; }
+.skip-link:focus { transform: translateY(0.6rem); }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -968,3 +970,128 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
 
 /* anchors: keep the target clear of the sticky bar */
 .gallery figure[id], .prose h2[id] { scroll-margin-top: 96px; }
+
+/* ---------- page heads ---------- */
+.page-head {
+  padding-block: clamp(2rem, 5vw, 3.2rem) clamp(1.2rem, 3vw, 1.8rem);
+  border-bottom: 1px solid var(--line-soft);
+}
+.page-head h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0.35rem 0 0.7rem;
+}
+.page-head .lede { max-width: 56ch; }
+.page-more { margin-top: 1.7rem; }
+.page-more a {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.page-more a:hover { border-bottom-color: var(--accent); }
+
+/* ---------- services ---------- */
+.service-list { display: grid; gap: 1.5rem; }
+.service {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.service:last-child { border-bottom: 0; }
+.service-num { font-family: var(--mono); font-size: 11px; color: var(--accent); padding-top: 0.5rem; }
+.service h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  margin: 0 0 0.55rem;
+}
+.service p { color: var(--body); line-height: 1.7; margin: 0 0 0.85rem; }
+.service .p-list { margin-bottom: 0; }
+.service-closing { max-width: 72ch; }
+.service-closing a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.service-closing a:hover { border-bottom-color: var(--accent); }
+
+/* ---------- language toggle ---------- */
+.lang-toggle {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--text);
+  min-width: 42px;
+}
+.lang-toggle:hover { color: var(--accent); }
+
+/* ---------- nav: active state + phone strip ---------- */
+.nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+@media (max-width: 760px) {
+  .topbar-inner { flex-wrap: wrap; }
+  .nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    margin: 0;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.55rem 0 0.2rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    flex: 0 0 auto;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+  .nav a[aria-current="page"] { border-color: var(--accent); }
+}
+
+/* ---------- Arabic ---------- */
+[dir="rtl"] body { font-family: var(--font-arabic), var(--sans); }
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .card-name,
+[dir="rtl"] .more-title,
+[dir="rtl"] .service h2,
+[dir="rtl"] .p-hero h1,
+[dir="rtl"] .page-head h1 {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .stackline,
+[dir="rtl"] .section-index,
+[dir="rtl"] .card-meta,
+[dir="rtl"] .contact-label,
+[dir="rtl"] .footer-note,
+[dir="rtl"] .gallery figcaption,
+[dir="rtl"] .back,
+[dir="rtl"] .more-note,
+[dir="rtl"] .page-more a {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+[dir="rtl"] .p-list li { padding-left: 0; padding-right: 1.1rem; }
+[dir="rtl"] .p-list li::before { left: auto; right: 0; }
+[dir="rtl"] .nav { margin-left: 0.5rem; margin-right: auto; }
+[dir="rtl"] .stat { border-left: 0; border-right: 1px solid var(--line-soft); }
+[dir="rtl"] .stat:first-child { border-right: 0; padding-right: 0; }
+[dir="rtl"] .card-meta,
+[dir="rtl"] .contact-link { flex-direction: row-reverse; }
+
+/* Arabic display type needs more vertical room than the serif */
+[dir="rtl"] h1, [dir="rtl"] .page-head h1, [dir="rtl"] .p-hero h1 { line-height: 1.28; padding-block: 0.08em; }
+[dir="rtl"] .card-name { line-height: 1.35; }
+[dir="rtl"] .more-title { line-height: 1.35; }
