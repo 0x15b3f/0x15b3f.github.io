@@ -429,6 +429,7 @@ ul { list-style: none; }
 
 .more-list li { display: grid; gap: 0.15rem; }
 
+.more-name,
 .more-list a {
   font-size: 0.95rem;
   font-weight: 600;
@@ -440,7 +441,17 @@ ul { list-style: none; }
 }
 .more-list a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
+.more-name { border-bottom-color: transparent; }
+
 .more-desc { font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+
+.more-note {
+  margin-top: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.more-note a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+.more-note a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* ---------- stack ---------- */
 .stack-grid {
