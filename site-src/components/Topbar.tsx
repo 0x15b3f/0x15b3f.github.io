@@ -91,7 +91,12 @@ export default function Topbar({ lang }: { lang: Locale }) {
 
         <nav className="nav" aria-label={t.navLabel}>
           {items.map((item) => (
-            <a key={item.path} href={href(item.path)} aria-current={isActive(item.path) ? 'page' : undefined}>
+            <a
+              key={item.path}
+              href={href(item.path)}
+              className={isActive(item.path) ? 'is-current' : undefined}
+              aria-current={isActive(item.path) ? 'page' : undefined}
+            >
               {item.label}
             </a>
           ))}
@@ -139,10 +144,6 @@ export default function Topbar({ lang }: { lang: Locale }) {
               <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" />
             </svg>
           </button>
-          <a className="btn btn-primary btn-sm" href="/assets/ismail-mohamed-cv.pdf" download="Ismail-Mohamed-CV.pdf">
-            <span className="btn-label">{t.cv}</span>
-            <span className="btn-label-sm">{t.cvShort}</span>
-          </a>
         </div>
       </div>
 
@@ -152,7 +153,7 @@ export default function Topbar({ lang }: { lang: Locale }) {
             {items.map((item, i) => (
               <li key={item.path}>
                 <a
-                  className="menu-link"
+                  className={isActive(item.path) ? 'menu-link is-current' : 'menu-link'}
                   href={href(item.path)}
                   aria-current={isActive(item.path) ? 'page' : undefined}
                   onClick={() => setMenu(false)}

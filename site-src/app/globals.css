@@ -1035,7 +1035,23 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
 .lang-toggle:hover { color: var(--accent); }
 
 /* ---------- nav: active state + phone strip ---------- */
-.nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+.nav a[aria-current="page"],
+.nav a.is-current {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+.nav a.is-current::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-start: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
 
 /* phones: the four links live behind one icon, not a pill strip */
 .menu-btn { display: none; }
@@ -1083,11 +1099,15 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
   background: var(--surface);
 }
 .menu-link:hover { border-color: var(--accent); }
+.menu-link.is-current,
 .menu-link[aria-current="page"] {
   border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
+  background: var(--accent);
+  color: #14100a;
+  font-weight: 700;
 }
+.menu-link.is-current .menu-num,
+.menu-link.is-current svg { color: #14100a; opacity: 0.85; }
 .menu-num {
   font-family: var(--mono);
   font-size: 11px;
@@ -1110,9 +1130,7 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
 @media (max-width: 760px) {
   .nav { display: none; }
   .topbar-actions { margin-left: auto; }
-  /* the menu icon takes the CV button's slot on phones; CV stays in the hero and on contact */
-  .menu-btn { display: grid; order: 3; }
-  .topbar-actions .btn-primary { display: none; }
+  .menu-btn { display: grid; }
   [dir="rtl"] .topbar-actions { margin-left: 0; margin-right: auto; }
 }
 
