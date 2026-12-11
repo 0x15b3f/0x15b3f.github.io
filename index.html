@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ismail Mohamed — Backend Developer, PHP &amp; Laravel</title>
-<meta name="description" content="Backend developer in PHP and Laravel. Business systems for invoicing, inventory and orders, REST APIs for Flutter clients, and the tests behind them.">
+<title>Ismail Mohamed — Software Engineer, PHP &amp; Laravel</title>
+<meta name="description" content="Software engineer working in PHP and Laravel. Business systems for invoicing, inventory and orders, REST APIs for Flutter clients, and the tests behind them.">
 <meta name="author" content="Ismail Mohamed">
 <link rel="canonical" href="https://0x15b3f.github.io/">
 <meta name="theme-color" content="#0a0d11" id="theme-color">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ismail Mohamed — Backend Developer">
+<meta property="og:title" content="Ismail Mohamed — Software Engineer">
 <meta property="og:description" content="Laravel systems for invoicing, inventory and orders. REST APIs, admin panels, tests and Flutter clients.">
 <meta property="og:url" content="https://0x15b3f.github.io/">
 <meta property="og:image" content="https://0x15b3f.github.io/me.png">
@@ -17,10 +17,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/ismail-800.jpg" imagesrcset="assets/ismail-400.jpg 400w, assets/ismail-800.jpg 800w" imagesizes="(min-width: 1000px) 400px, (min-width: 760px) 34vw, 70vw">
 <link rel="stylesheet" href="styles.css">
 <script>
   (function () {
+    document.documentElement.classList.add('js');
     try {
       var saved = localStorage.getItem('theme');
       var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
@@ -33,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Ismail Mohamed",
-  "jobTitle": "Backend Developer",
+  "jobTitle": "Software Engineer",
   "url": "https://0x15b3f.github.io/",
   "email": "mailto:xrazerz.dev@gmail.com",
   "sameAs": ["https://github.com/0x15b3f", "https://facebook.com/0x15b3f"],
@@ -75,11 +77,11 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Backend developer · Dakahlia, Egypt</p>
-        <h1>Ismail Mohamed</h1>
-        <p class="lede">I build Laravel systems that businesses actually run on: invoicing, stock, orders and roles, with REST APIs for Flutter clients and the tests that keep the numbers right.</p>
-        <p class="stackline">PHP · Laravel 12 · Livewire · MySQL · REST APIs · Flutter</p>
-        <div class="cta">
+        <p class="eyebrow reveal" style="--d:60ms">Software engineer · Dakahlia, Egypt</p>
+        <h1 class="reveal" style="--d:120ms">Ismail Mohamed</h1>
+        <p class="lede reveal" style="--d:200ms">I build Laravel systems that businesses actually run on: invoicing, stock, orders and roles, with REST APIs for Flutter clients and the tests that keep the numbers right.</p>
+        <p class="stackline reveal" style="--d:260ms">PHP · Laravel 12 · Livewire · MySQL · REST APIs · Flutter</p>
+        <div class="cta reveal" style="--d:320ms">
           <a class="btn btn-primary" href="assets/ismail-mohamed-cv.pdf" download="Ismail-Mohamed-CV.pdf">
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
             Download CV
@@ -89,26 +91,46 @@
         </div>
       </div>
 
-      <figure class="portrait">
+      <figure class="portrait reveal" style="--d:260ms">
         <div class="portrait-frame">
-          <img class="portrait-img portrait-dark" src="me.png" width="840" height="920" alt="Portrait of Ismail Mohamed rendered as ASCII art">
-          <img class="portrait-img portrait-light" src="me-light.png" width="840" height="920" alt="Portrait of Ismail Mohamed rendered as ASCII art">
+          <img src="assets/ismail-800.jpg"
+               srcset="assets/ismail-400.jpg 400w, assets/ismail-800.jpg 800w"
+               sizes="(min-width: 1000px) 400px, (min-width: 760px) 34vw, (min-width: 420px) 70vw, 82vw"
+               width="800" height="1000" fetchpriority="high" decoding="async"
+               alt="Ismail Mohamed, black and white portrait with arms crossed">
         </div>
-        <figcaption>0x15b3f · ASCII self-portrait</figcaption>
+        <figcaption><span class="dot" aria-hidden="true"></span>Open to backend work</figcaption>
       </figure>
+    </div>
+
+    <div class="wrap">
+      <div class="stats reveal" style="--d:420ms">
+        <div class="stat">
+          <span class="stat-num">2022</span>
+          <span class="stat-label">writing PHP and Laravel for real users, not demos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">109</span>
+          <span class="stat-label">automated tests across the five systems below</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">450+</span>
+          <span class="stat-label">listings live on the Tera directory</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="work">
     <div class="wrap">
-      <header class="section-head">
+      <header class="section-head reveal">
         <h2><span class="section-index">01</span> Selected work</h2>
         <p class="section-note">Five systems I designed and built. Client work stays private, so the links are the ones that can be opened.</p>
       </header>
 
       <div class="projects">
 
-        <article class="project">
+        <article class="project reveal">
           <div class="project-meta">
             <span class="project-num">01</span>
             <span class="project-kind">Client work</span>
@@ -123,7 +145,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <div class="project-meta">
             <span class="project-num">02</span>
             <span class="project-kind">Live product</span>
@@ -142,7 +164,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <div class="project-meta">
             <span class="project-num">03</span>
             <span class="project-kind">Product</span>
@@ -157,7 +179,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <div class="project-meta">
             <span class="project-num">04</span>
             <span class="project-kind">Client work</span>
@@ -172,7 +194,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project reveal">
           <div class="project-meta">
             <span class="project-num">05</span>
             <span class="project-kind">Published</span>
@@ -192,7 +214,7 @@
 
       </div>
 
-      <div class="more">
+      <div class="more reveal">
         <h3 class="more-title">More work</h3>
         <ul class="more-list">
           <li>
@@ -223,43 +245,43 @@
 
   <section class="section" id="stack">
     <div class="wrap">
-      <header class="section-head">
+      <header class="section-head reveal">
         <h2><span class="section-index">02</span> Stack</h2>
         <p class="section-note">What I reach for, in the order I reach for it.</p>
       </header>
 
       <div class="stack-grid">
-        <div class="stack-group">
+        <div class="stack-group reveal">
           <h3>Backend</h3>
           <ul class="chips">
             <li>PHP</li><li>Laravel 12</li><li>Livewire</li><li>Eloquent</li><li>Blade</li><li>REST APIs</li><li>Sanctum</li><li>Role-based access</li>
           </ul>
         </div>
-        <div class="stack-group">
+        <div class="stack-group reveal">
           <h3>Data</h3>
           <ul class="chips">
             <li>MySQL</li><li>SQLite</li><li>Schema design</li><li>Migrations</li><li>Seeders</li><li>Query tuning</li>
           </ul>
         </div>
-        <div class="stack-group">
+        <div class="stack-group reveal">
           <h3>Frontend &amp; mobile</h3>
           <ul class="chips">
             <li>JavaScript</li><li>TypeScript</li><li>Tailwind CSS</li><li>React</li><li>Flutter</li><li>Dart</li><li>Firebase Cloud Messaging</li>
           </ul>
         </div>
-        <div class="stack-group">
+        <div class="stack-group reveal">
           <h3>Testing &amp; security</h3>
           <ul class="chips">
             <li>Pest</li><li>PHPUnit</li><li>OWASP Top 10 review</li><li>Validation</li><li>Auth &amp; permissions</li>
           </ul>
         </div>
-        <div class="stack-group">
+        <div class="stack-group reveal">
           <h3>Tools</h3>
           <ul class="chips">
             <li>Git</li><li>GitHub</li><li>Docker</li><li>Postman</li><li>Composer</li><li>npm</li><li>Deployment</li>
           </ul>
         </div>
-        <div class="stack-group">
+        <div class="stack-group reveal">
           <h3>Also writes</h3>
           <ul class="chips">
             <li>Python</li><li>C++</li><li>SQL</li><li>HTML</li><li>CSS</li>
@@ -274,7 +296,7 @@
       <header class="section-head section-head-inline">
         <h2><span class="section-index">03</span> About</h2>
       </header>
-      <div class="about-copy">
+      <div class="about-copy reveal">
         <p>I work in PHP and Laravel, mostly on business software where the rules matter: invoices that have to add up, stock that has to balance, roles that must not leak. Since 2022 I've taken projects from schema to deployment: database design, API, admin panel, tests, security review. When the job needs a phone app, I build the Flutter client too.</p>
         <p>I also teach programming and artificial intelligence to preparatory and secondary students at iWeb, which is the fastest way to find out whether you really understand something. When there's a contest worth entering, I enter it.</p>
         <dl class="facts">
@@ -289,11 +311,15 @@
 
   <section class="section section-contact" id="contact">
     <div class="wrap contact-inner">
-      <div>
+      <div class="reveal">
         <h2><span class="section-index">04</span> Get in touch</h2>
         <p class="contact-lede">Open to backend work: a Laravel build from scratch, an API for a mobile app, or taking an existing system the rest of the way. Email is the fastest way to reach me.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:xrazerz.dev@gmail.com">Email me</a>
+          <a class="btn" href="assets/ismail-mohamed-cv.pdf" download="Ismail-Mohamed-CV.pdf">Download CV</a>
+        </div>
       </div>
-      <div class="contact-links">
+      <div class="contact-links reveal" style="--d:80ms">
         <a class="contact-link" href="mailto:xrazerz.dev@gmail.com">
           <span class="contact-label">Email</span>
           <span class="contact-value">xrazerz.dev@gmail.com</span>
@@ -320,6 +346,7 @@
   <div class="wrap footer-inner">
     <span>Ismail Mohamed · 0x15b3f</span>
     <span class="footer-note">Hand-written HTML and CSS. No framework, no build step.</span>
+    <a class="to-top" href="#top">Back to top</a>
   </div>
 </footer>
 

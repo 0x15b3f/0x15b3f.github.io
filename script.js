@@ -30,3 +30,36 @@
     else if (media.addListener) media.addListener(follow);
   }
 })();
+
+/* scroll reveals: only elements that are actually offscreen start hidden */
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!items.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+
+  items.forEach(function (el) { io.observe(el); });
+
+  /* anything already in view on load gets its reveal immediately, staggered by its --d */
+  window.setTimeout(function () {
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in');
+    });
+  }, 60);
+})();
