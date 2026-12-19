@@ -1,0 +1,26 @@
+name: Retire old site export
+on:
+  push:
+    paths:
+      - '.github/workflows/retire-old-export.yml'
+permissions:
+  contents: write
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove old exported site, keep the redirect pages
+        run: |
+          set -e
+          shopt -s nullglob
+          for d in _next assets 404 about ar contact projects services work; do
+            if [ -d "$d" ]; then git rm -r -q "$d"; fi
+          done
+          for f in *.html; do
+            case "$f" in index.html|404.html) ;; *) git rm -q "$f" ;; esac
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Retire old site export so old URLs redirect to 0x15b3f.vercel.app"
+          git push
