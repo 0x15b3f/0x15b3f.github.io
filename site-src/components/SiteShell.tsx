@@ -75,8 +75,8 @@ export function metadataFor(lang: Locale, page?: { path: string; title: string; 
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0a0d11' },
-    { media: '(prefers-color-scheme: light)', color: '#fbf9f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0a12' },
+    { media: '(prefers-color-scheme: light)', color: '#f9f7ff' },
   ],
   width: 'device-width',
   initialScale: 1,

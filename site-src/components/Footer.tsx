@@ -1,6 +1,6 @@
 import { copy, base, type Locale } from '../data/copy';
 
-export default function Footer({ lang }: { lang: Locale }) {
+export default function Footer({ lang = 'en' }: { lang?: Locale }) {
   const t = copy[lang];
   return (
     <footer className="footer">

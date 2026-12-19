@@ -3,10 +3,11 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { copy, base, type Locale } from '../data/copy';
+import EyeMark from './EyeMark';
 
 const stripLang = (p: string) => (p.startsWith('/ar/') ? p.slice(3) : p === '/ar' ? '/' : p);
 
-export default function Topbar({ lang }: { lang: Locale }) {
+export default function Topbar({ lang = 'en' }: { lang?: Locale }) {
   const t = copy[lang];
   const other: Locale = lang === 'ar' ? 'en' : 'ar';
   const pathname = usePathname() || '/';
@@ -68,7 +69,7 @@ export default function Topbar({ lang }: { lang: Locale }) {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     const meta = document.getElementById('theme-color');
-    if (meta) meta.setAttribute('content', next === 'light' ? '#fbf9f5' : '#0a0d11');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#f9f7ff' : '#0b0a12');
     setLight(next === 'light');
     try {
       localStorage.setItem('theme', next);
@@ -83,8 +84,8 @@ export default function Topbar({ lang }: { lang: Locale }) {
     <header className="topbar">
       <div className="wrap topbar-inner">
         <a className="brand" href={href('/')} aria-label={t.footer.name}>
-          <span className="brand-mark" aria-hidden="true">
-            IM
+          <span className="brand-mark is-logo" aria-hidden="true">
+            <EyeMark tile />
           </span>
           <span className="brand-text">{t.footer.name.split('·')[0].trim()}</span>
         </a>
