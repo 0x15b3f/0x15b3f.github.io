@@ -39,7 +39,13 @@ export const metadata: Metadata = {
     'Software engineer working in PHP and Laravel. Business systems for invoicing, inventory and orders, REST APIs for Flutter clients, and the tests behind them.',
   authors: [{ name: 'Ismail Mohamed' }],
   alternates: { canonical: '/' },
-  icons: { icon: '/assets/favicon.svg' },
+  icons: {
+    icon: [
+      { url: '/assets/favicon.svg', type: 'image/svg+xml' },
+      { url: '/assets/apple-touch-icon-180.png', sizes: '180x180', type: 'image/png' },
+    ],
+    apple: '/assets/apple-touch-icon-180.png',
+  },
   openGraph: {
     type: 'website',
     url: SITE,
@@ -59,8 +65,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0a0d11' },
-    { media: '(prefers-color-scheme: light)', color: '#fbf9f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0a12' },
+    { media: '(prefers-color-scheme: light)', color: '#f9f7ff' },
   ],
   width: 'device-width',
   initialScale: 1,

@@ -175,7 +175,9 @@ export default function Home() {
           </header>
 
           <div className="cards">
-            {projects.map((project, i) => (
+            {projects.map((project, i) => {
+              const c = project.copy.en;
+              return (
               <a
                 className="card reveal"
                 key={project.slug}
@@ -185,7 +187,7 @@ export default function Home() {
                 <span className="card-media">
                   <img
                     src={project.card}
-                    alt={project.cardAlt}
+                    alt={c.cardAlt}
                     width={1400}
                     height={875}
                     decoding="async"
@@ -194,16 +196,17 @@ export default function Home() {
                 <span className="card-body">
                   <span className="card-meta">
                     <span className="card-num">{project.num}</span>
-                    <span className="card-kind">{project.kicker}</span>
+                    <span className="card-kind">{c.kicker}</span>
                   </span>
                   <span className="card-name">
-                    {project.title}
-                    {project.alt ? <span className="project-alt">{project.alt}</span> : null}
+                    {c.title}
+                    {c.alt ? <span className="project-alt">{c.alt}</span> : null}
                   </span>
-                  <span className="card-sub">{project.sub}</span>
+                  <span className="card-sub">{c.sub}</span>
                 </span>
               </a>
-            ))}
+              );
+            })}
           </div>
 
           <div className="more reveal">
