@@ -28,6 +28,7 @@
 - 🔭 Backend developer focused on **PHP, Laravel and JavaScript**
 - 🚀 My projects are in my [repositories](https://github.com/0x15b3f?tab=repositories)
 - 💬 Ask me about **PHP, Laravel, JavaScript**
+- 🔗 Connect on [LinkedIn](https://www.linkedin.com/in/0x15b3f)
 - 📫 Reach me: **0x15b3f@gmail.com**
 - 📄 Experience 6 years in freelance and full-time works
 
@@ -87,6 +88,7 @@
 
 <a href="mailto:0x15b3f@gmail.com"><img src="https://img.shields.io/badge/Email-0x15b3f@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 <a href="https://github.com/0x15b3f"><img src="https://img.shields.io/badge/GitHub-0x15b3f-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://www.linkedin.com/in/0x15b3f"><img src="https://img.shields.io/badge/LinkedIn-ismail--mohamed-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="https://wa.me/201016283173"><img src="https://img.shields.io/badge/WhatsApp-+201016283173-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/></a>
 
 </div>
