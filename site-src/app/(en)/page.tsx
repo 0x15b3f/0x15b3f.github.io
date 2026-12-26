@@ -1,6 +1,6 @@
-import { projects } from '../data/projects';
-import EyeMark from '../components/EyeMark';
-import Loader from '../components/Loader';
+import { projects } from '../../data/projects';
+import EyeMark from '../../components/EyeMark';
+import Loader from '../../components/Loader';
 
 const EMAIL = '0x15b3f@gmail.com';
 const WHATSAPP =

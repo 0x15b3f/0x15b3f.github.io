@@ -99,23 +99,14 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
   };
 
   return (
-    <html
-      lang={t.htmlLang}
-      dir={dir(lang)}
-      data-theme="dark"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${cairo.variable}`}
-    >
-      <body>
-        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
-        <a className="skip-link" href="#main">
-          {t.skip}
-        </a>
-        <Topbar lang={lang} />
-        <main id="main">{children}</main>
-        <Footer lang={lang} />
-        <Reveal />
-      </body>
-    </html>
+    <>
+      <a className="skip-link" href="#main">
+        {t.skip}
+      </a>
+      <Topbar lang={lang} />
+      <main id="main">{children}</main>
+      <Footer lang={lang} />
+      <Reveal />
+    </>
   );
 }

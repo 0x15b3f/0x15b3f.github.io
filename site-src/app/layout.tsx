@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Cairo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import Topbar from '../components/Topbar';
-import Footer from '../components/Footer';
-import Reveal from '../components/Reveal';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -17,6 +14,13 @@ const instrumentSerif = Instrument_Serif({
   weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-display-serif',
+  display: 'swap',
+});
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-arabic',
   display: 'swap',
 });
 
@@ -73,6 +77,8 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
+const langBoot = `(function(){try{var ar=location.pathname==='/ar'||location.pathname.indexOf('/ar/')===0;var r=document.documentElement;if(ar){r.setAttribute('lang','ar');r.setAttribute('dir','rtl');}else{r.setAttribute('lang','en');r.setAttribute('dir','ltr');}}catch(e){}})();`;
+
 const themeBoot = `(function(){var r=document.documentElement;r.classList.add('js');try{var s=localStorage.getItem('theme');var p=window.matchMedia('(prefers-color-scheme: light)').matches;r.setAttribute('data-theme',s||(p?'light':'dark'));}catch(e){}})();`;
 
 const personJsonLd = {
@@ -91,21 +97,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-theme="dark"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${cairo.variable}`}
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: langBoot }} />
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <Topbar />
-        <main id="main">{children}</main>
-        <Footer />
-        <Reveal />
+        {children}
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { bySlug, projects } from '../../../data/projects';
+import { bySlug, projects } from '../../../../data/projects';
 
 type Params = { slug: string };
 
