@@ -1,4 +1,5 @@
 import { projects } from '../data/projects';
+import EyeMark from '../components/EyeMark';
 
 const EMAIL = '0x15b3f@gmail.com';
 const WHATSAPP =
@@ -125,6 +126,23 @@ export default function Home() {
           </div>
 
           <figure className="portrait reveal" style={{ '--d': '260ms' } as React.CSSProperties}>
+            <div className="portrait-stage">
+            <svg className="portrait-gear" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <g className="portrait-gear-spin">
+                <circle cx="200" cy="200" r="186" />
+                <circle cx="200" cy="200" r="150" />
+                <circle cx="200" cy="200" r="96" />
+                {Array.from({ length: 60 }).map((_, i) => (
+                  <rect key={i} x="197.5" y="6" width="5" height="20" rx="2.5" transform={`rotate(${(360 / 60) * i} 200 200)`} />
+                ))}
+                {Array.from({ length: 36 }).map((_, i) => (
+                  <circle key={i} cx="200" cy="56" r="2.4" transform={`rotate(${(360 / 36) * i} 200 200)`} />
+                ))}
+              </g>
+            </svg>
+            <span className="portrait-mark" aria-hidden="true">
+              <EyeMark />
+            </span>
             <div className="portrait-frame">
               <img
                 src="/assets/ismail-800.jpg"
@@ -136,6 +154,7 @@ export default function Home() {
                 decoding="async"
                 alt="Ismail Mohamed, black and white portrait with arms crossed"
               />
+            </div>
             </div>
             <figcaption>
               <span className="dot" aria-hidden="true" />

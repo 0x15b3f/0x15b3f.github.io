@@ -338,7 +338,7 @@ ul { list-style: none; }
 .portrait-img { display: block; width: 100%; }
 
 .portrait figcaption {
-  margin-top: 0.8rem;
+  margin-top: 2.4rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1330,3 +1330,37 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
     box-shadow: 0 14px 30px -12px rgba(114, 87, 255, 0.65);
   }
 }
+
+/* rotating gear behind the portrait, logo fixed inside it */
+.portrait-stage { position: relative; display: grid; place-items: center; }
+.portrait-gear {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 148%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  color: var(--muted, #8b87a3);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+.portrait-gear circle, .portrait-gear rect { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.portrait-gear circle[r="2.4"] { fill: currentColor; stroke: none; }
+.portrait-gear-spin { transform-origin: 200px 200px; animation: gear-spin 60s linear infinite; }
+.portrait-frame { position: relative; z-index: 1; }
+.portrait-mark {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -132%);
+  width: 40px;
+  height: 46px;
+  color: var(--accent, #7257FF);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.portrait-mark svg { width: 100%; height: 100%; }
+@keyframes gear-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .portrait-gear-spin { animation: none; } }
