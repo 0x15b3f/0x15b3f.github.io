@@ -1,4 +1,5 @@
 import { copy, base, type Locale } from '../data/copy';
+import Orbits from './Orbits';
 import EyeMark from './EyeMark';
 
 export default function Hero({ lang }: { lang: Locale }) {
@@ -40,39 +41,23 @@ export default function Hero({ lang }: { lang: Locale }) {
         <figure className="portrait reveal" style={{ '--d': '260ms' } as React.CSSProperties}>
           <div className="portrait-stage">
           <svg className="portrait-gear" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-            <g className="portrait-gear-spin">
-              <circle cx="200" cy="200" r="176" className="g-ring g-ring-1" />
-              <circle cx="200" cy="200" r="138" className="g-ring g-ring-2" />
-              <circle cx="200" cy="200" r="100" className="g-ring g-ring-3" />
-              {Array.from({ length: 36 }).map((_, i) => (
-                <rect
-                  key={`t${i}`}
-                  x="194"
-                  y="0"
-                  width="13"
-                  height="34"
-                  rx="3"
-                  className="g-tooth"
-                  transform={`rotate(${(360 / 36) * i} 200 200)`}
-                />
-              ))}
-              {Array.from({ length: 18 }).map((_, i) => (
-                <circle
-                  key={`d${i}`}
-                  cx="200"
-                  cy="58"
-                  r="3.4"
-                  className="g-dot"
-                  transform={`rotate(${(360 / 18) * i} 200 200)`}
-                />
-              ))}
-            </g>
-          </svg>
-          <span className="portrait-mark" aria-hidden="true">
-            <EyeMark />
-          </span>
-          <div className="portrait-frame">
-
+              <g className="portrait-gear-spin">
+                <circle cx="200" cy="200" r="176" className="g-ring g-ring-1" />
+                <circle cx="200" cy="200" r="138" className="g-ring g-ring-2" />
+                <circle cx="200" cy="200" r="100" className="g-ring g-ring-3" />
+                {Array.from({ length: 36 }).map((_, i) => (
+                  <rect key={`t${i}`} x="194" y="0" width="13" height="34" rx="3" className="g-tooth" transform={`rotate(${(360 / 36) * i} 200 200)`} />
+                ))}
+                {Array.from({ length: 18 }).map((_, i) => (
+                  <circle key={`d${i}`} cx="200" cy="58" r="3.4" className="g-dot" transform={`rotate(${(360 / 18) * i} 200 200)`} />
+                ))}
+              </g>
+            </svg>
+            <span className="portrait-mark" aria-hidden="true">
+              <EyeMark />
+            </span>
+            <div className="portrait-frame">
+            <Orbits />
             <img
               src="/assets/ismail-800.jpg"
               srcSet="/assets/ismail-400.jpg 400w, /assets/ismail-800.jpg 800w"
@@ -84,11 +69,11 @@ export default function Hero({ lang }: { lang: Locale }) {
               alt={t.portraitAlt}
             />
           </div>
-          </div>
           <figcaption>
             <span className="dot" aria-hidden="true" />
             {t.portraitNote}
           </figcaption>
+        </div>
         </figure>
       </div>
 

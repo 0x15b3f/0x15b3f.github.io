@@ -91,7 +91,7 @@ export const copy: Record<Locale, Copy> = {
     ],
     work: {
       title: 'Selected work',
-      note: 'Five systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
+      note: 'Six systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
       cardLabel: 'Open the project page for',
     },
     moreWork: {
@@ -215,12 +215,12 @@ export const copy: Record<Locale, Copy> = {
     portraitNote: 'متاح للعمل في تطوير الأنظمة',
     stats: [
       { num: '2022', label: 'أكتب PHP و Laravel لمستخدمين حقيقيين، لا لعروض تجريبية' },
-      { num: '109', label: 'اختبارًا آليًا على الأنظمة الخمسة بالأسفل' },
+      { num: '109', label: 'اختبارًا آليًا على الأنظمة الستة بالأسفل' },
       { num: '450+', label: 'خدمة منشورة على دليل تيره' },
     ],
     work: {
       title: 'أعمال مختارة',
-      note: 'خمسة أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
+      note: 'ستة أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
       cardLabel: 'افتح صفحة مشروع',
     },
     moreWork: {
