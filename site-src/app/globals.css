@@ -128,3 +128,11 @@
   .portrait-stage .orbits { inset: -14% -9%; }
   .portrait figcaption { margin-top: 3.6rem; }
 }
+
+/* keep the lower badges inside the portrait area, clear of the stats row */
+.portrait-stage .orbits { inset: -15% -17% -4% -17%; }
+.stats { margin-top: clamp(3rem, 5.5vw, 4.4rem); }
+@media (max-width: 760px) {
+  .portrait-stage .orbits { inset: -12% -9% -3% -9%; }
+  .stats { margin-top: 2.6rem; }
+}
