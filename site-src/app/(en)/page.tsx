@@ -104,7 +104,6 @@ export default function Home() {
               <EyeMark />
             </span>
             <div className="portrait-frame">
-              <Orbits />
               <img
                 src="/assets/ismail-800.jpg"
                 srcSet="/assets/ismail-400.jpg 400w, /assets/ismail-800.jpg 800w"
@@ -116,6 +115,7 @@ export default function Home() {
                 alt="Ismail Mohamed, black and white portrait with arms crossed"
               />
             </div>
+            <Orbits />
             <figcaption>
               <span className="dot" aria-hidden="true" />
               Open to backend work

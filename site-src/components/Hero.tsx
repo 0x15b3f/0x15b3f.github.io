@@ -57,7 +57,6 @@ export default function Hero({ lang }: { lang: Locale }) {
               <EyeMark />
             </span>
             <div className="portrait-frame">
-            <Orbits />
             <img
               src="/assets/ismail-800.jpg"
               srcSet="/assets/ismail-400.jpg 400w, /assets/ismail-800.jpg 800w"
@@ -69,6 +68,7 @@ export default function Hero({ lang }: { lang: Locale }) {
               alt={t.portraitAlt}
             />
           </div>
+          <Orbits />
           <figcaption>
             <span className="dot" aria-hidden="true" />
             {t.portraitNote}

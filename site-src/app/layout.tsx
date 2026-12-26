@@ -35,10 +35,7 @@ const SITE = 'https://0x15b3f.github.io';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: {
-    default: 'Ismail Mohamed — Software Engineer, PHP & Laravel',
-    template: '%s — Ismail Mohamed',
-  },
+  title: 'Ismail Mohamed — Software Engineer, PHP & Laravel',
   description:
     'Software engineer working in PHP and Laravel. Business systems for invoicing, inventory and orders, REST APIs for Flutter clients, and the tests behind them.',
   authors: [{ name: 'Ismail Mohamed' }],
