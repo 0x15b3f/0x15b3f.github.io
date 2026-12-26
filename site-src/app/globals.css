@@ -136,3 +136,15 @@
   .portrait-stage .orbits { inset: -12% -9% -3% -9%; }
   .stats { margin-top: 2.6rem; }
 }
+
+/* restore the ring distribution around the frame; lift only the bottom (Node) badge */
+.portrait-stage .orbits { inset: -21% -17%; }
+.arc > .orbit-badge:nth-child(3) { top: 80% !important; }
+@media (max-width: 760px) {
+  .portrait-stage .orbits { inset: -14% -9%; }
+  .arc > .orbit-badge:nth-child(3) { top: 82% !important; }
+}
+
+/* nudge the left-side badges fully clear of the frame edge */
+.arc > .orbit-badge:nth-child(1) { left: 8% !important; }
+.arc > .orbit-badge:nth-child(6) { left: 44% !important; top: 76% !important; }
