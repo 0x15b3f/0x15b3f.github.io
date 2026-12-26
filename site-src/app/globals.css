@@ -148,3 +148,40 @@
 /* nudge the left-side badges fully clear of the frame edge */
 .arc > .orbit-badge:nth-child(1) { left: 8% !important; }
 .arc > .orbit-badge:nth-child(6) { left: 44% !important; top: 76% !important; }
+
+/* the portrait sits exactly at the gear's centre */
+.portrait-media { position: relative; display: grid; place-items: center; width: 100%; }
+.portrait-stage { display: flex; flex-direction: column; align-items: center; }
+
+/* badge ring around the media box (gear-centred) */
+.portrait-media .orbits { inset: -30% -18%; }
+.arc > .orbit-badge:nth-child(3) { top: 86% !important; }
+.arc > .orbit-badge:nth-child(6) { top: 84% !important; left: 40% !important; }
+@media (max-width: 760px) {
+  .portrait-media .orbits { inset: -20% -10%; }
+  .arc > .orbit-badge:nth-child(3) { top: 88% !important; }
+  .arc > .orbit-badge:nth-child(6) { top: 86% !important; left: 40% !important; }
+}
+
+/* push the bottom badges clear of the frame */
+.portrait-media .orbits { inset: -34% -18%; }
+.arc > .orbit-badge:nth-child(2) { top: 88% !important; }
+.arc > .orbit-badge:nth-child(3) { top: 92% !important; }
+.arc > .orbit-badge:nth-child(4) { top: 88% !important; }
+.arc > .orbit-badge:nth-child(6) { top: 90% !important; left: 40% !important; }
+@media (max-width: 760px) {
+  .portrait-media .orbits { inset: -22% -10%; }
+  .arc > .orbit-badge:nth-child(2) { top: 88% !important; }
+  .arc > .orbit-badge:nth-child(3) { top: 92% !important; }
+  .arc > .orbit-badge:nth-child(4) { top: 88% !important; }
+  .arc > .orbit-badge:nth-child(6) { top: 90% !important; }
+}
+
+/* final pass: side badges fully outside the photo frame, Next badge off the bottom-right corner */
+.arc > .orbit-badge:nth-child(1) { left: 5% !important; }
+.arc > .orbit-badge:nth-child(5) { left: 95% !important; }
+@media (max-width: 760px) {
+  .arc > .orbit-badge:nth-child(1) { left: 5% !important; }
+  .arc > .orbit-badge:nth-child(5) { left: 95% !important; }
+  .arc > .orbit-badge:nth-child(4) { left: 80% !important; top: 94% !important; }
+}

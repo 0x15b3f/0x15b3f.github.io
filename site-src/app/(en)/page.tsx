@@ -87,6 +87,7 @@ export default function Home() {
 
           <figure className="portrait reveal" style={{ '--d': '260ms' } as React.CSSProperties}>
             <div className="portrait-stage">
+            <div className="portrait-media">
             <svg className="portrait-gear" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
               <g className="portrait-gear-spin">
                 <circle cx="200" cy="200" r="176" className="g-ring g-ring-1" />
@@ -116,6 +117,7 @@ export default function Home() {
               />
             </div>
             <Orbits />
+            </div>
             <figcaption>
               <span className="dot" aria-hidden="true" />
               Open to backend work
