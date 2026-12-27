@@ -3,6 +3,7 @@ import { copy, base, type Locale } from '../data/copy';
 import { bySlug, projects, projectCopy } from '../data/projects';
 import { services } from '../data/services';
 import Hero from './Hero';
+import Stage from './Stage';
 import { AboutBlock, ContactBlock, MoreWork, ProjectCards, SectionHead, StackBlock } from './blocks';
 
 export function HomePage({ lang }: { lang: Locale }) {
@@ -10,6 +11,7 @@ export function HomePage({ lang }: { lang: Locale }) {
   return (
     <>
       <Hero lang={lang} />
+      <Stage />
       <section className="section" id="work">
         <div className="wrap">
           <SectionHead index="01" title={t.work.title} note={t.work.note} />
@@ -151,6 +153,13 @@ export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) 
         ) : null}
 
         <h2 id="screens">{t.projectPage.screens}</h2>
+        {c.screensLink ? (
+          <p className="note">
+            <a href={c.screensLink.href} target="_blank" rel="noopener noreferrer">
+              {c.screensLink.label}
+            </a>
+          </p>
+        ) : (
         <div className="gallery">
           {c.shots.map((shot, i) => (
             <figure key={shot.src} id={`shot-${i + 1}`} className={shot.wide ? 'wide' : undefined}>
@@ -159,8 +168,9 @@ export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) 
             </figure>
           ))}
         </div>
+        )}
 
-        <p className="note">{c.note}</p>
+        {c.note ? <p className="note">{c.note}</p> : null}
       </div>
     </article>
   );

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { img } from '../lib/cdn';
 import { Cairo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import '../app/globals.css';
 import Topbar from './Topbar';
@@ -63,13 +64,13 @@ export function metadataFor(lang: Locale, page?: { path: string; title: string; 
       title: page ? page.title : t.ogTitle,
       description: page?.description ?? t.ogDescription,
       locale: lang === 'ar' ? 'ar_EG' : 'en_US',
-      images: [{ url: '/me.png' }],
+      images: [{ url: img('/me.png') }],
     },
     twitter: {
       card: 'summary_large_image',
       title: page ? page.title : t.ogTitle,
       description: page?.description ?? t.ogDescription,
-      images: ['/me.png'],
+      images: [img('/me.png')],
     },
   };
 }

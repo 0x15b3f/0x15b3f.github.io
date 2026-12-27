@@ -1,5 +1,6 @@
 import { copy, base, type Locale } from '../data/copy';
 import { projects, projectCopy } from '../data/projects';
+import { IconExternal, IconGithub } from './icons';
 
 export function SectionHead({ index, title, note }: { index: string; title: string; note?: string }) {
   return (
@@ -18,10 +19,11 @@ export function ProjectCards({ lang, from = 0, to = 99 }: { lang: Locale; from?:
     <div className="cards">
       {projects.slice(from, to).map((project, i) => {
         const c = projectCopy(project, lang);
+        const action = project.cardLink;
         return (
+          <div className="card-shell" key={project.slug}>
           <a
             className="card reveal"
-            key={project.slug}
             href={`${base(lang)}/projects/${project.slug}/`}
             aria-label={`${t.work.cardLabel} ${c.title}`}
             style={{ '--d': `${i * 70}ms` } as React.CSSProperties}
@@ -41,6 +43,21 @@ export function ProjectCards({ lang, from = 0, to = 99 }: { lang: Locale; from?:
               <span className="card-sub">{c.sub}</span>
             </span>
           </a>
+          {action ? (
+            <span className="card-actions">
+              <a
+                className="card-action"
+                href={action.href}
+                aria-label={action.label[lang]}
+                title={action.label[lang]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {/github\.com/.test(action.href) ? <IconGithub /> : <IconExternal />}
+              </a>
+            </span>
+          ) : null}
+          </div>
         );
       })}
     </div>
