@@ -493,3 +493,19 @@
 body #magicMouseCursor{border-color:color-mix(in srgb,var(--brand) 62%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--brand) 12%,transparent)}
 body #magicPointer{background:var(--brand);box-shadow:0 0 12px color-mix(in srgb,var(--brand) 70%,transparent)}
 @media (pointer:coarse),(prefers-reduced-motion:reduce){body #magicMouseCursor,body #magicPointer{display:none}}
+
+/* --- many agents building at once: a continuous swarm over the whole page --- */
+.swarm{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;contain:strict}
+.swarm-cursor{position:absolute;left:var(--x);top:var(--y);width:15px;height:15px;opacity:.52;animation:swarm-move var(--t) cubic-bezier(.42,0,.58,1) var(--d) infinite alternate;will-change:transform}
+.swarm-cursor svg{width:15px;height:15px;display:block;fill:#fff;stroke:rgba(12,10,24,.5);stroke-width:1.1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.swarm-tag{position:absolute;left:13px;top:13px;font-family:var(--mono);font-size:8.5px;line-height:1;letter-spacing:.01em;padding:.22rem .34rem;border-radius:4px;color:#fff;background:var(--brand);white-space:nowrap;opacity:.92}
+.tone-2 .swarm-tag{background:#12a594}
+.tone-3 .swarm-tag{background:#d9730d}
+.swarm-ghost{position:absolute;left:-6px;top:-4px;width:56px;height:34px;border:1px dashed var(--brand);border-radius:6px;background:rgba(114,87,255,.08);opacity:0;animation:swarm-ghost var(--t) ease-in-out var(--d) infinite}
+.swarm-ring{position:absolute;left:3px;top:5px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:1.5px solid var(--brand);opacity:0;animation:swarm-click var(--t) ease-out var(--d) infinite}
+@keyframes swarm-move{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--ax),var(--ay),0)}100%{transform:translate3d(var(--bx),var(--by),0)}}
+@keyframes swarm-ghost{0%,70%{opacity:0;transform:scale(.92)}80%{opacity:.8;transform:scale(1)}92%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@keyframes swarm-click{0%,78%{opacity:0;transform:scale(.4)}82%{opacity:.85;transform:scale(1)}90%{opacity:0;transform:scale(2)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.swarm{display:none}}
+@media (max-width:900px){.swarm-cursor:nth-child(n+13){display:none}}
+@media (max-width:600px){.swarm-cursor:nth-child(n+7){display:none}.swarm-tag{display:none}}

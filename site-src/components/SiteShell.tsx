@@ -6,6 +6,7 @@ import Topbar from './Topbar';
 import Footer from './Footer';
 import Reveal from './Reveal';
 import AgentPointer from './AgentPointer';
+import AgentSwarm from './AgentSwarm';
 import { copy, dir, type Locale } from '../data/copy';
 
 const inter = Inter({
@@ -109,6 +110,7 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
       <Topbar lang={lang} />
       <main id="main">{children}</main>
       <Footer lang={lang} />
+      <AgentSwarm />
       <AgentPointer />
       <Reveal />
     </>
