@@ -15,7 +15,7 @@ export function HomePage({ lang }: { lang: Locale }) {
       <section className="section" id="work">
         <div className="wrap">
           <SectionHead index="01" title={t.work.title} note={t.work.note} />
-          <ProjectCards lang={lang} to={3} />
+          <ProjectCards lang={lang} />
           <p className="page-more">
             <a href={`${base(lang)}/work/`}>{t.work.title} {lang === 'ar' ? '←' : '→'}</a>
           </p>
@@ -162,7 +162,11 @@ export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) 
         ) : (
         <div className="gallery">
           {c.shots.map((shot, i) => (
-            <figure key={shot.src} id={`shot-${i + 1}`} className={shot.wide ? 'wide' : undefined}>
+            <figure
+              key={shot.src}
+              id={`shot-${i + 1}`}
+              className={[shot.wide ? 'wide' : '', shot.tall ? 'tall' : ''].join(' ').trim() || undefined}
+            >
               <img src={shot.src} alt={shot.alt} width={1400} height={875} loading="lazy" decoding="async" />
               <figcaption>{shot.caption}</figcaption>
             </figure>

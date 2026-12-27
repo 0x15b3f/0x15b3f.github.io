@@ -88,13 +88,13 @@ export const copy: Record<Locale, Copy> = {
     portraitNote: 'Open to backend work',
     stats: {
       years: 'years writing PHP and Laravel for real users, not demos',
-      tests: 'automated tests across the six systems below',
+      tests: 'automated tests across the systems below',
       repos: 'public repositories on GitHub',
       listings: 'listings live on the Tera directory',
     },
     work: {
       title: 'Selected work',
-      note: 'Six systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
+      note: 'Seven systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
       cardLabel: 'Open the project page for',
     },
     moreWork: {
@@ -218,13 +218,13 @@ export const copy: Record<Locale, Copy> = {
     portraitNote: 'متاح للعمل في تطوير الأنظمة',
     stats: {
       years: 'سنوات في كتابة PHP و Laravel لمستخدمين حقيقيين، لا لعروض تجريبية',
-      tests: 'اختبارًا آليًا على الأنظمة الستة بالأسفل',
+      tests: 'اختبارًا آليًا على الأنظمة بالأسفل',
       repos: 'مستودعًا عامًا على GitHub',
       listings: 'خدمة منشورة على دليل تيره',
     },
     work: {
       title: 'أعمال مختارة',
-      note: 'ستة أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
+      note: 'سبعة أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
       cardLabel: 'افتح صفحة مشروع',
     },
     moreWork: {

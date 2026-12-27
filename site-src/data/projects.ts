@@ -1,7 +1,7 @@
 import type { Locale } from './copy';
 import { img } from '../lib/cdn';
 
-export type Shot = { src: string; alt: string; caption: string; wide?: boolean };
+export type Shot = { src: string; alt: string; caption: string; wide?: boolean; tall?: boolean };
 export type ProjectLink = { label: string; href: string; external?: boolean };
 
 export type ProjectCopy = {
@@ -557,6 +557,117 @@ export const projects: Project[] = [
       },
       note: '',
       cardAlt: 'شاشة سيطر الرئيسية بحالة الراوتر والسرعة وكود الواي فاي',
+      },
+    },
+  },
+  {
+    slug: 'cashier',
+    num: '07',
+    card: img('/assets/shots/cashier-till.png'),
+    copy: {
+      en: {
+      kicker: 'Product',
+      title: 'Cashier',
+      alt: 'كاشير',
+      sub: 'Point of sale for cafes, restaurants and game halls',
+      chips: ['Web POS', 'Windows desktop', 'Thermal printing', 'QR per product', 'Kiosk & kitchen', 'Dark & light'],
+      links: [{ label: 'Ask me about it', href: `${EMAIL}?subject=Cashier` }],
+      body: [
+        'Cashier is a till for cafes, restaurants and game halls: the floor with its tables, the order as it is taken, the invoice, and the stock that goes down with every item sold. It runs in the browser and as a Windows app on the machine at the counter, and more than one branch and more than one cashier machine work on the same data.',
+        'The printing had to be right: receipts on 58 mm and 80 mm rolls and an A4 invoice, a QR code on every product so the till can scan it, an order that goes straight to a kitchen display, and a kiosk screen where a guest orders for themselves. The owner gets a Telegram message when something happens in the venue, and invoices can go out on WhatsApp.',
+        'Behind the till, every item carries its purchase price and its sale price, so the profit margin per item and the charts that follow it come from real numbers. Top sellers, waste, cost of goods and the day-by-day figures sit on one screen. Every screen has a dark and a light mode, in Arabic and English.',
+        'It is a product in progress, built for real venues, and I designed and built all of it: the screens, the data behind them, the printing and the Windows version.',
+      ],
+      contents: [
+        'A web POS and a Windows desktop version of the same screens',
+        'The floor: open a table, move it or merge it, with each table showing its time, items and total',
+        'Stock and invoices: every sale, return and purchase moves the stock',
+        'Receipt printing on 58 mm, 80 mm and A4',
+        'Purchase price, sale price and profit margin per item, with charts',
+        'A QR code per product, scanned at the till',
+        'Telegram notifications to the venue owner, and invoices sent on WhatsApp',
+        'A self-order kiosk screen and a kitchen display screen',
+        'More than one branch and more than one cashier machine on the same data',
+        'Reports and analytics as charts, in dark and light mode',
+      ],
+      shots: [
+        {
+          src: img('/assets/shots/cashier-till.png'),
+          alt: 'Cashier till screen with product categories, the product grid, the open table tab and the total',
+          caption: 'The till — categories, the product grid, the open table on the left and the total to pay',
+          wide: true,
+        },
+        {
+          src: img('/assets/shots/cashier-floor.png'),
+          alt: 'Floor screen with every table as a card showing its state, time, items and total',
+          caption: 'The floor — every table with its state, its time, its items and its total',
+        },
+        {
+          src: img('/assets/shots/cashier-analytics.png'),
+          alt: 'Analytics screen with sales and profit by day and a table of purchase price, sale price and margin per item',
+          caption: 'Analytics — sales and profit by day, and purchase price, sale price and margin per item',
+        },
+        {
+          src: img('/assets/shots/cashier-phone.png'),
+          alt: 'The same till on a phone screen, with the product grid above and the table tab below',
+          caption: 'The same till on a phone',
+          tall: true,
+        },
+      ],
+      note: 'In progress: there is no public demo yet. Ask me and I will walk you through the screens.',
+      cardAlt: 'Cashier till screen with the product grid, an open table and the total to pay',
+      },
+      ar: {
+      kicker: 'منتج',
+      title: 'Cashier',
+      alt: 'كاشير',
+      sub: 'نظام نقاط بيع للكافيهات والمطاعم وصالات الألعاب',
+      chips: ['Web POS', 'Windows desktop', 'Thermal printing', 'QR per product', 'Kiosk & kitchen', 'Dark & light'],
+      links: [{ label: 'اسألني عنه', href: `${EMAIL}?subject=Cashier` }],
+      body: [
+        'كاشير نظام نقاط بيع للكافيهات والمطاعم وصالات الألعاب: الصالة بطاولاتها، والطلب وقت أخذه، والفاتورة، والمخزون الذي ينقص مع كل صنف يُباع. يعمل على المتصفح وعلى ويندوز على جهاز الكاشير، وأكثر من فرع وأكثر من جهاز كاشير يعملون على نفس البيانات.',
+        'الطباعة كانت الجزء الذي يجب أن يضبط: فاتورة على رول ٥٨ و٨٠ مم وفاتورة A4، وكود QR لكل صنف يُقرأ عند الكاشير، والطلب يذهب مباشرة إلى شاشة المطبخ، وشاشة كشك يطلب منها الضيف بنفسه. وصاحب المكان تصله رسالة تليجرام عند الحدث، ويمكن إرسال الفاتورة على واتساب.',
+        'وخلف الكاشير، كل صنف له سعر شراء وسعر بيع، فهامش الربح لكل صنف والرسوم التي تتابعه تخرج من أرقام حقيقية. الأكثر مبيعًا والهالك وتكلفة البضاعة وأرقام كل يوم في شاشة واحدة. ولكل شاشة وضع داكن وفاتح، بالعربي والإنجليزي.',
+        'منتج قيد التنفيذ، مبني لمكان حقيقي، وأنا صممت وبنيت كل شيء فيه: الشاشات والبيانات التي خلفها والطباعة ونسخة ويندوز.',
+      ],
+      contents: [
+        'نقاط بيع على الويب ونسخة ويندوز من نفس الشاشات',
+        'الصالة: فتح طاولة ونقلها ودمجها، وكل طاولة بوقتها وأصنافها وإجماليها',
+        'المخزون والفواتير: كل بيع ومرتجع ومشتريات يحرّك المخزون',
+        'طباعة الفواتير على ٥٨ مم و٨٠ مم وA4',
+        'سعر الشراء وسعر البيع وهامش الربح لكل صنف، مع رسوم بيانية',
+        'كود QR لكل صنف، يُقرأ عند الكاشير',
+        'إشعارات تليجرام لصاحب المكان، وإرسال الفواتير على واتساب',
+        'شاشة كشك للطلب الذاتي وشاشة للمطبخ',
+        'أكثر من فرع وأكثر من جهاز كاشير على نفس البيانات',
+        'تقارير وتحليلات بالرسوم، بوضع داكن وفاتح',
+      ],
+      shots: [
+        {
+          src: img('/assets/shots/cashier-till.png'),
+          alt: 'شاشة الكاشير بأقسام الأصناف وشبكة الأصناف وتبويب الطاولة والإجمالي',
+          caption: 'شاشة الكاشير — الأقسام وشبكة الأصناف والطاولة المفتوحة على اليسار والإجمالي المطلوب',
+          wide: true,
+        },
+        {
+          src: img('/assets/shots/cashier-floor.png'),
+          alt: 'شاشة الصالة وكل طاولة كبطاقة تُظهر حالتها ووقتها وأصنافها وإجماليها',
+          caption: 'الصالة — كل طاولة بحالتها ووقتها وأصنافها وإجماليها',
+        },
+        {
+          src: img('/assets/shots/cashier-analytics.png'),
+          alt: 'شاشة التحليلات بالمبيعات والربح بالأيام وجدول سعر الشراء والبيع والهامش لكل صنف',
+          caption: 'التحليلات — المبيعات والربح بالأيام، وسعر الشراء وسعر البيع والهامش لكل صنف',
+        },
+        {
+          src: img('/assets/shots/cashier-phone.png'),
+          alt: 'نفس شاشة الكاشير على الموبايل، الأصناف أعلى وتبويب الطاولة أسفل',
+          caption: 'نفس الكاشير على الموبايل',
+          tall: true,
+        },
+      ],
+      note: 'قيد التنفيذ: لا يوجد رابط تجربة عام بعد. اسألني وأنا أشرح لك الشاشات.',
+      cardAlt: 'شاشة الكاشير بشبكة الأصناف وطاولة مفتوحة والإجمالي المطلوب',
       },
     },
   },

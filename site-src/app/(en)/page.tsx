@@ -145,7 +145,7 @@ export default function Home() {
               <span className="section-index">01</span> Selected work
             </h2>
             <p className="section-note">
-              Six systems I designed and built. Client work stays private, so the links are the
+              Seven systems I designed and built. Client work stays private, so the links are the
               ones that can be opened.
             </p>
           </header>

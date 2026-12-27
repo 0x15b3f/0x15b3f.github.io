@@ -104,7 +104,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <figure
               key={shot.src}
               id={`shot-${i + 1}`}
-              className={shot.wide ? 'wide' : undefined}
+              className={[shot.wide ? 'wide' : '', shot.tall ? 'tall' : ''].join(' ').trim() || undefined}
             >
               <img
                 src={shot.src}

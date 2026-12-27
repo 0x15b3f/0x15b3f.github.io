@@ -567,3 +567,9 @@ body #magicPointer{background:var(--brand);box-shadow:0 0 12px color-mix(in srgb
 .swarm-replay svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html[data-theme=dark] .swarm-replay{background:rgba(24,20,40,.72);border-color:rgba(154,134,255,.34);color:#b9a9ff}
 html[dir=rtl] .swarm-replay{right:auto;left:14px}
+
+
+/* a portrait phone shot inside a project gallery: one centred column, not half a row */
+.gallery .tall img{max-width:340px;margin-inline:auto;border-radius:20px}
+.gallery .tall figcaption{text-align:center}
+@media (min-width:760px){.gallery .tall{grid-column:1/-1}.gallery .tall img{max-width:360px}}
