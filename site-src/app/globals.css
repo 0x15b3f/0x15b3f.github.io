@@ -509,3 +509,39 @@ body #magicPointer{background:var(--brand);box-shadow:0 0 12px color-mix(in srgb
 @media (prefers-reduced-motion:reduce){.swarm{display:none}}
 @media (max-width:900px){.swarm-cursor:nth-child(n+13){display:none}}
 @media (max-width:600px){.swarm-cursor:nth-child(n+7){display:none}.swarm-tag{display:none}}
+
+/* --- components assembling in the browser: pieces snap in, frames draw --- */
+@media (prefers-reduced-motion:no-preference){
+  .card{position:relative}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1.5px solid var(--brand);opacity:0;pointer-events:none}
+  .card.is-in::after{animation:build-frame 1.15s cubic-bezier(.6,0,.35,1) both}
+  .card.is-in .card-media{animation:build-piece .62s cubic-bezier(.16,1,.3,1) both}
+  .card.is-in .card-meta{animation:build-piece .5s cubic-bezier(.16,1,.3,1) .14s both}
+  .card.is-in .card-name{animation:build-piece .5s cubic-bezier(.16,1,.3,1) .24s both}
+  .card.is-in .card-sub{animation:build-piece .5s cubic-bezier(.16,1,.3,1) .34s both}
+  .card-shell.is-in .card-actions{animation:build-piece .45s cubic-bezier(.16,1,.3,1) .44s both}
+  .section-head.is-in h2{animation:build-piece .62s cubic-bezier(.16,1,.3,1) both}
+  .section-head.is-in .section-note{animation:build-piece .5s cubic-bezier(.16,1,.3,1) .18s both}
+  .core-stack.is-in .core-stack-logo{animation:build-piece .55s cubic-bezier(.16,1,.3,1) both}
+  .core-stack.is-in .core-stack-logo:nth-child(2){animation-delay:.12s}
+  .core-stack.is-in .core-stack-logo:nth-child(3){animation-delay:.24s}
+  .core-stack.is-in .core-stack-logo:nth-child(4){animation-delay:.36s}
+  .about-copy.is-in .facts>div{animation:build-piece .5s cubic-bezier(.16,1,.3,1) both}
+  .about-copy.is-in .facts>div:nth-child(2){animation-delay:.1s}
+  .about-copy.is-in .facts>div:nth-child(3){animation-delay:.2s}
+  .about-copy.is-in .facts>div:nth-child(4){animation-delay:.3s}
+  .cta.is-in .btn{animation:build-piece .45s cubic-bezier(.16,1,.3,1) both}
+  .cta.is-in .btn:nth-child(2){animation-delay:.1s}
+  .cta.is-in .btn:nth-child(3){animation-delay:.2s}
+  .stack-group.is-in .chips li{animation:build-piece .4s cubic-bezier(.16,1,.3,1) both}
+  .stack-group.is-in .chips li:nth-child(2){animation-delay:.05s}
+  .stack-group.is-in .chips li:nth-child(3){animation-delay:.1s}
+  .stack-group.is-in .chips li:nth-child(4){animation-delay:.15s}
+  .more.is-in .more-list li{animation:build-piece .5s cubic-bezier(.16,1,.3,1) both}
+  .more.is-in .more-list li:nth-child(2){animation-delay:.08s}
+  .more.is-in .more-list li:nth-child(3){animation-delay:.16s}
+  .more.is-in .more-list li:nth-child(4){animation-delay:.24s}
+  .more.is-in .more-list li:nth-child(5){animation-delay:.32s}
+}
+@keyframes build-piece{0%{opacity:0;transform:translateY(14px) scale(.985)}100%{opacity:1;transform:none}}
+@keyframes build-frame{0%{opacity:0;clip-path:inset(0 100% 100% 0)}10%{opacity:.9}55%{clip-path:inset(0 0 100% 0);opacity:.9}100%{clip-path:inset(0 0 0 0);opacity:.35}}
