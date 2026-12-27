@@ -40,7 +40,7 @@ export default function Hero({ lang }: { lang: Locale }) {
           </div>
         </div>
 
-        <figure className="portrait reveal" style={{ '--d': '260ms' } as React.CSSProperties}>
+        <figure className="portrait reveal" data-swarm-skip style={{ '--d': '260ms' } as React.CSSProperties}>
           <div className="portrait-stage">
             <div className="portrait-media">
           <svg className="portrait-gear" viewBox="0 0 400 400" aria-hidden="true" focusable="false">

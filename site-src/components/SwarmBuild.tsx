@@ -18,22 +18,38 @@ declare global {
   }
 }
 
-const COLORS = ['#7257ff', '#9a86ff', '#4cc9f0', '#3ddc97', '#ffd166', '#ff7a6b', '#f15bb5', '#4d8dff'];
+const COLORS = ['#7257ff', '#9a86ff', '#8b74ff', '#b9a9ff', '#c9bcff', '#6d5bd0'];
+
+/**
+ * Tuned for speed and calm: the whole show is capped at a few seconds
+ * (duration is the swarm clock; wall time is duration / speed), a smaller crew
+ * does bigger steps, and only the working cursor carries a name.
+ */
+const OPTIONS = {
+  once: true,
+  agents: 10,
+  mobileAgents: 6,
+  join: 2,
+  speed: 3,
+  duration: 9000,
+  mobileDuration: 7000,
+  delay: 80,
+  prologue: 120,
+  typing: true,
+  drag: true,
+  think: false,
+  summary: false,
+  rulers: true,
+  labels: 'active',
+  colors: COLORS,
+};
 
 export default function SwarmBuild() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (sessionStorage.getItem('swarm-build-played') === '1') return;
 
-    const phone = window.matchMedia('(max-width: 700px)').matches;
-    const options = {
-      once: true,
-      agents: phone ? 10 : 24,
-      speed: phone ? 1.6 : 1.15,
-      prologue: 900,
-      colors: COLORS,
-      labels: 'always',
-    };
+    const options = { ...OPTIONS };
 
     const run = () => {
       try {

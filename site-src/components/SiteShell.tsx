@@ -5,7 +5,6 @@ import '../app/globals.css';
 import Topbar from './Topbar';
 import Footer from './Footer';
 import Reveal from './Reveal';
-import AgentPointer from './AgentPointer';
 import SwarmBuild from './SwarmBuild';
 import { copy, dir, type Locale } from '../data/copy';
 
@@ -111,7 +110,6 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
       <main id="main">{children}</main>
       <Footer lang={lang} />
       <SwarmBuild />
-      <AgentPointer />
       <Reveal />
     </>
   );
