@@ -204,3 +204,86 @@
   .arc > .orbit-badge:nth-child(5) { left: 75.5% !important; top: 75.5% !important; }
   .arc > .orbit-badge:nth-child(6) { left: 84.8% !important; top: 59.3% !important; }
 }
+
+/* stats: one glass card per number, number on top and a short line under it */
+.stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: clamp(2rem, 4.5vw, 3rem);
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.stats > .stat {
+  display: block;
+  padding: 1.35rem 1.45rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 20px 46px -30px rgba(20, 10, 60, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+.stats > .stat:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 46%);
+  pointer-events: none;
+}
+.stats > .stat > * { position: relative; }
+.stats > .stat:first-child { padding: 1.35rem 1.45rem 1.5rem; border-left: 1px solid color-mix(in srgb, var(--line) 78%, transparent); border-top: 1px solid color-mix(in srgb, var(--line) 78%, transparent); }
+.stats .stat-num {
+  display: block;
+  margin: 0 0 .55rem;
+  font-family: var(--mono);
+  font-size: clamp(1.75rem, 3.4vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--accent);
+}
+.stats .stat-label {
+  display: block;
+  max-width: none;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+[data-theme=dark] .stats > .stat {
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+  border-color: color-mix(in srgb, var(--line) 92%, transparent);
+  box-shadow: 0 22px 50px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+[data-theme=dark] .stats > .stat:before {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 46%);
+}
+[data-theme=dark] .stats .stat-num { color: var(--accent); }
+[data-theme=dark] .stats .stat-label { color: color-mix(in srgb, var(--muted) 92%, #ffffff); }
+@media (min-width: 560px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* dark mode: keep the tech logos legible over the photo */
+[data-theme=dark] .orbit-badge {
+  background: color-mix(in srgb, #ffffff 16%, var(--surface));
+  border-color: rgba(154, 134, 255, 0.55);
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+[data-theme=dark] .orbit-badge svg { filter: brightness(1.4) saturate(1.15); }
+[data-theme=dark] .portrait-frame { box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.9); }
+
+/* dark mode: light badge discs so every brand logo keeps its contrast (icon ink for currentColor marks) */
+[data-theme=dark] .orbit-badge {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.9);
+}
+[data-theme=dark] .orbit-badge svg { filter: none; color: #12101c; }

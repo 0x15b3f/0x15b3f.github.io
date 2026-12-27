@@ -1,3 +1,5 @@
+import { START_YEAR } from '../lib/site';
+
 export type Locale = 'en' | 'ar';
 
 export const locales: Locale[] = ['en', 'ar'];
@@ -31,7 +33,7 @@ type Copy = {
   heroCta: { cv: string; github: string; email: string };
   portraitAlt: string;
   portraitNote: string;
-  stats: { num: string; label: string }[];
+  stats: { years: string; tests: string; repos: string; listings: string };
   work: { title: string; note: string; cardLabel: string };
   moreWork: { title: string; items: { name: string; desc: string; href?: string }[]; note: string; noteLink: string };
   stack: { title: string; note: string; groups: { title: string; items: string[] }[] };
@@ -84,11 +86,12 @@ export const copy: Record<Locale, Copy> = {
     heroCta: { cv: 'Download CV', github: 'GitHub', email: 'Email' },
     portraitAlt: 'Ismail Mohamed, black and white portrait with arms crossed',
     portraitNote: 'Open to backend work',
-    stats: [
-      { num: '2022', label: 'writing PHP and Laravel for real users, not demos' },
-      { num: '109', label: 'automated tests across the five systems below' },
-      { num: '450+', label: 'listings live on the Tera directory' },
-    ],
+    stats: {
+      years: 'years writing PHP and Laravel for real users, not demos',
+      tests: 'automated tests across the six systems below',
+      repos: 'public repositories on GitHub',
+      listings: 'listings live on the Tera directory',
+    },
     work: {
       title: 'Selected work',
       note: 'Six systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
@@ -146,12 +149,12 @@ export const copy: Record<Locale, Copy> = {
     about: {
       title: 'About',
       paragraphs: [
-        'I work in PHP and Laravel, mostly on business software where the rules matter: invoices that have to add up, stock that has to balance, roles that must not leak. Since 2022 I\u2019ve taken projects from schema to deployment: database design, API, admin panel, tests, security review. When the job needs a phone app, I build the Flutter client too.',
+        `I work in PHP and Laravel, mostly on business software where the rules matter: invoices that have to add up, stock that has to balance, roles that must not leak. Since ${START_YEAR} I\u2019ve taken projects from schema to deployment: database design, API, admin panel, tests, security review. When the job needs a phone app, I build the Flutter client too.`,
         'I also teach programming and artificial intelligence to preparatory and secondary students at iWeb, which is the fastest way to find out whether you really understand something. When there\u2019s a contest worth entering, I enter it.',
       ],
       facts: [
         { label: 'Based in', value: 'Dakahlia, Egypt' },
-        { label: 'Working since', value: '2022, freelance and client projects' },
+        { label: 'Working since', value: `${START_YEAR}, freelance and client projects` },
         { label: 'Education', value: 'MET Academy, Information Systems (2020–2024) · ITI software engineering courses (2022–2024)' },
         { label: 'Teaching', value: 'Programming and AI instructor at iWeb, 2026 to now' },
       ],
@@ -213,11 +216,12 @@ export const copy: Record<Locale, Copy> = {
     heroCta: { cv: 'تحميل السيرة', github: 'GitHub', email: 'البريد' },
     portraitAlt: 'إسماعيل محمد، صورة شخصية بالأبيض والأسود وذراعاه مضمومتان',
     portraitNote: 'متاح للعمل في تطوير الأنظمة',
-    stats: [
-      { num: '2022', label: 'أكتب PHP و Laravel لمستخدمين حقيقيين، لا لعروض تجريبية' },
-      { num: '109', label: 'اختبارًا آليًا على الأنظمة الستة بالأسفل' },
-      { num: '450+', label: 'خدمة منشورة على دليل تيره' },
-    ],
+    stats: {
+      years: 'سنوات في كتابة PHP و Laravel لمستخدمين حقيقيين، لا لعروض تجريبية',
+      tests: 'اختبارًا آليًا على الأنظمة الستة بالأسفل',
+      repos: 'مستودعًا عامًا على GitHub',
+      listings: 'خدمة منشورة على دليل تيره',
+    },
     work: {
       title: 'أعمال مختارة',
       note: 'ستة أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
@@ -272,12 +276,12 @@ export const copy: Record<Locale, Copy> = {
     about: {
       title: 'عني',
       paragraphs: [
-        'أعمل بـ PHP و Laravel، وغالبًا على برمجيات أعمال تكون فيها القواعد هي المهم: فواتير يجب أن تُجمع صح، ومخزون يجب أن يتوازن، وصلاحيات لا يجب أن تتسرّب. منذ 2022 آخذ المشاريع من المخطط إلى النشر: تصميم قاعدة البيانات، والـ API، ولوحة التحكم، والاختبارات، ومراجعة الأمان. وحين يحتاج العمل تطبيق موبايل، أبني عميل Flutter أيضًا.',
+        `أعمل بـ PHP و Laravel، وغالبًا على برمجيات أعمال تكون فيها القواعد هي المهم: فواتير يجب أن تُجمع صح، ومخزون يجب أن يتوازن، وصلاحيات لا يجب أن تتسرّب. منذ ${START_YEAR} آخذ المشاريع من المخطط إلى النشر: تصميم قاعدة البيانات، والـ API، ولوحة التحكم، والاختبارات، ومراجعة الأمان. وحين يحتاج العمل تطبيق موبايل، أبني عميل Flutter أيضًا.`,
         'أدرّس كذلك البرمجة والذكاء الاصطناعي لطلاب الإعدادي والثانوي في iWeb، وهي أسرع طريقة لتعرف إن كنت تفهم الشيء فعلًا. وحين تظهر مسابقة تستحق، أشارك فيها.',
       ],
       facts: [
         { label: 'المقر', value: 'الدقهلية، مصر' },
-        { label: 'أعمل منذ', value: '2022، عمل حر ومشاريع عملاء' },
+        { label: 'أعمل منذ', value: `${START_YEAR}، عمل حر ومشاريع عملاء` },
         { label: 'التعليم', value: 'أكاديمية MET، نظم المعلومات (2020–2024) · دورات هندسة البرمجيات في ITI (2022–2024)' },
         { label: 'التدريس', value: 'مدرّس برمجة وذكاء اصطناعي في iWeb، 2026 حتى الآن' },
       ],

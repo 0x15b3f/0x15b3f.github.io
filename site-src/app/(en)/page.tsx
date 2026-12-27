@@ -2,6 +2,8 @@ import { projects } from '../../data/projects';
 import Orbits from '../../components/Orbits';
 import EyeMark from '../../components/EyeMark';
 import Loader from '../../components/Loader';
+import StatCards from '../../components/StatCards';
+import { START_YEAR } from '../../lib/site';
 import { IconExternal, IconGithub } from '../../components/icons';
 
 const EMAIL = '0x15b3f@gmail.com';
@@ -126,22 +128,7 @@ export default function Home() {
         </figure>
         </div>
 
-        <div className="wrap">
-          <div className="stats reveal" style={{ '--d': '420ms' } as React.CSSProperties}>
-            <div className="stat">
-              <span className="stat-num">2022</span>
-              <span className="stat-label">writing PHP and Laravel for real users, not demos</span>
-            </div>
-            <div className="stat">
-              <span className="stat-num">109</span>
-              <span className="stat-label">automated tests across the five systems below</span>
-            </div>
-            <div className="stat">
-              <span className="stat-num">450+</span>
-              <span className="stat-label">listings live on the Tera directory</span>
-            </div>
-          </div>
-        </div>
+        <StatCards lang="en" />
       </section>
 
       <section className="section" id="work">
@@ -267,7 +254,7 @@ export default function Home() {
             <p>
               I work in PHP and Laravel, mostly on business software where the rules matter:
               invoices that have to add up, stock that has to balance, roles that must not leak.
-              Since 2022 I&apos;ve taken projects from schema to deployment: database design, API,
+              Since {START_YEAR} I&apos;ve taken projects from schema to deployment: database design, API,
               admin panel, tests, security review. When the job needs a phone app, I build the
               Flutter client too.
             </p>
@@ -283,7 +270,7 @@ export default function Home() {
               </div>
               <div>
                 <dt>Working since</dt>
-                <dd>2022, freelance and client projects</dd>
+                <dd>{START_YEAR}, freelance and client projects</dd>
               </div>
               <div>
                 <dt>Education</dt>

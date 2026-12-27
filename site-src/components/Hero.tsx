@@ -1,6 +1,7 @@
 import { copy, base, type Locale } from '../data/copy';
 import Orbits from './Orbits';
 import EyeMark from './EyeMark';
+import StatCards from './StatCards';
 
 export default function Hero({ lang }: { lang: Locale }) {
   const t = copy[lang];
@@ -79,16 +80,7 @@ export default function Hero({ lang }: { lang: Locale }) {
         </figure>
       </div>
 
-      <div className="wrap">
-        <div className="stats reveal" style={{ '--d': '420ms' } as React.CSSProperties}>
-          {t.stats.map((stat) => (
-            <div className="stat" key={stat.num}>
-              <span className="stat-num">{stat.num}</span>
-              <span className="stat-label">{stat.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <StatCards lang={lang} />
     </section>
   );
 }
