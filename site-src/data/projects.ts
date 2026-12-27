@@ -1,4 +1,5 @@
 import type { Locale } from './copy';
+import { img } from '../lib/cdn';
 
 export type Shot = { src: string; alt: string; caption: string; wide?: boolean };
 export type ProjectLink = { label: string; href: string; external?: boolean };
@@ -13,6 +14,8 @@ export type ProjectCopy = {
   body: string[];
   contents: string[];
   shots: Shot[];
+  /** Shown instead of the screenshot gallery, for projects with no real screens. */
+  screensLink?: { href: string; label: string };
   note: string;
   cardAlt: string;
 };
@@ -21,6 +24,8 @@ export type Project = {
   slug: string;
   num: string;
   card: string;
+  /** The one link a project card carries: its live site, or its source when there is no site. */
+  cardLink?: { href: string; label: { en: string; ar: string } };
   install?: string;
   copy: Record<Locale, ProjectCopy>;
 };
@@ -36,7 +41,7 @@ export const projects: Project[] = [
   {
     slug: 'durra',
     num: '01',
-    card: '/assets/shots/durra-products.jpg',
+    card: img('/assets/shots/durra-products.jpg'),
     copy: {
       en: {
         kicker: 'Client work',
@@ -60,23 +65,23 @@ export const projects: Project[] = [
         ],
         shots: [
           {
-            src: '/assets/shots/durra-products.jpg',
+            src: img('/assets/shots/durra-products.jpg'),
             alt: 'Durra product list with prices, VAT, cost and stock per product',
             caption: 'Products — sale price, VAT, cost and the balance in every warehouse',
             wide: true,
           },
           {
-            src: '/assets/shots/durra-stock.jpg',
+            src: img('/assets/shots/durra-stock.jpg'),
             alt: 'Durra stock screen showing quantity and value per product',
             caption: 'Stock — quantity and value per product, with expiry dates flagged',
           },
           {
-            src: '/assets/shots/durra-inventory.jpg',
+            src: img('/assets/shots/durra-inventory.jpg'),
             alt: 'Durra inventory report with a total stock value',
             caption: 'Inventory report — per warehouse, with the total value at the bottom',
           },
           {
-            src: '/assets/shots/durra-invoice.jpg',
+            src: img('/assets/shots/durra-invoice.jpg'),
             alt: 'Durra new sale invoice form with line items and totals',
             caption: 'New sale invoice — customer, payment method, line items and VAT totals',
             wide: true,
@@ -106,23 +111,23 @@ export const projects: Project[] = [
         ],
         shots: [
           {
-            src: '/assets/shots/durra-products.jpg',
+            src: img('/assets/shots/durra-products.jpg'),
             alt: 'قائمة أصناف درّة مع الأسعار والضريبة والتكلفة والرصيد',
             caption: 'الأصناف — سعر البيع والضريبة والتكلفة والرصيد في كل مخزن',
             wide: true,
           },
           {
-            src: '/assets/shots/durra-stock.jpg',
+            src: img('/assets/shots/durra-stock.jpg'),
             alt: 'شاشة المخزون في درّة بالكمية والقيمة لكل صنف',
             caption: 'المخزون — الكمية والقيمة لكل صنف، مع تنبيه تواريخ الصلاحية',
           },
           {
-            src: '/assets/shots/durra-inventory.jpg',
+            src: img('/assets/shots/durra-inventory.jpg'),
             alt: 'تقرير المخزون في درّة مع إجمالي قيمة المخزون',
             caption: 'تقرير المخزون — لكل مخزن، والإجمالي في آخر السطر',
           },
           {
-            src: '/assets/shots/durra-invoice.jpg',
+            src: img('/assets/shots/durra-invoice.jpg'),
             alt: 'نموذج فاتورة بيع جديدة في درّة مع البنود والإجماليات',
             caption: 'فاتورة بيع جديدة — العميل وطريقة الدفع والبنود وإجمالي الضريبة',
             wide: true,
@@ -136,7 +141,8 @@ export const projects: Project[] = [
   {
     slug: 'tera',
     num: '02',
-    card: '/assets/shots/tera-home.jpg',
+    card: img('/assets/shots/tera-home.jpg'),
+    cardLink: { href: TERA_CODE, label: { en: 'Source on GitHub', ar: 'الكود على GitHub' } },
     copy: {
       en: {
         kicker: 'Live product',
@@ -163,23 +169,23 @@ export const projects: Project[] = [
         ],
         shots: [
           {
-            src: '/assets/shots/tera-home.jpg',
+            src: img('/assets/shots/tera-home.jpg'),
             alt: 'Tera home page with search, categories and the app prompt',
             caption: 'Home — search, categories and the app prompt',
             wide: true,
           },
           {
-            src: '/assets/shots/tera-category.jpg',
+            src: img('/assets/shots/tera-category.jpg'),
             alt: 'Tera restaurants page with town filters and distance-sorted listings',
             caption: 'Restaurants — town filters and distance-sorted listings',
           },
           {
-            src: '/assets/shots/tera-nearby.jpg',
+            src: img('/assets/shots/tera-nearby.jpg'),
             alt: 'Tera nearby page with a map, town picker and what is open now',
             caption: 'Nearby — map, town picker and what is open now',
           },
           {
-            src: '/assets/shots/tera-phone.jpg',
+            src: img('/assets/shots/tera-phone.jpg'),
             alt: 'The Tera home page on a 390 pixel wide phone screen',
             caption: 'The same home page at 390px',
           },
@@ -211,23 +217,23 @@ export const projects: Project[] = [
         ],
         shots: [
           {
-            src: '/assets/shots/tera-home.jpg',
+            src: img('/assets/shots/tera-home.jpg'),
             alt: 'الصفحة الرئيسية لتيره مع البحث والتصنيفات ودعوة تحميل التطبيق',
             caption: 'الرئيسية — البحث والتصنيفات ودعوة تحميل التطبيق',
             wide: true,
           },
           {
-            src: '/assets/shots/tera-category.jpg',
+            src: img('/assets/shots/tera-category.jpg'),
             alt: 'صفحة المطاعم في تيره مع فلاتر القرى وقائمة مرتّبة بالمسافة',
             caption: 'المطاعم — فلاتر القرى وقائمة مرتّبة بالمسافة',
           },
           {
-            src: '/assets/shots/tera-nearby.jpg',
+            src: img('/assets/shots/tera-nearby.jpg'),
             alt: 'صفحة القريب في تيره مع الخريطة واختيار القرية والمفتوح الآن',
             caption: 'القريب — الخريطة واختيار القرية والمفتوح الآن',
           },
           {
-            src: '/assets/shots/tera-phone.jpg',
+            src: img('/assets/shots/tera-phone.jpg'),
             alt: 'الصفحة الرئيسية لتيره على شاشة هاتف بعرض 390 بكسل',
             caption: 'نفس الصفحة الرئيسية على عرض 390 بكسل',
           },
@@ -240,7 +246,8 @@ export const projects: Project[] = [
   {
     slug: 'nadah',
     num: '03',
-    card: '/assets/shots/nadah-home.jpg',
+    card: img('/assets/shots/nadah-home.jpg'),
+    cardLink: { href: NADAH_SITE, label: { en: 'Open the site', ar: 'افتح الموقع' } },
     copy: {
       en: {
         kicker: 'Product',
@@ -267,25 +274,25 @@ export const projects: Project[] = [
         ],
         shots: [
           {
-            src: '/assets/shots/nadah-home.jpg',
+            src: img('/assets/shots/nadah-home.jpg'),
             alt: 'Nadah Arabic home page with the phone mockup and the sticker explanation',
             caption: 'Home — Arabic, right to left, with the sticker explainer',
             wide: true,
           },
           {
-            src: '/assets/shots/nadah-en.jpg',
+            src: img('/assets/shots/nadah-en.jpg'),
             alt: 'Nadah English home page',
             caption: 'The same page in English',
             wide: true,
           },
           {
-            src: '/assets/shots/nadah-how.jpg',
+            src: img('/assets/shots/nadah-how.jpg'),
             alt: 'Nadah how it works page with the three steps',
             caption: 'How it works — scan, alert, reply',
             wide: true,
           },
           {
-            src: '/assets/shots/nadah-download.jpg',
+            src: img('/assets/shots/nadah-download.jpg'),
             alt: 'Nadah download page with the Android version and install steps',
             caption: 'Download — the Android build and the install steps',
             wide: true,
@@ -318,25 +325,25 @@ export const projects: Project[] = [
         ],
         shots: [
           {
-            src: '/assets/shots/nadah-home.jpg',
+            src: img('/assets/shots/nadah-home.jpg'),
             alt: 'الصفحة الرئيسية العربية لندّه مع صورة الهاتف وشرح الملصق',
             caption: 'الرئيسية — عربية من اليمين إلى اليسار مع شرح الملصق',
             wide: true,
           },
           {
-            src: '/assets/shots/nadah-en.jpg',
+            src: img('/assets/shots/nadah-en.jpg'),
             alt: 'الصفحة الرئيسية الإنجليزية لندّه',
             caption: 'نفس الصفحة بالإنجليزية',
             wide: true,
           },
           {
-            src: '/assets/shots/nadah-how.jpg',
+            src: img('/assets/shots/nadah-how.jpg'),
             alt: 'صفحة كيف يعمل في ندّه مع الخطوات الثلاث',
             caption: 'كيف يعمل — مسح، تنبيه، رد',
             wide: true,
           },
           {
-            src: '/assets/shots/nadah-download.jpg',
+            src: img('/assets/shots/nadah-download.jpg'),
             alt: 'صفحة تحميل ندّه مع إصدار أندرويد وخطوات التثبيت',
             caption: 'التحميل — نسخة أندرويد وخطوات التثبيت',
             wide: true,
@@ -350,7 +357,8 @@ export const projects: Project[] = [
   {
     slug: 'phpstorm-theme',
     num: '04',
-    card: '/assets/shots/theme-islands.jpg',
+    card: img('/assets/shots/theme-islands.jpg'),
+    cardLink: { href: MARKETPLACE, label: { en: 'VS Code Marketplace', ar: 'متجر VS Code' } },
     install: 'code --install-extension 0x15b3f.phpstorm-darcula-ismail',
     copy: {
       en: {
@@ -372,13 +380,13 @@ export const projects: Project[] = [
         ],
         shots: [
           {
-            src: '/assets/shots/theme-islands.jpg',
+            src: img('/assets/shots/theme-islands.jpg'),
             alt: 'VS Code running the PhpStorm Islands Dark theme on a Laravel controller',
             caption: 'Islands Dark on a Laravel controller',
             wide: true,
           },
           {
-            src: '/assets/shots/theme-darcula.jpg',
+            src: img('/assets/shots/theme-darcula.jpg'),
             alt: 'VS Code running the PhpStorm Darcula theme on a Blade view',
             caption: 'Darcula on a Blade view',
             wide: true,
@@ -406,13 +414,13 @@ export const projects: Project[] = [
         ],
         shots: [
           {
-            src: '/assets/shots/theme-islands.jpg',
+            src: img('/assets/shots/theme-islands.jpg'),
             alt: 'VS Code بثيم PhpStorm Islands Dark على متحكم Laravel',
             caption: 'Islands Dark على متحكم Laravel',
             wide: true,
           },
           {
-            src: '/assets/shots/theme-darcula.jpg',
+            src: img('/assets/shots/theme-darcula.jpg'),
             alt: 'VS Code بثيم PhpStorm Darcula على واجهة Blade',
             caption: 'Darcula على واجهة Blade',
             wide: true,
@@ -426,7 +434,8 @@ export const projects: Project[] = [
   {
     slug: 'laravel-egypt-payments',
     num: '05',
-    card: '/assets/shots/egypt-payments-card.jpg',
+    card: img('/assets/shots/egypt-payments-card.jpg'),
+    cardLink: { href: 'https://github.com/0x15b3f/laravel-egypt-payments', label: { en: 'Source on GitHub', ar: 'الكود على GitHub' } },
     copy: {
       en: {
       kicker: 'Published',
@@ -449,8 +458,8 @@ export const projects: Project[] = [
         'One webhook route per gateway, signature checked before anything is dispatched, 29 tests',
       ],
       shots: [
-        { src: '/assets/shots/egypt-payments-code.jpg', alt: 'One call, the gateway from config', caption: 'One call, the gateway from config' },
-        { src: '/assets/shots/egypt-payments-card.jpg', alt: 'Six drivers, one composer require', caption: 'Six drivers, one composer require' },
+        { src: img('/assets/shots/egypt-payments-code.jpg'), alt: 'One call, the gateway from config', caption: 'One call, the gateway from config' },
+        { src: img('/assets/shots/egypt-payments-card.jpg'), alt: 'Six drivers, one composer require', caption: 'Six drivers, one composer require' },
       ],
       note: '',
       cardAlt: 'Laravel Egypt Payments',
@@ -476,8 +485,8 @@ export const projects: Project[] = [
         'مسار webhook لكل بوابة، والتوقيع يُتحقق منه قبل إرسال أي حدث، و29 اختبارًا',
       ],
       shots: [
-        { src: '/assets/shots/egypt-payments-code.jpg', alt: 'نداء واحد، والبوابة من الإعدادات', caption: 'نداء واحد، والبوابة من الإعدادات' },
-        { src: '/assets/shots/egypt-payments-card.jpg', alt: 'ستة درايفرات، وأمر تثبيت واحد', caption: 'ستة درايفرات، وأمر تثبيت واحد' },
+        { src: img('/assets/shots/egypt-payments-code.jpg'), alt: 'نداء واحد، والبوابة من الإعدادات', caption: 'نداء واحد، والبوابة من الإعدادات' },
+        { src: img('/assets/shots/egypt-payments-card.jpg'), alt: 'ستة درايفرات، وأمر تثبيت واحد', caption: 'ستة درايفرات، وأمر تثبيت واحد' },
       ],
       note: '',
       cardAlt: 'Laravel Egypt Payments',
@@ -487,7 +496,8 @@ export const projects: Project[] = [
   {
     slug: 'saytar',
     num: '06',
-    card: '/assets/shots/saytar-card.jpg',
+    card: img('/assets/shots/saytar-card.jpg'),
+    cardLink: { href: 'https://saytar-site.vercel.app/', label: { en: 'Open the site', ar: 'افتح الموقع' } },
     copy: {
       en: {
       kicker: 'Product',
@@ -510,11 +520,11 @@ export const projects: Project[] = [
         'Wi-Fi name and password, content blocking and a limit per device',
         'Arabic and English, dark and light, phone and tablet',
       ],
-      shots: [
-        { src: '/assets/shots/saytar-card.jpg', alt: 'Home: router status, current speed and the Wi-Fi code. Devices: every client with its block switch', caption: 'Home: router status, current speed and the Wi-Fi code. Devices: every client with its block switch' },
-        { src: '/assets/shots/saytar-usage.jpg', alt: 'Usage: the week in total and per device. Limits: a monthly cap for each device', caption: 'Usage: the week in total and per device. Limits: a monthly cap for each device' },
-        { src: '/assets/shots/saytar-icon.jpg', alt: 'The app icon', caption: 'The app icon' },
-      ],
+      shots: [],
+      screensLink: {
+        href: 'https://saytar-site.vercel.app/',
+        label: 'The screens live on the site: open saytar-site.vercel.app',
+      },
       note: '',
       cardAlt: 'Saytar home screen with the router status, current speed and the Wi-Fi code',
       },
@@ -540,11 +550,11 @@ export const projects: Project[] = [
         'اختبار سرعة، وكود QR لمشاركة الواي فاي',
         'عربي وإنجليزي، داكن وفاتح، موبايل وتابلت',
       ],
-      shots: [
-        { src: '/assets/shots/saytar-card.jpg', alt: 'الرئيسية: حالة الراوتر والسرعة الحالية وكود الواي فاي. الأجهزة: كل جهاز متصل ومفتاح الحجب', caption: 'الرئيسية: حالة الراوتر والسرعة الحالية وكود الواي فاي. الأجهزة: كل جهاز متصل ومفتاح الحجب' },
-        { src: '/assets/shots/saytar-usage.jpg', alt: 'الاستهلاك: الأسبوع بالإجمالي ولكل جهاز. الحدود: سقف شهري لكل جهاز', caption: 'الاستهلاك: الأسبوع بالإجمالي ولكل جهاز. الحدود: سقف شهري لكل جهاز' },
-        { src: '/assets/shots/saytar-icon.jpg', alt: 'أيقونة التطبيق', caption: 'أيقونة التطبيق' },
-      ],
+      shots: [],
+      screensLink: {
+        href: 'https://saytar-site.vercel.app/',
+        label: 'الشاشات على الموقع نفسه: افتح saytar-site.vercel.app',
+      },
       note: '',
       cardAlt: 'شاشة سيطر الرئيسية بحالة الراوتر والسرعة وكود الواي فاي',
       },
