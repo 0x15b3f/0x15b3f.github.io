@@ -39,6 +39,22 @@ export default function Footer({ lang = 'en' }: { lang?: Locale }) {
               </svg>
             </a>
           </li>
+          <li>
+            <a href="https://www.linkedin.com/in/0x15b3f" rel="me noopener" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
+                <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9.4h4v11.1H3V9.4Zm6.3 0h3.83v1.52h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.78h-4v-5.12c0-1.22-.02-2.79-1.75-2.79-1.75 0-2.02 1.33-2.02 2.7v5.21h-3.9V9.4Z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <span className="footer-social-pending" aria-disabled="true" title="Instagram (link coming)" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
+                <circle cx="12" cy="12" r="4.1" />
+                <circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+          </li>
         </ul>
         <a className="to-top" href={`${base(lang)}/#top`}>
           {t.footer.top}

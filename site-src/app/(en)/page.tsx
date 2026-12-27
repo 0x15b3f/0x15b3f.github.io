@@ -317,32 +317,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="contact-links reveal" style={{ '--d': '80ms' } as React.CSSProperties}>
-            <a className="contact-link" href={`mailto:${EMAIL}`}>
-              <span className="contact-label">Email</span>
-              <span className="contact-value">{EMAIL}</span>
-            </a>
-            <a className="contact-link" href={WHATSAPP} rel="noopener">
-              <span className="contact-label">WhatsApp</span>
-              <span className="contact-value">+20 101 628 3173</span>
-            </a>
-            <a className="contact-link" href="https://github.com/0x15b3f" rel="me noopener">
-              <span className="contact-label">GitHub</span>
-              <span className="contact-value">github.com/0x15b3f</span>
-            </a>
-            <a className="contact-link" href="https://facebook.com/0x15b3f" rel="me noopener">
-              <span className="contact-label">Facebook</span>
-              <span className="contact-value">facebook.com/0x15b3f</span>
-            </a>
-            <a
-              className="contact-link contact-link-cv"
-              href="/assets/ismail-mohamed-cv.pdf"
-              download="Ismail-Mohamed-CV.pdf"
-            >
-              <span className="contact-label">CV</span>
-              <span className="contact-value">Download the PDF</span>
-            </a>
-          </div>
         </div>
       </section>
     </>

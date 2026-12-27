@@ -339,3 +339,48 @@
 @media (max-width: 700px) {
   .footer-inner { justify-content: center; gap: .7rem; }
 }
+
+/* section icons: always drawn in full. The old dash animation left the contact
+   icon as a short broken stroke that read as a clipped mark. */
+.sec-icon {
+  align-self: center;
+  flex: 0 0 auto;
+  overflow: visible;
+  vertical-align: 0;
+}
+.sec-icon svg,
+.sec-icon svg * {
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+}
+.sec-icon-contact svg { animation: sec-pulse 6.5s ease-in-out infinite; }
+.section-head h2,
+.section-contact h2 { row-gap: .15rem; }
+@media (max-width: 760px) {
+  .sec-icon { width: 21px; height: 21px; }
+}
+
+/* Get in touch now ends on the three buttons, so the section runs one column */
+.contact-inner { grid-template-columns: minmax(0, 1fr); }
+.section-contact .cta { margin-top: 1.6rem; }
+
+/* footer: LinkedIn live, Instagram waiting on its link */
+.footer-social-pending {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: 0 14px 34px -24px rgba(20, 10, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: color-mix(in srgb, var(--text) 55%, transparent);
+  cursor: default;
+}
+@media (max-width: 420px) {
+  .footer-social { gap: .45rem; }
+  .footer-social a,
+  .footer-social-pending { width: 40px; height: 40px; border-radius: 12px; }
+}

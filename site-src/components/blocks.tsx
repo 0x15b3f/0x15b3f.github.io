@@ -150,20 +150,6 @@ export function ContactBlock({ lang, index = '04' }: { lang: Locale; index?: str
             </a>
           </div>
         </div>
-        <div className="contact-links reveal" style={{ '--d': '80ms' } as React.CSSProperties}>
-          {c.rows.map((row) => (
-            <a
-              className={`contact-link${row.download ? ' contact-link-cv' : ''}`}
-              key={row.label}
-              href={row.href}
-              {...(row.external ? { rel: 'noopener' } : {})}
-              {...(row.download ? { download: 'Ismail-Mohamed-CV.pdf' } : {})}
-            >
-              <span className="contact-label">{row.label}</span>
-              <span className="contact-value">{row.value}</span>
-            </a>
-          ))}
-        </div>
       </div>
     </section>
   );
