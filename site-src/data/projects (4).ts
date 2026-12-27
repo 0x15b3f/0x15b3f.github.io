@@ -1,0 +1,566 @@
+import type { Locale } from './copy';
+import { img } from '../lib/cdn';
+
+export type Shot = { src: string; alt: string; caption: string; wide?: boolean };
+export type ProjectLink = { label: string; href: string; external?: boolean };
+
+export type ProjectCopy = {
+  kicker: string;
+  title: string;
+  alt?: string;
+  sub: string;
+  chips: string[];
+  links: ProjectLink[];
+  body: string[];
+  contents: string[];
+  shots: Shot[];
+  /** Shown instead of the screenshot gallery, for projects with no real screens. */
+  screensLink?: { href: string; label: string };
+  note: string;
+  cardAlt: string;
+};
+
+export type Project = {
+  slug: string;
+  num: string;
+  card: string;
+  /** The one link a project card carries: its live site, or its source when there is no site. */
+  cardLink?: { href: string; label: { en: string; ar: string } };
+  install?: string;
+  copy: Record<Locale, ProjectCopy>;
+};
+
+const EMAIL = 'mailto:0x15b3f@gmail.com';
+const MARKETPLACE = 'https://marketplace.visualstudio.com/items?itemName=0x15b3f.phpstorm-darcula-ismail';
+const TERA_LIVE = 'https://tera-app.infinityfree.me/';
+const TERA_CODE = 'https://github.com/0x15b3f/tera-community';
+const NADAH_SITE = 'https://nadah.alwaysdata.net/site/';
+const NADAH_EN = 'https://nadah.alwaysdata.net/site/en/';
+
+export const projects: Project[] = [
+  {
+    slug: 'durra',
+    num: '01',
+    card: img('/assets/shots/durra-products.jpg'),
+    copy: {
+      en: {
+        kicker: 'Client work',
+        title: 'Durra',
+        alt: 'درّة',
+        sub: 'Sales, inventory and accounting system',
+        chips: ['Laravel 12', 'Livewire', 'MySQL', 'REST API', 'Flutter'],
+        links: [{ label: 'Ask me about it', href: `${EMAIL}?subject=Durra` }],
+        body: [
+          'Durra is the back office of a dairy manufacturer: the place where invoices, stock, returns, customer debts and staff shifts live. The sales reps work from a Flutter app on the road; the office works from the web screens.',
+          'It was built as a product rather than a one-off. The system name, company details and VAT rate come from configuration, so the same code serves another company with its own data.',
+          'The part that took the longest was the rules: returns an admin has to approve before a rep can print them, credit limits that block a sale, invoice numbers that stay sequential, and vehicle and route details that show on the admin\u2019s copy but never on the printed invoice the customer gets.',
+        ],
+        contents: [
+          '39 Livewire screens and 14 API routes',
+          'Five roles (admin, seller, branch, rep, customer) with record-level ownership checks',
+          'Sale, purchase and return invoices as PDF and UBL XML, with a company logo',
+          'Stock counts, shifts, vehicles and routes, customer debts, VAT reports and analytics charts',
+          'Cash or wallet payment with a receipt photo, and a GPS point recorded per sale',
+          '45 automated tests',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/durra-products.jpg'),
+            alt: 'Durra product list with prices, VAT, cost and stock per product',
+            caption: 'Products — sale price, VAT, cost and the balance in every warehouse',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/durra-stock.jpg'),
+            alt: 'Durra stock screen showing quantity and value per product',
+            caption: 'Stock — quantity and value per product, with expiry dates flagged',
+          },
+          {
+            src: img('/assets/shots/durra-inventory.jpg'),
+            alt: 'Durra inventory report with a total stock value',
+            caption: 'Inventory report — per warehouse, with the total value at the bottom',
+          },
+          {
+            src: img('/assets/shots/durra-invoice.jpg'),
+            alt: 'Durra new sale invoice form with line items and totals',
+            caption: 'New sale invoice — customer, payment method, line items and VAT totals',
+            wide: true,
+          },
+        ],
+        note: 'There is no public deployment to link to: the repository is private and the system is installed for the client, not on the open web. These four captures come from the demo dataset that ships with the repository (SQLite, seeded with fictional data), run locally on 11 December 2026.',
+        cardAlt: 'Durra product list',
+      },
+      ar: {
+        kicker: 'عمل عميل',
+        title: 'درّة',
+        sub: 'نظام فواتير ومخزون ومحاسبة',
+        chips: ['Laravel 12', 'Livewire', 'MySQL', 'REST API', 'Flutter'],
+        links: [{ label: 'اسألني عنه', href: `${EMAIL}?subject=Durra` }],
+        body: [
+          'درّة هي المكتب الخلفي لمصنع ألبان: المكان الذي تعيش فيه الفواتير والمخزون والمرتجعات ومديونيات العملاء وورديات الموظفين. مندوبو البيع يعملون من تطبيق Flutter على الطريق، والمكتب يعمل من شاشات الويب.',
+          'بُنيت كمنتج لا كعمل لمرة واحدة. اسم النظام وبيانات الشركة ونسبة الضريبة تأتي من الإعدادات، فيخدم نفس الكود شركة أخرى ببياناتها.',
+          'الجزء الذي أخذ أطول وقت هو القواعد: مرتجعات تحتاج موافقة المدير قبل أن يطبعها المندوب، وحدود ائتمان تمنع البيع، وأرقام فواتير تبقى متسلسلة، وبيانات المركبات والخطوط تظهر في نسخة الإدارة ولا تظهر أبدًا في الفاتورة المطبوعة التي يستلمها العميل.',
+        ],
+        contents: [
+          '39 شاشة Livewire و14 مسار API',
+          'خمسة أدوار (مدير، بائع، فرع، مندوب، عميل) مع فحص ملكية السجل',
+          'فواتير بيع وشراء ومرتجعات بصيغة PDF و UBL XML، مع شعار الشركة',
+          'محاضر الجرد والورديات والمركبات والخطوط ومديونيات العملاء وتقارير الضريبة ورسوم التحليلات',
+          'دفع نقدي أو محفظة مع صورة إيصال، ونقطة GPS تُسجَّل مع كل عملية بيع',
+          '45 اختبارًا آليًا',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/durra-products.jpg'),
+            alt: 'قائمة أصناف درّة مع الأسعار والضريبة والتكلفة والرصيد',
+            caption: 'الأصناف — سعر البيع والضريبة والتكلفة والرصيد في كل مخزن',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/durra-stock.jpg'),
+            alt: 'شاشة المخزون في درّة بالكمية والقيمة لكل صنف',
+            caption: 'المخزون — الكمية والقيمة لكل صنف، مع تنبيه تواريخ الصلاحية',
+          },
+          {
+            src: img('/assets/shots/durra-inventory.jpg'),
+            alt: 'تقرير المخزون في درّة مع إجمالي قيمة المخزون',
+            caption: 'تقرير المخزون — لكل مخزن، والإجمالي في آخر السطر',
+          },
+          {
+            src: img('/assets/shots/durra-invoice.jpg'),
+            alt: 'نموذج فاتورة بيع جديدة في درّة مع البنود والإجماليات',
+            caption: 'فاتورة بيع جديدة — العميل وطريقة الدفع والبنود وإجمالي الضريبة',
+            wide: true,
+          },
+        ],
+        note: 'لا يوجد نشر عام للربط به: المستودع خاص والنظام مثبَّت عند العميل، لا على الويب المفتوح. هذه اللقطات الأربع من قاعدة البيانات التجريبية المرفقة بالمستودع (SQLite، بيانات وهمية)، شُغّلت محليًا في 11 ديسمبر 2026.',
+        cardAlt: 'قائمة أصناف درّة',
+      },
+    },
+  },
+  {
+    slug: 'tera',
+    num: '02',
+    card: img('/assets/shots/tera-home.jpg'),
+    cardLink: { href: TERA_CODE, label: { en: 'Source on GitHub', ar: 'الكود على GitHub' } },
+    copy: {
+      en: {
+        kicker: 'Live product',
+        title: 'Tera',
+        alt: 'تيره',
+        sub: 'Village services directory',
+        chips: ['Laravel 12', 'Livewire', 'MySQL', 'Flutter', 'Firebase'],
+        links: [
+          { label: 'Visit the live site', href: TERA_LIVE, external: true },
+          { label: 'Source', href: TERA_CODE, external: true },
+        ],
+        body: [
+          'Tera lists every service in a village and the towns around it: pharmacies, clinics, restaurants, caf\u00e9s, teachers and tutoring centres, drivers, workshops, mobile shops. More than 450 listings across 22 towns, sorted by how far they are from wherever you are standing.',
+          'The admin panel is where the data lives. Every place, teacher, driver, offer and news post is entered there, with a Google Maps link that becomes coordinates, opening hours, a phone number and a category. Nothing on the public site is hard-coded.',
+          'I also did the SEO end to end: sitemap, JSON-LD on every place and category page, canonical tags, Search Console, and town plus category landing pages. The site now ranks on page one for local searches.',
+          'A Flutter client mirrors the whole thing with Firebase push notifications, and the site installs as a PWA for people who would rather not install an app at all.',
+        ],
+        contents: [
+          'Distance-sorted search that understands Egyptian dialect spellings',
+          'An admin panel for places, teachers, drivers, offers, news and QR cards',
+          'WhatsApp, call and directions buttons on every listing',
+          'A security audit that closed eight issues, including a route that let any signed-in user act as an administrator',
+          'Flutter app for Android with the same pages, data and bottom bar',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/tera-home.jpg'),
+            alt: 'Tera home page with search, categories and the app prompt',
+            caption: 'Home — search, categories and the app prompt',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/tera-category.jpg'),
+            alt: 'Tera restaurants page with town filters and distance-sorted listings',
+            caption: 'Restaurants — town filters and distance-sorted listings',
+          },
+          {
+            src: img('/assets/shots/tera-nearby.jpg'),
+            alt: 'Tera nearby page with a map, town picker and what is open now',
+            caption: 'Nearby — map, town picker and what is open now',
+          },
+          {
+            src: img('/assets/shots/tera-phone.jpg'),
+            alt: 'The Tera home page on a 390 pixel wide phone screen',
+            caption: 'The same home page at 390px',
+          },
+        ],
+        note: 'All four captures are from the live site on 11 December 2026.',
+        cardAlt: 'Tera home page',
+      },
+      ar: {
+        kicker: 'منتج يعمل',
+        title: 'تيره',
+        sub: 'دليل خدمات القرية',
+        chips: ['Laravel 12', 'Livewire', 'MySQL', 'Flutter', 'Firebase'],
+        links: [
+          { label: 'زيارة الموقع', href: TERA_LIVE, external: true },
+          { label: 'الكود', href: TERA_CODE, external: true },
+        ],
+        body: [
+          'تيره تجمع كل خدمة في القرية والقرى حولها: صيدليات وعيادات ومطاعم ومقاهي ومدرسين ومراكز دروس وسائقين وورش ومحلات متنقلة. أكثر من 450 خدمة في 22 قرية، مرتّبة حسب بُعدها عن مكانك.',
+          'لوحة التحكم هي مكان البيانات. كل مكان ومدرس وسائق وعرض وخبر يُدخل من هناك، برابط خرائط جوجل يتحول إلى إحداثيات، ومواعيد عمل، ورقم هاتف، وتصنيف. لا شيء على الموقع العام مكتوب يدويًا.',
+          'وأنجزت تحسين محركات البحث من أوله إلى آخره: خريطة الموقع، وJSON-LD على كل صفحة مكان وتصنيف، ووسوم canonical، وSearch Console، وصفحات هبوط للقرية والتصنيف. الموقع الآن في الصفحة الأولى لعمليات البحث المحلية.',
+          'وتطبيق Flutter يعكس الموقع بالكامل مع إشعارات Firebase، والموقع يُثبَّت كتطبيق ويب لمن لا يريد تثبيت تطبيق أصلًا.',
+        ],
+        contents: [
+          'بحث مرتّب بالمسافة يفهم طريقة كتابة الكلمات في اللهجة المصرية',
+          'لوحة تحكم للأماكن والمدرسين والسائقين والعروض والأخبار وكروت QR',
+          'أزرار واتساب واتصال واتجاهات على كل خدمة',
+          'مراجعة أمنية أغلقت ثمانية ثغرات، منها مسار كان يسمح لأي مستخدم مسجّل بالتصرف كمدير',
+          'تطبيق Flutter لأندرويد بنفس الصفحات والبيانات والشريط السفلي',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/tera-home.jpg'),
+            alt: 'الصفحة الرئيسية لتيره مع البحث والتصنيفات ودعوة تحميل التطبيق',
+            caption: 'الرئيسية — البحث والتصنيفات ودعوة تحميل التطبيق',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/tera-category.jpg'),
+            alt: 'صفحة المطاعم في تيره مع فلاتر القرى وقائمة مرتّبة بالمسافة',
+            caption: 'المطاعم — فلاتر القرى وقائمة مرتّبة بالمسافة',
+          },
+          {
+            src: img('/assets/shots/tera-nearby.jpg'),
+            alt: 'صفحة القريب في تيره مع الخريطة واختيار القرية والمفتوح الآن',
+            caption: 'القريب — الخريطة واختيار القرية والمفتوح الآن',
+          },
+          {
+            src: img('/assets/shots/tera-phone.jpg'),
+            alt: 'الصفحة الرئيسية لتيره على شاشة هاتف بعرض 390 بكسل',
+            caption: 'نفس الصفحة الرئيسية على عرض 390 بكسل',
+          },
+        ],
+        note: 'اللقطات الأربع من الموقع المباشر في 11 ديسمبر 2026.',
+        cardAlt: 'الصفحة الرئيسية لتيره',
+      },
+    },
+  },
+  {
+    slug: 'nadah',
+    num: '03',
+    card: img('/assets/shots/nadah-home.jpg'),
+    cardLink: { href: NADAH_SITE, label: { en: 'Open the site', ar: 'افتح الموقع' } },
+    copy: {
+      en: {
+        kicker: 'Product',
+        title: 'Nadah',
+        alt: 'ندّه',
+        sub: 'QR alerts for vehicles',
+        chips: ['Laravel 12', 'Sanctum', 'Pest', 'Flutter'],
+        links: [
+          { label: 'Visit the site', href: NADAH_SITE, external: true },
+          { label: 'English version', href: NADAH_EN, external: true },
+        ],
+        body: [
+          'Nadah is a QR sticker for a vehicle. Someone who needs the owner, because the tyre is flat, the lights are on or the car is blocking a gate, scans the sticker, picks a reason, and the owner gets the alert without their phone number ever being shown.',
+          'The reply travels the other way: the visitor sees it in the browser, and on WhatsApp if they left a number. Stickers are ordered for cars, motorcycles, trucks, microbuses, buses and tuk-tuks.',
+          'Behind it sits a Laravel 12 API with Sanctum tokens, a 14-table schema, and a Flutter app of ten Arabic screens. The scan, alert and reply flow is covered by 41 tests.',
+          'The site around it is bilingual: ten pages in Arabic and ten in English, each with its own language switch, dark mode and install page for the Android build.',
+        ],
+        contents: [
+          'Owner phone number hidden by default, revealed only if the owner chooses',
+          'Public scan page that works in a browser before the app is installed',
+          'Reason list tuned to how people actually park in Egypt',
+          '41 automated tests across the API',
+          'Arabic and English site, generated from one set of content',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/nadah-home.jpg'),
+            alt: 'Nadah Arabic home page with the phone mockup and the sticker explanation',
+            caption: 'Home — Arabic, right to left, with the sticker explainer',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/nadah-en.jpg'),
+            alt: 'Nadah English home page',
+            caption: 'The same page in English',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/nadah-how.jpg'),
+            alt: 'Nadah how it works page with the three steps',
+            caption: 'How it works — scan, alert, reply',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/nadah-download.jpg'),
+            alt: 'Nadah download page with the Android version and install steps',
+            caption: 'Download — the Android build and the install steps',
+            wide: true,
+          },
+        ],
+        note: 'Captured from the public site on 11 December 2026. The Flutter app itself needs an Android device, so these are the web pages rather than the app screens.',
+        cardAlt: 'Nadah home page',
+      },
+      ar: {
+        kicker: 'منتج',
+        title: 'ندّه',
+        sub: 'تنبيهات QR للمركبات',
+        chips: ['Laravel 12', 'Sanctum', 'Pest', 'Flutter'],
+        links: [
+          { label: 'زيارة الموقع', href: NADAH_SITE, external: true },
+          { label: 'النسخة الإنجليزية', href: NADAH_EN, external: true },
+        ],
+        body: [
+          'ندّه ملصق QR على المركبة. من يحتاج صاحبها — لأن الإطار مفرّغ أو الأنوار مفتوحة أو السيارة تسدّ مدخلًا — يمسح الملصق، ويختار السبب، فيصل التنبيه لصاحب المركبة دون أن يظهر رقم هاتفه أبدًا.',
+          'والردّ يسير في الاتجاه الآخر: يراه الزائر في المتصفح، وعلى واتساب إن ترك رقمًا. والملصقات تُطلب للسيارات والدراجات والشاحنات والميكروباصات والأتوبيسات والتوك توك.',
+          'خلف ذلك واجهة Laravel 12 بتوكنات Sanctum، ومخطط من 14 جدولًا، وتطبيق Flutter من عشر شاشات عربية. ومسار المسح والتنبيه والرد مغطّى بـ41 اختبارًا.',
+          'والموقع حوله بلغتين: عشر صفحات بالعربية وعشر بالإنجليزية، لكل منها مبدّل لغتها ووضعها الليلي وصفحة تثبيت نسخة أندرويد.',
+        ],
+        contents: [
+          'رقم صاحب المركبة مخفي افتراضيًا، ويظهر فقط إن اختار هو ذلك',
+          'صفحة مسح عامة تعمل في المتصفح قبل تثبيت التطبيق',
+          'قائمة أسباب مبنية على طريقة الوقوف الفعلية في مصر',
+          '41 اختبارًا آليًا على الواجهة',
+          'موقع عربي وإنجليزي يُولَّد من محتوى واحد',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/nadah-home.jpg'),
+            alt: 'الصفحة الرئيسية العربية لندّه مع صورة الهاتف وشرح الملصق',
+            caption: 'الرئيسية — عربية من اليمين إلى اليسار مع شرح الملصق',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/nadah-en.jpg'),
+            alt: 'الصفحة الرئيسية الإنجليزية لندّه',
+            caption: 'نفس الصفحة بالإنجليزية',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/nadah-how.jpg'),
+            alt: 'صفحة كيف يعمل في ندّه مع الخطوات الثلاث',
+            caption: 'كيف يعمل — مسح، تنبيه، رد',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/nadah-download.jpg'),
+            alt: 'صفحة تحميل ندّه مع إصدار أندرويد وخطوات التثبيت',
+            caption: 'التحميل — نسخة أندرويد وخطوات التثبيت',
+            wide: true,
+          },
+        ],
+        note: 'مأخوذة من الموقع العام في 11 ديسمبر 2026. تطبيق Flutter نفسه يحتاج جهاز أندرويد، فهذه صفحات الويب لا شاشات التطبيق.',
+        cardAlt: 'الصفحة الرئيسية لندّه',
+      },
+    },
+  },
+  {
+    slug: 'phpstorm-theme',
+    num: '04',
+    card: img('/assets/shots/theme-islands.jpg'),
+    cardLink: { href: MARKETPLACE, label: { en: 'VS Code Marketplace', ar: 'متجر VS Code' } },
+    install: 'code --install-extension 0x15b3f.phpstorm-darcula-ismail',
+    copy: {
+      en: {
+        kicker: 'Published',
+        title: 'PhpStorm Darcula & Islands',
+        sub: 'VS Code theme',
+        chips: ['VS Code theme', 'JSON', 'MIT'],
+        links: [{ label: 'Get it on the Marketplace', href: MARKETPLACE, external: true }],
+        body: [
+          'Two dark themes that carry PhpStorm\u2019s colours into VS Code: Darcula, the classic look, and Islands, the default since PhpStorm 2025.3.',
+          'VS Code cannot draw the rounded island panels, so Islands reproduces the frame and panel contrast and the full colour set instead of the corner radius. Both themes are generated from the PhpStorm colour schemes and hand-checked against real PHP, Blade and TypeScript files.',
+          'Published on the VS Code Marketplace under the publisher 0x15b3f, MIT licensed.',
+        ],
+        contents: [
+          'Two themes in one extension: PhpStorm Islands Dark and PhpStorm Darcula',
+          'Built from the PhpStorm colour schemes, token by token',
+          'Checked against PHP, Blade and TypeScript files',
+          'MIT licensed, published as version 0.2.0',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/theme-islands.jpg'),
+            alt: 'VS Code running the PhpStorm Islands Dark theme on a Laravel controller',
+            caption: 'Islands Dark on a Laravel controller',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/theme-darcula.jpg'),
+            alt: 'VS Code running the PhpStorm Darcula theme on a Blade view',
+            caption: 'Darcula on a Blade view',
+            wide: true,
+          },
+        ],
+        note: 'Both captures are VS Code 1.150.0 on Linux with the extension installed from the Marketplace, on 11 December 2026.',
+        cardAlt: 'PhpStorm Islands Dark theme in VS Code',
+      },
+      ar: {
+        kicker: 'منشور',
+        title: 'PhpStorm Darcula & Islands',
+        sub: 'ثيم لـ VS Code',
+        chips: ['ثيم VS Code', 'JSON', 'MIT'],
+        links: [{ label: 'احصل عليه من المتجر', href: MARKETPLACE, external: true }],
+        body: [
+          'ثيمان داكنان ينقلان ألوان PhpStorm إلى VS Code: داركولا، الشكل الكلاسيكي، وآيلاندز، الافتراضي منذ PhpStorm 2025.3.',
+          'لا يستطيع VS Code رسم ألواح آيلاندز المستديرة، فيعيد آيلاندز إنتاج تباين الإطار والألواح ومجموعة الألوان كاملة بدل انحناء الزوايا. والثيمان مولَّدان من مخططات ألوان PhpStorm ومُراجَعان يدويًا على ملفات PHP و Blade و TypeScript حقيقية.',
+          'منشور على متجر VS Code تحت اسم الناشر 0x15b3f، برخصة MIT.',
+        ],
+        contents: [
+          'ثيمان في إضافة واحدة: PhpStorm Islands Dark و PhpStorm Darcula',
+          'مبنيان من مخططات ألوان PhpStorm، رمزًا برمز',
+          'مُراجَعان على ملفات PHP و Blade و TypeScript',
+          'برخصة MIT، منشور كالإصدار 0.2.0',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/theme-islands.jpg'),
+            alt: 'VS Code بثيم PhpStorm Islands Dark على متحكم Laravel',
+            caption: 'Islands Dark على متحكم Laravel',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/theme-darcula.jpg'),
+            alt: 'VS Code بثيم PhpStorm Darcula على واجهة Blade',
+            caption: 'Darcula على واجهة Blade',
+            wide: true,
+          },
+        ],
+        note: 'اللقطتان من VS Code 1.150.0 على لينكس بعد تثبيت الإضافة من المتجر، في 11 ديسمبر 2026.',
+        cardAlt: 'ثيم PhpStorm Islands Dark في VS Code',
+      },
+    },
+  },
+  {
+    slug: 'laravel-egypt-payments',
+    num: '05',
+    card: img('/assets/shots/egypt-payments-card.jpg'),
+    cardLink: { href: 'https://github.com/0x15b3f/laravel-egypt-payments', label: { en: 'Source on GitHub', ar: 'الكود على GitHub' } },
+    copy: {
+      en: {
+      kicker: 'Published',
+      title: 'Laravel Egypt Payments',
+      sub: 'Egyptian payment gateways in one package',
+      chips: ['PHP', 'Laravel', 'Composer', 'Packagist', 'REST APIs'],
+      links: [
+        { label: 'Source on GitHub', href: 'https://github.com/0x15b3f/laravel-egypt-payments', external: true },
+        { label: 'Install from Packagist', href: 'https://packagist.org/packages/0x15b3f/laravel-egypt-payments', external: true },
+      ],
+      body: [
+        'Every Egyptian payment gateway has its own API, its own signature scheme, and its own way of saying a payment went through. This package puts one interface in front of six of them: write the checkout once, then change one line of config to move to another gateway.',
+        'Each driver implements the same five operations: create a payment, create a payment request or link, refund, fetch the current state, and parse a webhook. When a gateway cannot do one of them the driver throws instead of pretending, and capabilities() tells you before you build on it.',
+        'The parts I tested are the parts that break in production: Paymob’s HMAC over its fixed field order, Kashier’s sorted order-hash, Fawry’s comma-joined signature and Stripe’s t=…,v1=… scheme, each against the vector the gateway publishes. Amounts are integer piasters inside the package, and phone numbers are normalised to +20.',
+      ],
+      contents: [
+        'Six drivers: Paymob, Kashier (cards, wallets and InstaPay), Fawry, Geidea, Stripe and a fake driver for tests',
+        'Five operations behind one contract, and capabilities() when a gateway cannot do one',
+        'Payment requests and links: Paymob intention links, Kashier sessions, Fawry reference numbers',
+        'One webhook route per gateway, signature checked before anything is dispatched, 29 tests',
+      ],
+      shots: [
+        { src: img('/assets/shots/egypt-payments-code.jpg'), alt: 'One call, the gateway from config', caption: 'One call, the gateway from config' },
+        { src: img('/assets/shots/egypt-payments-card.jpg'), alt: 'Six drivers, one composer require', caption: 'Six drivers, one composer require' },
+      ],
+      note: '',
+      cardAlt: 'Laravel Egypt Payments',
+      },
+      ar: {
+      kicker: 'منشور',
+      title: 'Laravel Egypt Payments',
+      sub: 'بوابات الدفع المصرية في باكدج واحد',
+      chips: ['PHP', 'Laravel', 'Composer', 'Packagist', 'REST APIs'],
+      links: [
+        { label: 'الكود على GitHub', href: 'https://github.com/0x15b3f/laravel-egypt-payments', external: true },
+        { label: 'التثبيت من Packagist', href: 'https://packagist.org/packages/0x15b3f/laravel-egypt-payments', external: true },
+      ],
+      body: [
+        'كل بوابة دفع مصرية لها واجهة برمجية مختلفة، وطريقة توقيع مختلفة، وطريقتها في القول إن الدفع نجح. هذا الباكدج يضع واجهة واحدة أمام ست منها: تكتب الدفع مرة واحدة، ثم تغيّر سطرًا في الإعدادات للانتقال إلى بوابة أخرى.',
+        'كل درايفر ينفّذ نفس العمليات الخمس: إنشاء دفعة، وإنشاء طلب دفع أو لينك، والاسترجاع، وسؤال البوابة عن حالة دفعة، وقراءة الـwebhook. وحين لا تستطيع بوابة تنفيذ إحداها يرمي الدرايفر استثناءً بدل أن يدّعي النجاح، وتقول لك capabilities() ذلك قبل أن تبني عليه.',
+        'والأجزاء التي اختبرتها هي التي تنكسر في الإنتاج: توقيع HMAC عند بايموب بترتيب حقوله الثابت، وتوقيع كاشير المرتّب أبجديًا، وتوقيع فوري المفصول بفواصل، ونمط توقيع سترايب t=…,v1=…، كل واحد مقابل النموذج الذي تنشره البوابة نفسها. والمبالغ داخل الباكدج بالقروش كأعداد صحيحة، وأرقام الهواتف تُوحَّد إلى +20.',
+      ],
+      contents: [
+        'ستة درايفرات: بايموب، وكاشير (كروت ومحافظ وإنستاپاي)، وفوري، وجيديا، وسترايب، ودرايفر وهمي للاختبار',
+        'خمس عمليات خلف عقد واحد، و capabilities() حين لا تستطيع بوابة تنفيذ إحداها',
+        'طلبات ولينكات دفع: لينك نية عند بايموب، وجلسة عند كاشير، ورقم مرجعي عند فوري',
+        'مسار webhook لكل بوابة، والتوقيع يُتحقق منه قبل إرسال أي حدث، و29 اختبارًا',
+      ],
+      shots: [
+        { src: img('/assets/shots/egypt-payments-code.jpg'), alt: 'نداء واحد، والبوابة من الإعدادات', caption: 'نداء واحد، والبوابة من الإعدادات' },
+        { src: img('/assets/shots/egypt-payments-card.jpg'), alt: 'ستة درايفرات، وأمر تثبيت واحد', caption: 'ستة درايفرات، وأمر تثبيت واحد' },
+      ],
+      note: '',
+      cardAlt: 'Laravel Egypt Payments',
+      },
+    },
+  },
+  {
+    slug: 'saytar',
+    num: '06',
+    card: img('/assets/shots/saytar-card.jpg'),
+    cardLink: { href: 'https://saytar-site.vercel.app/', label: { en: 'Open the site', ar: 'افتح الموقع' } },
+    copy: {
+      en: {
+      kicker: 'Product',
+      title: 'Saytar',
+      alt: 'سيطر',
+      sub: 'Android control panel for the WE router',
+      chips: ['Android', 'Java', 'Networking', 'HTTP', 'AES-256-GCM'],
+      links: [
+        { label: 'Open the site', href: 'https://saytar-site.vercel.app/', external: true },
+      ],
+      body: [
+        'Saytar is an Android app that does the job of the router page, from the phone: it finds the router on the network, signs in, and shows the line speed, the month\'s usage and every device that is connected.',
+        'Any device can be blocked with one tap, and the block happens on the router itself, so it holds even when the phone is not around. The Wi-Fi name and password, content blocking, a limit per device and a speed test live in the same app.',
+        'The app talks to the router over its own HTTP interface. Each router model gets its own profile, and the first one is the Huawei HG8145V5 that WE installs. The router password stays in the Android Keystore, encrypted with AES-256-GCM, and never leaves the device.',
+      ],
+      contents: [
+        'Finds the router on the local network and signs in',
+        'Current upload and download speed, with daily and weekly usage',
+        'Every connected device, with one-click blocking on the router',
+        'Wi-Fi name and password, content blocking and a limit per device',
+        'Arabic and English, dark and light, phone and tablet',
+      ],
+      shots: [],
+      screensLink: {
+        href: 'https://saytar-site.vercel.app/',
+        label: 'The screens live on the site: open saytar-site.vercel.app',
+      },
+      note: '',
+      cardAlt: 'Saytar home screen with the router status, current speed and the Wi-Fi code',
+      },
+      ar: {
+      kicker: 'منتج',
+      title: 'Saytar',
+      alt: 'سيطر',
+      sub: 'تطبيق أندرويد للتحكم في راوتر WE',
+      chips: ['Android', 'Java', 'Networking', 'HTTP', 'AES-256-GCM'],
+      links: [
+        { label: 'افتح الموقع', href: 'https://saytar-site.vercel.app/', external: true },
+      ],
+      body: [
+        'سيطر تطبيق أندرويد يعمل عمل صفحة الراوتر، لكن من الموبايل: يجد الراوتر على الشبكة، ويسجّل الدخول، ويعرض سرعة الخط واستهلاك الشهر وكل جهاز متصل.',
+        'أي جهاز يُحجب بكبسة واحدة، والحجب يحدث على الراوتر نفسه، فيبقى حتى لو لم يكن الموبايل معك. واسم الواي فاي وكلمة سرها وحجب المحتوى وحد لكل جهاز واختبار السرعة كلها في التطبيق نفسه.',
+        'التطبيق يتحدث مع الراوتر عبر واجهته الخاصة. ولكل موديل ملف تعريف خاص، وأولها Huawei HG8145V5 الذي تركّبه WE. وكلمة سر الراوتر تبقى في Android Keystore مشفّرة بـAES-256-GCM، ولا تخرج من الجهاز.',
+      ],
+      contents: [
+        'يجد الراوتر على الشبكة المحلية ويسجّل الدخول',
+        'سرعة الرفع والتنزيل الحالية، مع الاستهلاك اليومي والأسبوعي',
+        'كل جهاز متصل، مع حجب بكبسة على الراوتر',
+        'اسم الواي فاي وكلمة سرها وحجب المحتوى وحد لكل جهاز',
+        'اختبار سرعة، وكود QR لمشاركة الواي فاي',
+        'عربي وإنجليزي، داكن وفاتح، موبايل وتابلت',
+      ],
+      shots: [],
+      screensLink: {
+        href: 'https://saytar-site.vercel.app/',
+        label: 'الشاشات على الموقع نفسه: افتح saytar-site.vercel.app',
+      },
+      note: '',
+      cardAlt: 'شاشة سيطر الرئيسية بحالة الراوتر والسرعة وكود الواي فاي',
+      },
+    },
+  },
+];
+
+export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
+export const projectCopy = (project: Project, lang: Locale) => project.copy[lang];
