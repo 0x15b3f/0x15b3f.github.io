@@ -1,19 +1,21 @@
 'use client';
 
 /**
- * agent-swarm-build (MIT, agentic-build.lenvio.dev): the page is wiped to a
- * blank canvas in its own colours and a crew of agent cursors rebuilds it in
- * reading order, the way the reference reel does it.
+ * agent-swarm-build (MIT, agentic-build.lenvio.dev): a crew of agent cursors
+ * frames and fills the real markup in front of you.
  *
- * Plays on every load of the home page (no session gate), skips itself for
- * reduced motion, and leaves a small replay button once it is done.
+ * Each section gets its own short build, started when that section comes into
+ * view, so the page is built as you scroll instead of being swept in one go.
+ * A section that has been built never rebuilds, the whole thing plays once per
+ * browser session, and a small button replays it.
  */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 type SwarmApi = {
   start: (options: Record<string, unknown>) => unknown;
   replay?: (options: Record<string, unknown>) => unknown;
-  stop?: () => void;
+  skip?: () => void;
+  destroy?: () => void;
 };
 declare global {
   interface Window {
@@ -21,30 +23,25 @@ declare global {
   }
 }
 
+const KEY = 'swarm-build-played';
 const COLORS = ['#7257ff', '#9a86ff', '#8b74ff', '#b9a9ff', '#c9bcff', '#6d5bd0'];
 
-/**
- * Tuned for speed and calm: the whole show is capped at a few seconds
- * (duration is the swarm clock; wall time is duration / speed), a smaller crew
- * does bigger steps, and only the working cursor carries a name.
- */
-const OPTIONS = {
+const BASE = {
   once: false,
-  agents: 10,
-  mobileAgents: 6,
-  join: 2,
-  speed: 3,
-  duration: 6000,
-  mobileDuration: 5000,
-  delay: 80,
-  prologue: 120,
+  speed: 1.5,
   typing: true,
   drag: true,
   think: false,
-  summary: true,
+  summary: false,
   rulers: true,
   labels: 'active',
   colors: COLORS,
+  hud: false,
+  touring: false,
+  roam: false,
+  returnToTop: false,
+  prologue: 0,
+  delay: 0,
 };
 
 const ICON = (
@@ -55,8 +52,74 @@ const ICON = (
 );
 
 export default function SwarmBuild() {
-  const [done, setDone] = useState(false);
+  const [showReplay, setShowReplay] = useState(false);
   const [arabic, setArabic] = useState(false);
+  const started = useRef<Set<Element>>(new Set());
+  const observer = useRef<IntersectionObserver | null>(null);
+  const phone = useRef(false);
+
+  const play = useCallback((el: HTMLElement) => {
+    if (started.current.has(el)) return;
+    started.current.add(el);
+    try {
+      sessionStorage.setItem(KEY, '1');
+    } catch {
+      /* private mode: just play */
+    }
+    setShowReplay(true);
+
+    const run = () => {
+      try {
+        window.AgentSwarm?.start({
+          ...BASE,
+          root: el,
+          agents: phone.current ? 4 : 6,
+          join: 1,
+          duration: 2600,
+          mobileDuration: 2200,
+        });
+      } catch {
+        /* decoration only: never break the page for it */
+      }
+    };
+
+    if (window.AgentSwarm) {
+      run();
+      return;
+    }
+
+    const existing = document.getElementById('swarm-build-lib') as HTMLScriptElement | null;
+    if (existing) {
+      existing.addEventListener('load', run, { once: true });
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.id = 'swarm-build-lib';
+    script.src = '/vendor/agent-swarm-build.min.js';
+    script.async = true;
+    script.addEventListener('load', run, { once: true });
+    document.body.appendChild(script);
+  }, []);
+
+  const observeAll = useCallback(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section'));
+    if (!sections.length) return;
+    observer.current?.disconnect();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          io.unobserve(el);
+          play(el);
+        }
+      },
+      { rootMargin: '160px 0px 160px 0px', threshold: 0.01 },
+    );
+    sections.forEach((section) => io.observe(section));
+    observer.current = io;
+  }, [play]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -66,55 +129,40 @@ export default function SwarmBuild() {
     if (path !== '' && path !== '/ar') return;
 
     setArabic((document.documentElement.lang || '').toLowerCase().startsWith('ar'));
+    phone.current = window.matchMedia('(max-width: 700px)').matches;
 
-    const onComplete = () => setDone(true);
-    window.addEventListener('agentswarm:complete', onComplete);
-
-    const run = () => {
-      try {
-        window.AgentSwarm?.start(OPTIONS);
-      } catch {
-        /* decoration only: never break the page for it */
-      }
-    };
-
-    if (window.AgentSwarm) {
-      run();
-      return () => window.removeEventListener('agentswarm:complete', onComplete);
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(KEY) === '1';
+    } catch {
+      seen = false;
+    }
+    if (seen) {
+      setShowReplay(true);
+      return;
     }
 
-    const existing = document.getElementById('swarm-build-lib') as HTMLScriptElement | null;
-    if (existing) {
-      existing.addEventListener('load', run);
-      return () => {
-        existing.removeEventListener('load', run);
-        window.removeEventListener('agentswarm:complete', onComplete);
-      };
-    }
-
-    const script = document.createElement('script');
-    script.id = 'swarm-build-lib';
-    script.src = '/vendor/agent-swarm-build.min.js';
-    script.async = true;
-    script.addEventListener('load', run);
-    document.body.appendChild(script);
-    return () => {
-      script.removeEventListener('load', run);
-      window.removeEventListener('agentswarm:complete', onComplete);
-    };
-  }, []);
+    observeAll();
+    return () => observer.current?.disconnect();
+  }, [observeAll]);
 
   const replay = useCallback(() => {
-    setDone(false);
     try {
-      if (window.AgentSwarm?.replay) window.AgentSwarm.replay(OPTIONS);
-      else window.AgentSwarm?.start(OPTIONS);
+      window.AgentSwarm?.skip?.();
     } catch {
-      /* decoration only */
+      /* nothing running */
     }
-  }, []);
+    started.current = new Set();
+    try {
+      sessionStorage.removeItem(KEY);
+    } catch {
+      /* ignore */
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    observeAll();
+  }, [observeAll]);
 
-  if (!done) return null;
+  if (!showReplay) return null;
 
   const label = arabic ? 'أعد تشغيل البناء' : 'Replay the build';
 
