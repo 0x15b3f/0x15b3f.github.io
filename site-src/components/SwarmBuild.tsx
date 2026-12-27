@@ -142,8 +142,13 @@ export default function SwarmBuild() {
       return;
     }
 
-    observeAll();
-    return () => observer.current?.disconnect();
+    // The home page opens with its own loader; let it clear before the build.
+    const delay = document.querySelector('.loader') ? 1650 : 0;
+    const timer = window.setTimeout(observeAll, delay);
+    return () => {
+      window.clearTimeout(timer);
+      observer.current?.disconnect();
+    };
   }, [observeAll]);
 
   const replay = useCallback(() => {
