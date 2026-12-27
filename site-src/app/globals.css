@@ -466,3 +466,20 @@
 @keyframes cur-click{0%,52%{opacity:0;transform:scale(.4)}56%{opacity:.9;transform:scale(1)}64%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.stage-cursor,.stage-click{animation:none}.stage-click{display:none}}
 @media (max-width:600px){.stage-cursor{width:11px;height:11px}.stage-screen{transform:none;margin-bottom:-12px}}
+
+/* --- site-wide cursor layer: cursors drifting and clicking over each section --- */
+.cursor-field{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;contain:strict}
+.cf-cursor{position:absolute;width:16px;height:16px;fill:#fff;stroke:rgba(12,10,24,.55);stroke-width:1.1;opacity:.55;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28));will-change:transform}
+.cf-a{top:22%;left:11%;animation:cf-drift-a 19s cubic-bezier(.45,0,.55,1) infinite}
+.cf-b{top:64%;left:72%;opacity:.42;animation:cf-drift-b 23s cubic-bezier(.45,0,.55,1) infinite}
+.cf-c{top:44%;left:38%;opacity:.34;animation:cf-drift-c 27s cubic-bezier(.45,0,.55,1) infinite}
+.cf-ring{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:1.5px solid var(--brand);opacity:0}
+.cf-ring-a{top:22%;left:11%;animation:cf-ring-a 19s ease-out infinite}
+.cf-ring-b{top:64%;left:72%;animation:cf-ring-b 23s ease-out infinite}
+@keyframes cf-drift-a{0%,100%{transform:translate3d(0,0,0)}22%{transform:translate3d(16vw,5vh,0)}48%{transform:translate3d(7vw,19vh,0)}72%{transform:translate3d(24vw,11vh,0)}}
+@keyframes cf-drift-b{0%,100%{transform:translate3d(0,0,0)}26%{transform:translate3d(-17vw,-9vh,0)}58%{transform:translate3d(-6vw,7vh,0)}80%{transform:translate3d(-25vw,-3vh,0)}}
+@keyframes cf-drift-c{0%,100%{transform:translate3d(0,0,0)}30%{transform:translate3d(11vw,-13vh,0)}62%{transform:translate3d(-9vw,-6vh,0)}85%{transform:translate3d(6vw,8vh,0)}}
+@keyframes cf-ring-a{0%,18%{opacity:0;transform:scale(.4)}21%{opacity:.85;transform:scale(1)}28%{opacity:0;transform:scale(2)}100%{opacity:0;transform:scale(2)}}
+@keyframes cf-ring-b{0%,58%{opacity:0;transform:scale(.4)}61%{opacity:.75;transform:scale(1)}68%{opacity:0;transform:scale(1.9)}100%{opacity:0;transform:scale(1.9)}}
+@media (prefers-reduced-motion:reduce){.cursor-field{display:none}}
+@media (max-width:600px){.cf-cursor{width:13px;height:13px}.cf-c{display:none}}

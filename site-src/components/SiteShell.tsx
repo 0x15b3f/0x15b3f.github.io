@@ -3,6 +3,7 @@ import { img } from '../lib/cdn';
 import { Cairo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import '../app/globals.css';
 import Topbar from './Topbar';
+import CursorField from './CursorField';
 import Footer from './Footer';
 import Reveal from './Reveal';
 import { copy, dir, type Locale } from '../data/copy';
@@ -108,6 +109,7 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
       <Topbar lang={lang} />
       <main id="main">{children}</main>
       <Footer lang={lang} />
+      <CursorField />
       <Reveal />
     </>
   );
