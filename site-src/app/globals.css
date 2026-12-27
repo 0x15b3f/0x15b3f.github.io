@@ -546,17 +546,6 @@ body #magicPointer{background:var(--brand);box-shadow:0 0 12px color-mix(in srgb
 @keyframes build-piece{0%{opacity:0;transform:translateY(14px) scale(.985)}100%{opacity:1;transform:none}}
 @keyframes build-frame{0%{opacity:0;clip-path:inset(0 100% 100% 0)}10%{opacity:.9}55%{clip-path:inset(0 0 100% 0);opacity:.9}100%{clip-path:inset(0 0 0 0);opacity:.35}}
 
-/* ---------- cursor: the brand eye instead of a ring ---------- */
-html{--eye-cursor:url('/cursor/eye-32.png') 1 1,auto}
-html[data-theme=dark]{--eye-cursor:url('/cursor/eye-dark-32.png') 1 1,auto}
-@media (min-resolution:2dppx),(min-resolution:192dpi){
-  html{--eye-cursor:url('/cursor/eye-64.png') 2 2,auto}
-  html[data-theme=dark]{--eye-cursor:url('/cursor/eye-dark-64.png') 2 2,auto}
-}
-html,body{cursor:var(--eye-cursor)}
-a,button,[role=button],summary,label,select,input[type=checkbox],input[type=radio],input[type=submit],input[type=button]{cursor:pointer}
-input[type=text],input[type=email],input[type=search],input[type=tel],input[type=url],textarea{cursor:text}
-
 /* ---------- agent-swarm-build: quieter overlay ---------- */
 .asb-ui .asb-tag{font:600 9px/11px var(--asb-font,inherit);padding:1px 5px 1px 4px;border-radius:2px 6px 6px 6px;box-shadow:none;opacity:.82;letter-spacing:0}
 .asb-ui .asb-sel{border-width:1px;opacity:.6}
