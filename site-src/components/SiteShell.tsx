@@ -66,13 +66,13 @@ export function metadataFor(lang: Locale, page?: { path: string; title: string; 
       title: page ? page.title : t.ogTitle,
       description: page?.description ?? t.ogDescription,
       locale: lang === 'ar' ? 'ar_EG' : 'en_US',
-      images: [{ url: img('/me.png') }],
+      images: [{ url: img('/assets/ismail-800.jpg') }],
     },
     twitter: {
       card: 'summary_large_image',
       title: page ? page.title : t.ogTitle,
       description: page?.description ?? t.ogDescription,
-      images: [img('/me.png')],
+      images: [img('/assets/ismail-800.jpg')],
     },
   };
 }
