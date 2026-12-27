@@ -105,6 +105,29 @@ export default function Topbar({ lang = 'en' }: { lang?: Locale }) {
 
         <div className="topbar-actions">
           <button
+            className="icon-btn theme-toggle"
+            type="button"
+            aria-label={t.themeLabel}
+            aria-pressed={light ? 'true' : 'false'}
+            onClick={toggle}
+          >
+            <svg className="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
+            </svg>
+            <svg className="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" />
+            </svg>
+          </button>
+          <a className="icon-btn lang-toggle" href={otherHref} aria-label={t.langLabel} hrefLang={other} title={t.langLabel}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="8.6" />
+              <path d="M3.4 12h17.2" />
+              <path d="M12 3.4c2.5 2.5 2.5 14.7 0 17.2" />
+              <path d="M12 3.4c-2.5 2.5-2.5 14.7 0 17.2" />
+            </svg>
+          </a>
+          <button
             className="icon-btn menu-btn"
             type="button"
             aria-label={menu ? t.closeMenu : t.openMenu}
@@ -120,29 +143,6 @@ export default function Topbar({ lang = 'en' }: { lang?: Locale }) {
             </svg>
             <svg className="i-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
               <path d="M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" />
-            </svg>
-          </button>
-          <a className="icon-btn lang-toggle" href={otherHref} aria-label={t.langLabel} hrefLang={other} title={t.langLabel}>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="8.6" />
-              <path d="M3.4 12h17.2" />
-              <path d="M12 3.4c2.5 2.5 2.5 14.7 0 17.2" />
-              <path d="M12 3.4c-2.5 2.5-2.5 14.7 0 17.2" />
-            </svg>
-          </a>
-          <button
-            className="icon-btn theme-toggle"
-            type="button"
-            aria-label={t.themeLabel}
-            aria-pressed={light ? 'true' : 'false'}
-            onClick={toggle}
-          >
-            <svg className="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-              <circle cx="12" cy="12" r="4.2" />
-              <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
-            </svg>
-            <svg className="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z" />
             </svg>
           </button>
         </div>

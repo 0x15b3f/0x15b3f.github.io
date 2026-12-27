@@ -8,14 +8,17 @@ export default async function StatCards({ lang }: { lang: Locale }) {
     { num: String(yearsOfExperience()), label: t.years },
     { num: '109', label: t.tests },
     { num: String(repos), label: t.repos },
-    { num: '450+', label: t.listings },
+    { num: '450', label: t.listings },
   ];
   return (
     <div className="wrap">
       <div className="stats reveal" style={{ '--d': '420ms' } as React.CSSProperties}>
         {stats.map((stat) => (
           <div className="stat" key={stat.label}>
-            <span className="stat-num">{stat.num}</span>
+            <span className="stat-num">
+              <span className="stat-value">{stat.num}</span>
+              <span className="stat-plus" aria-hidden="true">+</span>
+            </span>
             <span className="stat-label">{stat.label}</span>
           </div>
         ))}
