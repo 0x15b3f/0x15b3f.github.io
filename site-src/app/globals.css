@@ -467,19 +467,29 @@
 @media (prefers-reduced-motion:reduce){.stage-cursor,.stage-click{animation:none}.stage-click{display:none}}
 @media (max-width:600px){.stage-cursor{width:11px;height:11px}.stage-screen{transform:none;margin-bottom:-12px}}
 
-/* --- site-wide cursor layer: cursors drifting and clicking over each section --- */
-.cursor-field{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;contain:strict}
-.cf-cursor{position:absolute;width:16px;height:16px;fill:#fff;stroke:rgba(12,10,24,.55);stroke-width:1.1;opacity:.55;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28));will-change:transform}
-.cf-a{top:22%;left:11%;animation:cf-drift-a 19s cubic-bezier(.45,0,.55,1) infinite}
-.cf-b{top:64%;left:72%;opacity:.42;animation:cf-drift-b 23s cubic-bezier(.45,0,.55,1) infinite}
-.cf-c{top:44%;left:38%;opacity:.34;animation:cf-drift-c 27s cubic-bezier(.45,0,.55,1) infinite}
-.cf-ring{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:1.5px solid var(--brand);opacity:0}
-.cf-ring-a{top:22%;left:11%;animation:cf-ring-a 19s ease-out infinite}
-.cf-ring-b{top:64%;left:72%;animation:cf-ring-b 23s ease-out infinite}
-@keyframes cf-drift-a{0%,100%{transform:translate3d(0,0,0)}22%{transform:translate3d(16vw,5vh,0)}48%{transform:translate3d(7vw,19vh,0)}72%{transform:translate3d(24vw,11vh,0)}}
-@keyframes cf-drift-b{0%,100%{transform:translate3d(0,0,0)}26%{transform:translate3d(-17vw,-9vh,0)}58%{transform:translate3d(-6vw,7vh,0)}80%{transform:translate3d(-25vw,-3vh,0)}}
-@keyframes cf-drift-c{0%,100%{transform:translate3d(0,0,0)}30%{transform:translate3d(11vw,-13vh,0)}62%{transform:translate3d(-9vw,-6vh,0)}85%{transform:translate3d(6vw,8vh,0)}}
-@keyframes cf-ring-a{0%,18%{opacity:0;transform:scale(.4)}21%{opacity:.85;transform:scale(1)}28%{opacity:0;transform:scale(2)}100%{opacity:0;transform:scale(2)}}
-@keyframes cf-ring-b{0%,58%{opacity:0;transform:scale(.4)}61%{opacity:.75;transform:scale(1)}68%{opacity:0;transform:scale(1.9)}100%{opacity:0;transform:scale(1.9)}}
-@media (prefers-reduced-motion:reduce){.cursor-field{display:none}}
-@media (max-width:600px){.cf-cursor{width:13px;height:13px}.cf-c{display:none}}
+/* --- built by agents: a named cursor places things in each section, then leaves --- */
+.agent-host{position:relative}
+.agent-cursor{position:absolute;left:9%;top:16%;z-index:5;width:16px;height:16px;pointer-events:none;opacity:0;will-change:transform}
+.agent-cursor svg{width:16px;height:16px;display:block;fill:#fff;stroke:rgba(12,10,24,.5);stroke-width:1.1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.agent-tag{position:absolute;left:15px;top:15px;font-family:var(--mono);font-size:9.5px;line-height:1;letter-spacing:.02em;padding:.3rem .42rem;border-radius:5px;color:#fff;background:var(--brand);white-space:nowrap;box-shadow:0 6px 16px -8px rgba(114,87,255,.9)}
+.agent-2 .agent-tag{background:#12a594}
+.agent-3 .agent-tag{background:#d9730d}
+.agent-ghost{position:absolute;left:-7px;top:-5px;width:72px;height:44px;border:1px dashed var(--brand);border-radius:7px;background:rgba(114,87,255,.09);opacity:0}
+.agent-ring{position:absolute;left:4px;top:6px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:1.5px solid var(--brand);opacity:0}
+@keyframes agent-run{0%{opacity:0;transform:translate3d(0,0,0) scale(.92)}7%{opacity:1;transform:translate3d(0,0,0) scale(1)}34%{opacity:1;transform:translate3d(13vw,5vh,0)}58%{opacity:1;transform:translate3d(29vw,13vh,0)}76%{opacity:1;transform:translate3d(20vw,19vh,0)}90%{opacity:1}100%{opacity:0;transform:translate3d(25vw,21vh,0)}}
+@keyframes agent-drag{0%,8%{opacity:0;transform:translate3d(0,0,0) scale(.9)}16%{opacity:1;transform:translate3d(0,0,0) scale(1)}34%{opacity:.9;transform:translate3d(13vw,5vh,0)}58%{opacity:.9;transform:translate3d(29vw,13vh,0)}64%{opacity:0;transform:translate3d(29vw,13vh,0) scale(.96)}100%{opacity:0}}
+@keyframes agent-click{0%,58%{opacity:0;transform:scale(.4)}61%{opacity:.9;transform:scale(1)}69%{opacity:0;transform:scale(2.1)}100%{opacity:0;transform:scale(2.1)}}
+@media (prefers-reduced-motion:no-preference){
+  section.is-in .agent-cursor{animation:agent-run 3.6s cubic-bezier(.34,0,.28,1) .2s forwards}
+  section.is-in .agent-ghost{animation:agent-drag 3.6s cubic-bezier(.34,0,.28,1) .2s forwards}
+  section.is-in .agent-ring{animation:agent-click 3.6s ease-out .2s forwards}
+  /* elements drop into place one by one with a selection outline, like they are being added */
+  .reveal.is-in{animation:agent-place .9s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0s)}
+  @keyframes agent-place{0%{outline:1px dashed rgba(114,87,255,.55);outline-offset:9px}55%{outline:1px dashed rgba(114,87,255,.22);outline-offset:5px}100%{outline:1px dashed transparent;outline-offset:0}}
+}
+@media (max-width:600px){.agent-cursor{display:none}}
+
+/* --- magicmouse.js ring, in the site's colors --- */
+body #magicMouseCursor{border-color:color-mix(in srgb,var(--brand) 62%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--brand) 12%,transparent)}
+body #magicPointer{background:var(--brand);box-shadow:0 0 12px color-mix(in srgb,var(--brand) 70%,transparent)}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){body #magicMouseCursor,body #magicPointer{display:none}}
