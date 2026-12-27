@@ -47,13 +47,13 @@ export default function Footer({ lang = 'en' }: { lang?: Locale }) {
             </a>
           </li>
           <li>
-            <span className="footer-social-pending" aria-disabled="true" title="Instagram (link coming)" aria-label="Instagram">
+            <a href="https://www.instagram.com/0x15b3f" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram">
               <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
                 <circle cx="12" cy="12" r="4.1" />
                 <circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none" />
               </svg>
-            </span>
+            </a>
           </li>
         </ul>
         <a className="to-top" href={`${base(lang)}/#top`}>
