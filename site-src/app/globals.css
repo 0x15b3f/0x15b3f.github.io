@@ -384,3 +384,54 @@
   .footer-social a,
   .footer-social-pending { width: 40px; height: 40px; border-radius: 12px; }
 }
+
+/* ---- scroll performance pass -------------------------------------------------
+   backdrop-filter re-samples everything under the element on every frame; on a
+   phone GPU a page full of them is what makes scrolling drag. Keep the blur only
+   where it is actually seen over moving content. */
+.icon-btn,
+.btn,
+.card,
+.card-action,
+.stat,
+.orbit-badge,
+.to-top,
+.footer-social a,
+.menu-panel {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* header keeps its frosted look on desktop, goes near-opaque on phones */
+.topbar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+}
+@media (min-width: 761px) {
+  .topbar {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+  }
+}
+
+/* the tech badges sit on the photo, so they get opacity instead of a blur */
+.orbit-badge { background: color-mix(in srgb, var(--surface) 94%, transparent); }
+[data-theme=dark] .orbit-badge { background: rgba(255, 255, 255, 0.94); }
+
+/* one static hero glow on phones instead of a 24s repaint loop */
+@media (max-width: 760px) {
+  .hero:before { animation: none; will-change: auto; transform: none; }
+  /* fewer things animating at the same time on phones */
+  .orbit-badge { animation: arc-sway-rev 11s ease-in-out infinite alternate; }
+  .to-top.is-shown { animation: none; }
+}
+
+/* thumbnails: no permanent layer promotion, only while hovering */
+.card img,
+.card-media img { will-change: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover img,
+  .card:hover .card-media img { will-change: transform; }
+}

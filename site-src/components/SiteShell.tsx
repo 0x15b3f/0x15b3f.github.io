@@ -26,6 +26,7 @@ const cairo = Cairo({
   weight: ['400', '600', '700'],
   variable: '--font-arabic',
   display: 'swap',
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({

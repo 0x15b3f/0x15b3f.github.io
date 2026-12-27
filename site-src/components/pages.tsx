@@ -154,7 +154,7 @@ export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) 
         <div className="gallery">
           {c.shots.map((shot, i) => (
             <figure key={shot.src} id={`shot-${i + 1}`} className={shot.wide ? 'wide' : undefined}>
-              <img src={shot.src} alt={shot.alt} width={1400} height={875} decoding="async" />
+              <img src={shot.src} alt={shot.alt} width={1400} height={875} loading="lazy" decoding="async" />
               <figcaption>{shot.caption}</figcaption>
             </figure>
           ))}

@@ -27,7 +27,7 @@ export function ProjectCards({ lang, from = 0, to = 99 }: { lang: Locale; from?:
             style={{ '--d': `${i * 70}ms` } as React.CSSProperties}
           >
             <span className="card-media">
-              <img src={project.card} alt={c.cardAlt} width={1400} height={875} decoding="async" />
+              <img src={project.card} alt={c.cardAlt} width={1400} height={875} loading="lazy" decoding="async" />
             </span>
             <span className="card-body">
               <span className="card-meta">

@@ -162,6 +162,7 @@ export default function Home() {
                         alt={c.cardAlt}
                         width={1400}
                         height={875}
+                        loading="lazy"
                         decoding="async"
                       />
                     </span>

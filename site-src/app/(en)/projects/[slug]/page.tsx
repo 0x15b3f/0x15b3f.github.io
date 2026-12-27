@@ -104,6 +104,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 alt={shot.alt}
                 width={1400}
                 height={875}
+                loading="lazy"
                 decoding="async"
               />
               <figcaption>{shot.caption}</figcaption>
