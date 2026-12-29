@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from 'next/font/google';
+import { Hanken_Grotesk, IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { CDN, img } from '../lib/cdn';
 
@@ -10,7 +10,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-const displayFace = Archivo({
+const displayFace = Hanken_Grotesk({
   subsets: ['latin'],
   weight: ['600', '700'],
   variable: '--font-display-serif',
