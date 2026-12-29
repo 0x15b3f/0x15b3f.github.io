@@ -13,6 +13,10 @@ export const CDN = 'https://res.cloudinary.com/yduv1kbg/image/upload/q_100/portf
  * real screenshots replace them.
  */
 const LOCAL_ONLY = new Set([
+  // Added 29 December 2026: captured from the live site, served from the repo so the
+  // PNG reaches the card and the project page byte for byte as it was captured.
+  '/assets/shots/masmouh-landing.png',
+  '/assets/shots/masmouh-check.png',
   '/assets/shots/saytar-home.jpg',
   '/assets/shots/saytar-speed.jpg',
   '/assets/shots/saytar-wifi.jpg',
