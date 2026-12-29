@@ -14,11 +14,11 @@ export const services: Record<Locale, ServicesCopy> = {
   en: {
     eyebrow: 'Services',
     title: 'What I build',
-    lede: 'Backend work, end to end: the database, the API, the screens the staff actually use, and the tests that keep them honest. If a phone app is part of the job, I build the Flutter client too.',
+    lede: 'Backend work, end to end. The database, the API, the screens the staff use every day, and the tests that keep them honest. If a phone app is part of the job, I build the Flutter client too.',
     items: [
       {
         title: 'A Laravel system from scratch',
-        body: 'A business runs on rules, and the software has to hold them. I start from the schema and work outward: invoices that add up, stock that balances, permissions that do not leak.',
+        body: 'A business runs on rules, and the software has to hold them. I start at the schema and work outward, because a wrong relationship costs a week later. Invoices that add up, stock that balances, permissions that do not leak.',
         points: [
           'Database design and migrations',
           'Admin panel in Livewire or Blade',
@@ -28,7 +28,7 @@ export const services: Record<Locale, ServicesCopy> = {
       },
       {
         title: 'An API for a mobile app',
-        body: 'A Laravel API with token auth that a Flutter or React Native client can live on: predictable responses, pagination that holds, and error shapes the app can render.',
+        body: 'A Laravel API that a Flutter or React Native client can live on. Predictable responses, pagination that still holds when the table grows, and error shapes the app can actually render.',
         points: [
           'REST endpoints with Sanctum tokens',
           'Role-based access, checked per record',
@@ -38,7 +38,7 @@ export const services: Record<Locale, ServicesCopy> = {
       },
       {
         title: 'Taking over a system that already exists',
-        body: 'The hardest work is usually in code someone else wrote. I read it first, write tests around what it does today, then change it without breaking the parts that work.',
+        body: 'The hardest work is usually in code someone else wrote. I read it first and write tests around what it does today, so the parts that work survive the change.',
         points: [
           'A written read of the codebase before any change',
           'Tests around the flows that must not break',
@@ -48,7 +48,7 @@ export const services: Record<Locale, ServicesCopy> = {
       },
       {
         title: 'Security and correctness review',
-        body: 'The bugs that cost money are usually boring: a route that skips a permission check, a total that trusts the client, a query that leaks another branch\u2019s rows.',
+        body: 'The bugs that cost money are boring ones. A route that skips a permission check, a total that trusts the browser, a query that leaks another branch\u2019s rows.',
         points: [
           'OWASP Top 10 pass over the routes and forms',
           'Authorization checked per record, not per page',
@@ -75,11 +75,11 @@ export const services: Record<Locale, ServicesCopy> = {
   ar: {
     eyebrow: 'الخدمات',
     title: 'ما أبنيه',
-    lede: 'عمل على الخادم من أوله إلى آخره: قاعدة البيانات، والـ API، والشاشات التي يستخدمها الفريق فعلًا، والاختبارات التي تحفظها. وإن كان في العمل تطبيق موبايل، أبني عميل Flutter أيضًا.',
+    lede: 'شغل باك اند من أوله لآخره. قاعدة البيانات، والـ API، والشاشات اللي الفريق بيستخدمها كل يوم، والاختبارات اللي بتحفظها. ولو الشغل فيه تطبيق موبايل، أبني عميل Flutter كمان.',
     items: [
       {
         title: 'نظام Laravel من الصفر',
-        body: 'العمل يسير بقواعد، والبرنامج يجب أن يحفظها. أبدأ من المخطط وأتوسّع للخارج: فواتير تُجمع صح، ومخزون يتوازن، وصلاحيات لا تتسرّب.',
+        body: 'العمل ماشي بقواعد، والبرنامج لازم يحفظها. أبدأ من المخطط وأتوسّع للخارج، لأن علاقة غلط في الجداول بتكلّف أسبوع بعدين. فواتير تُجمع صح، ومخزون يتوازن، وصلاحيات ما تتسرّبش.',
         points: [
           'تصميم قاعدة البيانات وملفات الترحيل',
           'لوحة تحكم بـ Livewire أو Blade',
@@ -89,7 +89,7 @@ export const services: Record<Locale, ServicesCopy> = {
       },
       {
         title: 'واجهة API لتطبيق موبايل',
-        body: 'واجهة Laravel بمصادقة بالتوكن يعتمد عليها تطبيق Flutter أو React Native: ردود ثابتة الشكل، وتقسيم صفحات يصمد، وأخطاء يستطيع التطبيق عرضها.',
+        body: 'واجهة Laravel يقدر تطبيق Flutter أو React Native يعتمد عليها. ردود ثابتة الشكل، وتقسيم صفحات بيصمد لما الجدول يكبر، وأخطاء التطبيق يقدر يعرضها.',
         points: [
           'مسارات REST بتوكنات Sanctum',
           'صلاحيات حسب الدور، مفحوصة لكل سجل',
@@ -99,7 +99,7 @@ export const services: Record<Locale, ServicesCopy> = {
       },
       {
         title: 'استلام نظام قائم بالفعل',
-        body: 'أصعب العمل غالبًا في كود كتبه غيرك. أقرأه أولًا، وأكتب اختبارات حول ما يفعله اليوم، ثم أغيّره دون كسر ما يعمل.',
+        body: 'أصعب الشغل غالبًا في كود كتبه غيرك. أقرأه الأول، وأكتب اختبارات حول اللي بيعمله النهارده، عشان اللي شغال يفضل شغال بعد التغيير.',
         points: [
           'قراءة مكتوبة للكود قبل أي تعديل',
           'اختبارات حول المسارات التي لا يجب أن تنكسر',
@@ -109,7 +109,7 @@ export const services: Record<Locale, ServicesCopy> = {
       },
       {
         title: 'مراجعة الأمان وصحة الحسابات',
-        body: 'الأخطاء المكلفة عادة مملة: مسار يتخطى فحص صلاحية، أو إجمالي يثق في المتصفح، أو استعلام يسرّب سجلات فرع آخر.',
+        body: 'الأخطاء اللي بتكلّف فلوس مملة. مسار بيتخطى فحص صلاحية، أو إجمالي بيثق في المتصفح، أو استعلام بيسرّب سجلات فرع تاني.',
         points: [
           'مرور على OWASP Top 10 للمسارات والنماذج',
           'تفويض مفحوص لكل سجل، لا لكل صفحة',
@@ -119,7 +119,7 @@ export const services: Record<Locale, ServicesCopy> = {
       },
       {
         title: 'التشغيل والنشر',
-        body: 'النظام لا يكتمل حين يعمل على جهازك. أنشره، وأحفظ البيانات، وأترك العميل قادرًا على تشغيله دوني.',
+        body: 'النظام ما يكتملش لما يشتغل على جهازك. أنشره، وأحفظ البيانات، وأسيب العميل قادر يشغّله من غيري.',
         points: [
           'النشر وإعدادات البيئة والنسخ الاحتياطي',
           'خريطة الموقع والبيانات الوصفية وSearch Console حين يحتاج الموقع أن يُوجد',

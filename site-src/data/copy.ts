@@ -200,8 +200,8 @@ export const copy: Record<Locale, Copy> = {
     about: {
       title: 'About',
       paragraphs: [
-        `PHP and Laravel is where I spend my working hours, and the jobs I take are the ones where a wrong number costs somebody money: an invoice that does not match the warehouse, a debt cleared twice, a branch manager who can see another branch\u2019s customers. Getting those right is most of the work and none of it is glamorous. I have been at it since ${START_YEAR}, from the database design through to the deploy, and I still run a security pass before anything goes live.`,
-        'Some evenings I teach programming and AI to school students at iWeb. Explaining a loop to a fifteen-year-old will tell you quickly whether you understood it. When a contest is worth entering, I enter it.',
+        `Returns nearly sank the dairy system I built. A rep could print one, the stock never matched afterwards, and nobody could say which depot the milk left from. The fix was an admin approving every return before it could be printed, which sounds like bureaucracy until you have watched a stock count fail twice in one week. That system now runs on 39 Livewire screens, 14 API routes and 45 tests, and the approval rule is still the part I would defend hardest.`,
+        `Most of my work looks like that. PHP and Laravel, one rule the business cares about, and a number that has to come out right at the end. I have been doing it since ${START_YEAR}, from the schema through to the deploy. In the evenings I teach programming and AI to school students at iWeb, where a fifteen-year-old asks why the loop starts at zero, and you find out quickly whether you actually know.`,
       ],
       facts: [
         { label: 'Based in', value: 'Dakahlia, Egypt' },
@@ -374,8 +374,8 @@ export const copy: Record<Locale, Copy> = {
     about: {
       title: 'عني',
       paragraphs: [
-        `أعمل بـ PHP و Laravel، والشغل اللي باخده هو اللي الرقم الغلط فيه بيكلّف حد فلوس: فاتورة مش مطابقة للمخزن، أو مديونية اتقفلت مرتين، أو مدير فرع شايف عملاء فرع تاني. ضبط الحاجات دي هو معظم الشغل، ومفيش فيه حاجة لامعة. من ${START_YEAR} وأنا في نفس الخط، من تصميم قاعدة البيانات لحد النشر، ولسه بعمل مراجعة أمان قبل ما أي حاجة تنزل.`,
-        'وبعض الأيام بدرّس برمجة وذكاء اصطناعي لطلاب مدارس في iWeb. إنك تشرح loop لطالب عنده خمسطاشر سنة هيقولك بسرعة إذا كنت فاهمها ولا لأ. ولو في مسابقة تستحق، بنزل فيها.',
+        `المرتجعات كادت تغرق نظام مصنع الألبان اللي بنيته. المندوب كان يقدر يطبع مرتجع، والمخزون ما يطابقش بعدها، ومحدش يعرف الشحنة طلعت من أنهي مخزن. الحل كان إن الأدمن يوافق على كل مرتجع قبل الطباعة، وده يبان روتين زيادة لحد ما تشوف جرد بيفشل مرتين في أسبوع. النظام دلوقتي 39 شاشة Livewire و14 مسار API و45 اختبار، وقاعدة الموافقة لسه هي الحاجة اللي هدافع عنها.`,
+        `معظم شغلي شبه ده. PHP و Laravel، وقاعدة واحدة الشركة مهتمة بيها، ورقم لازم يطلع صح في الآخر. بعمل ده من ${START_YEAR}، من المخطط لحد النشر. وبالليل بدرّس برمجة وذكاء اصطناعي لطلاب مدارس في iWeb، وهناك طالب عنده خمسطاشر سنة يسألك ليه الـ loop بتبدأ من صفر، وتعرف بسرعة إذا كنت فاهم ولا لأ.`,
       ],
       facts: [
         { label: 'المقر', value: 'الدقهلية، مصر' },

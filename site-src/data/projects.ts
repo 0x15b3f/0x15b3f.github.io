@@ -51,7 +51,7 @@ export const projects: Project[] = [
         chips: ['Laravel 12', 'Livewire', 'MySQL', 'REST API', 'Flutter'],
         links: [{ label: 'Ask me about it', href: `${EMAIL}?subject=Durra` }],
         body: [
-          'Durra is the back office of a dairy manufacturer: the place where invoices, stock, returns, customer debts and staff shifts live. The sales reps work from a Flutter app on the road; the office works from the web screens.',
+          'A dairy manufacturer was running invoices and stock on paper and one shared spreadsheet. Durra replaced that with 39 Livewire screens, 14 API routes and a Flutter app the reps carry on the road.',
           'It was built as a product rather than a one-off. The system name, company details and VAT rate come from configuration, so the same code serves another company with its own data.',
           'The part that took the longest was the rules: returns an admin has to approve before a rep can print them, credit limits that block a sale, invoice numbers that stay sequential, and vehicle and route details that show on the admin\u2019s copy but never on the printed invoice the customer gets.',
         ],
@@ -97,7 +97,7 @@ export const projects: Project[] = [
         chips: ['Laravel 12', 'Livewire', 'MySQL', 'REST API', 'Flutter'],
         links: [{ label: 'اسألني عنه', href: `${EMAIL}?subject=Durra` }],
         body: [
-          'درّة هي المكتب الخلفي لمصنع ألبان: المكان الذي تعيش فيه الفواتير والمخزون والمرتجعات ومديونيات العملاء وورديات الموظفين. مندوبو البيع يعملون من تطبيق Flutter على الطريق، والمكتب يعمل من شاشات الويب.',
+          'مصنع ألبان كان ماشي في الفواتير والمخزون على ورق وشيت إكسل واحد. درّة بدّلت ده بـ39 شاشة Livewire و14 مسار API وتطبيق Flutter المندوبين شايلينه في الشارع.',
           'بُنيت كمنتج لا كعمل لمرة واحدة. اسم النظام وبيانات الشركة ونسبة الضريبة تأتي من الإعدادات، فيخدم نفس الكود شركة أخرى ببياناتها.',
           'الجزء الذي أخذ أطول وقت هو القواعد: مرتجعات تحتاج موافقة المدير قبل أن يطبعها المندوب، وحدود ائتمان تمنع البيع، وأرقام فواتير تبقى متسلسلة، وبيانات المركبات والخطوط تظهر في نسخة الإدارة ولا تظهر أبدًا في الفاتورة المطبوعة التي يستلمها العميل.',
         ],
@@ -155,7 +155,7 @@ export const projects: Project[] = [
           { label: 'Source', href: TERA_CODE, external: true },
         ],
         body: [
-          'Tera lists every service in a village and the towns around it: pharmacies, clinics, restaurants, caf\u00e9s, teachers and tutoring centres, drivers, workshops, mobile shops. More than 450 listings across 22 towns, sorted by how far they are from wherever you are standing.',
+          'Finding a pharmacy at eleven at night in a village is harder than it should be. Tera puts 450 listings across 22 towns behind one search, sorted by how far each one is from where you are standing.',
           'The admin panel is where the data lives. Every place, teacher, driver, offer and news post is entered there, with a Google Maps link that becomes coordinates, opening hours, a phone number and a category. Nothing on the public site is hard-coded.',
           'I also did the SEO end to end: sitemap, JSON-LD on every place and category page, canonical tags, Search Console, and town plus category landing pages. The site now ranks on page one for local searches.',
           'A Flutter client mirrors the whole thing with Firebase push notifications, and the site installs as a PWA for people who would rather not install an app at all.',
@@ -203,7 +203,7 @@ export const projects: Project[] = [
           { label: 'الكود', href: TERA_CODE, external: true },
         ],
         body: [
-          'تيره تجمع كل خدمة في القرية والقرى حولها: صيدليات وعيادات ومطاعم ومقاهي ومدرسين ومراكز دروس وسائقين وورش ومحلات متنقلة. أكثر من 450 خدمة في 22 قرية، مرتّبة حسب بُعدها عن مكانك.',
+          'إنك تلاقي صيدلية الساعة حداشر بالليل في قرية أصعب مما تتخيل. تيره بتحط 450 خدمة في 22 قرية ورا بحث واحد، مرتبة بالمشوار من مكانك.',
           'لوحة التحكم هي مكان البيانات. كل مكان ومدرس وسائق وعرض وخبر يُدخل من هناك، برابط خرائط جوجل يتحول إلى إحداثيات، ومواعيد عمل، ورقم هاتف، وتصنيف. لا شيء على الموقع العام مكتوب يدويًا.',
           'وأنجزت تحسين محركات البحث من أوله إلى آخره: خريطة الموقع، وJSON-LD على كل صفحة مكان وتصنيف، ووسوم canonical، وSearch Console، وصفحات هبوط للقرية والتصنيف. الموقع الآن في الصفحة الأولى لعمليات البحث المحلية.',
           'وتطبيق Flutter يعكس الموقع بالكامل مع إشعارات Firebase، والموقع يُثبَّت كتطبيق ويب لمن لا يريد تثبيت تطبيق أصلًا.',
@@ -447,7 +447,7 @@ export const projects: Project[] = [
         { label: 'Install from Packagist', href: 'https://packagist.org/packages/0x15b3f/laravel-egypt-payments', external: true },
       ],
       body: [
-        'Every Egyptian payment gateway has its own API, its own signature scheme, and its own way of saying a payment went through. This package puts one interface in front of six of them: write the checkout once, then change one line of config to move to another gateway.',
+          'Six Egyptian gateways, six signature schemes, six ways of saying a payment went through. This package puts one interface in front of all of them, so moving from Paymob to Kashier is a line of config.',
         'Each driver implements the same five operations: create a payment, create a payment request or link, refund, fetch the current state, and parse a webhook. When a gateway cannot do one of them the driver throws instead of pretending, and capabilities() tells you before you build on it.',
         'The parts I tested are the parts that break in production: Paymob’s HMAC over its fixed field order, Kashier’s sorted order-hash, Fawry’s comma-joined signature and Stripe’s t=…,v1=… scheme, each against the vector the gateway publishes. Amounts are integer piasters inside the package, and phone numbers are normalised to +20.',
         '1.1.0 added void, because a refund and a void are not the same thing. A refund gives money back on a payment that was captured; a void cancels an authorisation before the capture happens, and Paymob and Kashier both expose it. void() takes a VoidRequest and returns a VoidResult, the same shape as a refund, and capabilities() now reports void: true for those two gateways and false for the rest, so a driver that cannot void throws instead of returning an empty success.',
@@ -477,7 +477,7 @@ export const projects: Project[] = [
         { label: 'التثبيت من Packagist', href: 'https://packagist.org/packages/0x15b3f/laravel-egypt-payments', external: true },
       ],
       body: [
-        'كل بوابة دفع مصرية لها واجهة برمجية مختلفة، وطريقة توقيع مختلفة، وطريقتها في القول إن الدفع نجح. هذا الباكدج يضع واجهة واحدة أمام ست منها: تكتب الدفع مرة واحدة، ثم تغيّر سطرًا في الإعدادات للانتقال إلى بوابة أخرى.',
+          'ست بوابات مصرية، وست طرق توقيع، وست طرق تقول إن الدفع نجح. الباكدج ده بيحط واجهة واحدة قدامهم كلهم، فالانتقال من Paymob لـKashier بقى سطر إعدادات.',
         'كل درايفر ينفّذ نفس العمليات الخمس: إنشاء دفعة، وإنشاء طلب دفع أو لينك، والاسترجاع، وسؤال البوابة عن حالة دفعة، وقراءة الـwebhook. وحين لا تستطيع بوابة تنفيذ إحداها يرمي الدرايفر استثناءً بدل أن يدّعي النجاح، وتقول لك capabilities() ذلك قبل أن تبني عليه.',
         'والأجزاء التي اختبرتها هي التي تنكسر في الإنتاج: توقيع HMAC عند بايموب بترتيب حقوله الثابت، وتوقيع كاشير المرتّب أبجديًا، وتوقيع فوري المفصول بفواصل، ونمط توقيع سترايب t=…,v1=…، كل واحد مقابل النموذج الذي تنشره البوابة نفسها. والمبالغ داخل الباكدج بالقروش كأعداد صحيحة، وأرقام الهواتف تُوحَّد إلى +20.',
         'والنسخة 1.1.0 أضافت الإلغاء (void)، لأن الاسترجاع والإلغاء مش نفس الحاجة. الاسترجاع بيرجّع فلوس من دفعة اتخصمت، والإلغاء بيلغي تفويض قبل الخصم، وبايموب وكاشير الاتنين بيعرضوه. void() بياخد VoidRequest وبيرجّع VoidResult بنفس شكل الاسترجاع، وcapabilities() بقت تقول void: true للبوابتين دول و false للباقي، فأي درايفر ما يقدرش يلغي يرمي استثناء بدل ما يرجّع نجاح فاضي.',
@@ -579,7 +579,7 @@ export const projects: Project[] = [
       chips: ['Web POS', 'Windows desktop', 'Thermal printing', 'QR per product', 'Kiosk & kitchen', 'Dark & light'],
       links: [{ label: 'Ask me about it', href: `${EMAIL}?subject=Cashier` }],
       body: [
-        'Cashier is a till for cafes, restaurants and game halls: the floor with its tables, the order as it is taken, the invoice, and the stock that goes down with every item sold. It runs in the browser and as a Windows app on the machine at the counter, and more than one branch and more than one cashier machine work on the same data.',
+          'A cafe taking orders on paper loses track of stock by the end of the week. Cashier keeps the floor, the order, the invoice and the stock in one place, across more than one branch and more than one till.',
         'The printing had to be right: receipts on 58 mm and 80 mm rolls and an A4 invoice, a QR code on every product so the till can scan it, an order that goes straight to a kitchen display, and a kiosk screen where a guest orders for themselves. The owner gets a Telegram message when something happens in the venue, and invoices can go out on WhatsApp.',
         'Behind the till, every item carries its purchase price and its sale price, so the profit margin per item and the charts that follow it come from real numbers. Top sellers, waste, cost of goods and the day-by-day figures sit on one screen. Every screen has a dark and a light mode, in Arabic and English.',
         'It is a product in progress, built for real venues, and I designed and built all of it: the screens, the data behind them, the printing and the Windows version.',
@@ -631,7 +631,7 @@ export const projects: Project[] = [
       chips: ['Web POS', 'Windows desktop', 'Thermal printing', 'QR per product', 'Kiosk & kitchen', 'Dark & light'],
       links: [{ label: 'اسألني عنه', href: `${EMAIL}?subject=Cashier` }],
       body: [
-        'كاشير نظام نقاط بيع للكافيهات والمطاعم وصالات الألعاب: الصالة بطاولاتها، والطلب وقت أخذه، والفاتورة، والمخزون الذي ينقص مع كل صنف يُباع. يعمل على المتصفح وعلى ويندوز على جهاز الكاشير، وأكثر من فرع وأكثر من جهاز كاشير يعملون على نفس البيانات.',
+          'كافيه بياخد الطلبات على ورق بيضيع المخزون في آخر الأسبوع. كاشير بيحفظ الصالة والطلب والفاتورة والمخزون في مكان واحد، على أكتر من فرع وأكتر من ماكينة.',
         'الطباعة كانت الجزء الذي يجب أن يضبط: فاتورة على رول ٥٨ و٨٠ مم وفاتورة A4، وكود QR لكل صنف يُقرأ عند الكاشير، والطلب يذهب مباشرة إلى شاشة المطبخ، وشاشة كشك يطلب منها الضيف بنفسه. وصاحب المكان تصله رسالة تليجرام عند الحدث، ويمكن إرسال الفاتورة على واتساب.',
         'وخلف الكاشير، كل صنف له سعر شراء وسعر بيع، فهامش الربح لكل صنف والرسوم التي تتابعه تخرج من أرقام حقيقية. الأكثر مبيعًا والهالك وتكلفة البضاعة وأرقام كل يوم في شاشة واحدة. ولكل شاشة وضع داكن وفاتح، بالعربي والإنجليزي.',
         'منتج قيد التنفيذ، مبني لمكان حقيقي، وأنا صممت وبنيت كل شيء فيه: الشاشات والبيانات التي خلفها والطباعة ونسخة ويندوز.',
@@ -774,7 +774,7 @@ export const projects: Project[] = [
         chips: ['PHP', 'Laravel', 'OAuth 2.0', 'OpenID Connect', 'JSON config'],
         links: [{ label: 'Ask me about it', href: `${EMAIL}?subject=Laravel%20Social%20Login` }],
         body: [
-          'One JSON file holds every provider: enabled or disabled, the client id and secret, the scopes, the endpoints and the options that provider needs. Turning a provider off removes its routes and its button, so nothing in the app has to know which ones are on. Adding a provider that is not in the box is a new JSON entry, not a new class.',
+          'Nine providers used to mean nine buttons, nine callback routes and nine places to forget a scope. Here one JSON file holds all of it, and turning a provider off takes its routes with it.',
           'Behind the file is one OAuth 2.0 and OpenID Connect engine, and the nine providers that ship with it are just entries with their real endpoints: Google, Facebook, GitHub, LinkedIn, Apple, Microsoft, X, GitLab and Discord. Each one keeps its own quirk in its own entry rather than in the engine: Apple’s form-post callback and its client secret signed as a JWT, X requiring PKCE, LinkedIn answering over OpenID, GitHub needing a second call before it will give you an email address.',
           'It also exposes the flow as an API, because the same logins are needed from a Flutter client: one endpoint lists the providers that are on, one returns the redirect URL with the state, and one exchanges the code for a profile. A provider that is off answers 404 rather than failing halfway through a redirect.',
         ],
@@ -796,7 +796,7 @@ export const projects: Project[] = [
         chips: ['PHP', 'Laravel', 'OAuth 2.0', 'OpenID Connect', 'إعدادات JSON'],
         links: [{ label: 'اسألني عنه', href: `${EMAIL}?subject=Laravel%20Social%20Login` }],
         body: [
-          'ملف JSON واحد فيه كل مزوّد: مفعّل أو مقفول، والـclient id والسر، والـscopes، والعناوين، والخيارات اللي المزوّد ده محتاجها. وقفل مزوّد بيشيل مساراته وزراره، فمفيش حاجة في التطبيق محتاجة تعرف مين شغال. وإضافة مزوّد مش موجود في الباكدج بتبقى مدخل جديد في الـJSON، مش كلاس جديد.',
+          'تسعة مزوّدين كانوا معناهم تسع أزرار وتسع مسارات callback وتسع أماكن تنسى فيها scope. هنا ملف JSON واحد فيه كله، وقفل مزوّد بياخد مساراته معاه.',
           'ورا الملف محرّك واحد لـOAuth 2.0 وOpenID Connect، والتسعة اللي بيشحنوا معاه مجرد مدخلات بعناوينهم الحقيقية: جوجل، وفيسبوك، وجيتهاب، ولينكدإن، وآبل، ومايكروسوفت، وإكس، وجيتلاب، وديسكورد. وكل واحد شايل خصوصيته في مدخله مش في المحرّك: رد آبل بصيغة form-post وسر العميل الموقّع كـJWT، وإكس اللي بيطلب PKCE، ولينكدإن اللي بيرد على OpenID، وجيتهاب اللي محتاج نداء تاني قبل ما يدّيك بريد.',
           'وبيعرض المسار كـAPI كمان، لأن نفس عمليات الدخول محتاجة من عميل Flutter: مسار بيسرد المزوّدين الشغالين، ومسار بيرجّع لينك التحويل مع الـstate، ومسار بيحوّل الكود لبروفايل. والمزوّد المقفول بيرد 404 بدل ما يفشل في نص التحويل.',
         ],
@@ -831,7 +831,7 @@ export const projects: Project[] = [
           },
         ],
         body: [
-          'The Egyptian gateways do not change when you leave PHP, so the package should not have to be rewritten either. These two ports keep the same six drivers, the same five operations, the same signature schemes and the same capability report as the Laravel package: Paymob, Kashier, Fawry, Geidea, Stripe for merchants outside Egypt, and a fake driver for tests.',
+          'Leaving PHP should not mean rewriting the payment layer. These ports keep the same six drivers and five operations as the Laravel package, with 92 tests in Python and 112 in Node.',
           'The Python one is standard library only: the default HTTP transport is urllib, nothing needs an event loop, and amounts are integer piasters inside the package and pounds at the boundary, exactly like the PHP version. The Node one is TypeScript and builds ESM, CommonJS and type definitions from one source.',
           'Both carry the void that 1.1.0 added to the Laravel package, with the same request and result objects: void() on Paymob and Kashier, and capabilities() reporting it per gateway so a driver that cannot void throws instead of pretending.',
         ],
@@ -859,7 +859,7 @@ export const projects: Project[] = [
           },
         ],
         body: [
-          'البوابات المصرية ما بتتغيرش لما تسيب PHP، فالباكدج كمان ما ينفعش يتكتب من الأول. النسختين دول بيحافظوا على نفس الستة درايفرات، ونفس العمليات الخمس، ونفس أنظمة التوقيع، ونفس تقرير القدرات اللي في باكدج Laravel: بايموب، وكاشير، وفوري، وجيديا، وسترايب لتجار خارج مصر، ودرايفر وهمي للاختبار.',
+          'إنك تسيب PHP مش معناه إنك تعيد كتابة طبقة الدفع. النسختين دول محافظين على نفس الست درايفرات والخمس عمليات، ومعاهم 92 اختبار في Python و112 في Node.',
           'نسخة Python بمكتبة قياسية بس: النقل الافتراضي urllib، ومفيش حاجة محتاجة event loop، والمبالغ بالقروش كأعداد صحيحة جوه الباكدج وبالجنيه على الحدود، زي نسخة PHP بالظبط. ونسخة Node بـTypeScript وبتطلع ESM وCommonJS وتعريفات الأنواع من مصدر واحد.',
           'والاتنين فيهم الإلغاء اللي النسخة 1.1.0 ضافته لباكدج Laravel، بنفس كائنات الطلب والنتيجة: void() على بايموب وكاشير، وcapabilities() بتقول عليها لكل بوابة، فأي درايفر ما يقدرش يلغي يرمي استثناء بدل ما يدّعي.',
         ],
