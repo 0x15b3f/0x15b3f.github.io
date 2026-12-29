@@ -94,7 +94,7 @@ export const copy: Record<Locale, Copy> = {
     },
     work: {
       title: 'Selected work',
-      note: 'Seven systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
+      note: 'Eight systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
       cardLabel: 'Open the project page for',
     },
     moreWork: {
@@ -224,7 +224,7 @@ export const copy: Record<Locale, Copy> = {
     },
     work: {
       title: 'أعمال مختارة',
-      note: 'سبعة أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
+      note: 'ثمانية أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
       cardLabel: 'افتح صفحة مشروع',
     },
     moreWork: {

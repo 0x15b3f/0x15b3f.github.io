@@ -671,6 +671,91 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    slug: 'masmouh',
+    num: '08',
+    card: img('/assets/shots/masmouh-landing.png'),
+    copy: {
+      en: {
+      kicker: 'Live product',
+      title: 'Masmouh',
+      alt: 'مسموح',
+      sub: 'Tells you what a site allows you to scrape, before you scrape it',
+      chips: ['Next.js', 'TypeScript', 'Vercel', 'Headless Chrome', 'CSV · Excel · PDF · JSON', 'Light & dark'],
+      links: [{ label: 'Open the live site', href: 'https://masmouh.vercel.app', external: true }],
+      body: [
+        'Masmouh takes one page URL and answers the question that comes before any scraping job: am I allowed to take this? It reads the site\u2019s robots.txt for our bot and for every known one, the page\u2019s own signals (the status code, meta robots, X-Robots-Tag, the canonical, and whether the HTML holds real content or an empty shell), the sitemap, and the terms and privacy pages that actually govern the site.',
+        'The answer is a verdict rather than a dump: allowed, blocked, or needs a look, with the rule and the line of robots.txt behind it. One request per file, and no retry when a site refuses.',
+        'Every check exports as CSV, Excel, PDF or JSON, so a batch of URLs can go to whoever signs off on it. The PDF is rendered on the server with headless Chrome, Arabic shaping and right-to-left included.',
+        'It runs on Vercel, where the PDF export needed the Chromium binary and the Arabic fonts traced into the function bundle; without that the export works on a laptop and fails on the server. Accounts and a download gate behind sign-in are built and still switched off, so the site is open to try as it is.',
+      ],
+      contents: [
+        'robots.txt: the groups, Allow/Disallow, crawl-delay and sitemap, for our bot and for every known one',
+        'Page signals: status, meta robots, X-Robots-Tag, canonical, and whether the HTML has real content',
+        'The sitemap, its link count, and the terms and privacy pages that govern the site',
+        'A verdict per page with the rule it came from, and the nearby rules for the same path',
+        'Export to CSV, Excel, PDF and JSON, with the PDF rendered by headless Chrome on the server',
+        'Accounts and a download gate behind sign-in, built and not switched on yet',
+        'Arabic and English, right-to-left, light and dark',
+      ],
+      shots: [
+        {
+          src: img('/assets/shots/masmouh-landing.png'),
+          alt: 'Masmouh home page with the URL field and the three checks it runs',
+          caption: 'Home \u2014 one URL, and the three checks it runs',
+          wide: true,
+        },
+        {
+          src: img('/assets/shots/masmouh-check.png'),
+          alt: 'A Wikipedia page checked in Masmouh: the verdict, the robots.txt rule and the nearby rules',
+          caption: 'A Wikipedia page checked \u2014 the verdict, the rule it came from, and the nearby rules for the same path',
+          wide: true,
+        },
+      ],
+      note: 'Both captures are from the live site on 29 December 2026.',
+      cardAlt: 'Masmouh home page with the URL field and the three checks it runs',
+      },
+      ar: {
+      kicker: 'منتج يعمل',
+      title: 'Masmouh',
+      alt: 'مسموح',
+      sub: 'يقولك إيه المسموح تسحبه من الموقع قبل ما تسحب',
+      chips: ['Next.js', 'TypeScript', 'Vercel', 'Headless Chrome', 'CSV · Excel · PDF · JSON', 'Light & dark'],
+      links: [{ label: 'افتح الموقع', href: 'https://masmouh.vercel.app', external: true }],
+      body: [
+        'مسموح يأخذ لينك صفحة واحدة ويجيب على السؤال الذي يسبق أي عملية سحب: هل مسموح لي أخذ هذا؟ يقرأ robots.txt للموقع لبوتنا ولكل بوت معروف، وإشارات الصفحة نفسها (حالة الرد، وmeta robots، وX-Robots-Tag، والـcanonical، وهل الـHTML فيه محتوى حقيقي أم قشرة)، والـsitemap، وصفحات الشروط والخصوصية التي تحكم الموقع فعلًا.',
+        'والجواب حكم لا كومة بيانات: مسموح، أو ممنوع، أو محتاج نظرة، ومعه القاعدة ورقم السطر في robots.txt. طلب واحد لكل ملف، ومن غير إعادة محاولة لو الموقع رفض.',
+        'وكل فحص يُصدَّر CSV أو Excel أو PDF أو JSON، فمجموعة اللينكات تذهب إلى من يوافق عليها. والـPDF يُبنى على السيرفر بـChrome من غير واجهة، بالعربي واتجاه اليمين لليسار.',
+        'يعمل على Vercel، وتصدير الـPDF هناك احتاج ملف Chromium والخطوط العربية داخل حزمة الدالة؛ من غير ذلك يعمل التصدير على الجهاز ويفشل على السيرفر. والحسابات وقفل التحميل وراء تسجيل الدخول مبنيان ولسه مقفولين، فالموقع مفتوح للتجربة الآن.',
+      ],
+      contents: [
+        'robots.txt: المجموعات وAllow/Disallow وcrawl-delay والـsitemap، لبوتنا ولكل بوت معروف',
+        'إشارات الصفحة: حالة الرد، وmeta robots، وX-Robots-Tag، والـcanonical، وهل الـHTML فيه محتوى حقيقي',
+        'الـsitemap وعدد لينكاته، وروابط الشروط والخصوصية التي تحكم الموقع',
+        'حكم لكل صفحة مع القاعدة التي جاء منها، والقواعد القريبة من نفس المسار',
+        'تصدير إلى CSV وExcel وPDF وJSON، والـPDF يُبنى بـChrome على السيرفر',
+        'حسابات وقفل تحميل وراء تسجيل الدخول، مبنيان ولسه مش شغالين',
+        'عربي وإنجليزي، من اليمين لليسار، فاتح وداكن',
+      ],
+      shots: [
+        {
+          src: img('/assets/shots/masmouh-landing.png'),
+          alt: 'الصفحة الرئيسية لمسموح بحقل اللينك والفحوص الثلاثة',
+          caption: 'الرئيسية — لينك واحد والفحوص الثلاثة',
+          wide: true,
+        },
+        {
+          src: img('/assets/shots/masmouh-check.png'),
+          alt: 'صفحة ويكيبيديا بعد الفحص: الحكم وقاعدة robots.txt والقواعد القريبة',
+          caption: 'صفحة ويكيبيديا بعد الفحص — الحكم والقاعدة التي جاء منها والقواعد القريبة من نفس المسار',
+          wide: true,
+        },
+      ],
+      note: 'اللقطتان من الموقع اللايف في ٢٩ ديسمبر ٢٠٢٦.',
+      cardAlt: 'الصفحة الرئيسية لمسموح بحقل اللينك والفحوص الثلاثة',
+      },
+    },
+  },
 ];
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
