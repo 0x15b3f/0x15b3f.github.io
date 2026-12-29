@@ -48,7 +48,7 @@ export const projectKeywords: Record<string, Record<Locale, string[]>> = {
     ar: ['كود qr', 'تنبيهات', 'ملصقات qr', 'ندّه', 'لارافيل'],
   },
   'phpstorm-theme': {
-    en: ['phpstorm theme', 'jetbrains theme', 'ide color scheme', 'php developer tools', 'vscode theme', 'darcula'],
+    en: ['phpstorm theme', 'darcula theme vscode', 'jetbrains theme', 'ide color scheme', 'php developer tools', 'vscode theme', 'darcula'],
     ar: ['ثيم phpstorm', 'ألوان المحرر', 'جيت برينز', 'ثيم فيجوال ستوديو'],
   },
   'laravel-egypt-payments': {

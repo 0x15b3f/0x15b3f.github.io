@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!article) return {};
   const c = article.copy.en;
   return {
-    title: `${c.title} — Ismail Mohamed`,
+    title: c.metaTitle,
     description: c.metaDescription,
     keywords: article.keywords.en,
     alternates: {

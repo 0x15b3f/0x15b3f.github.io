@@ -5,8 +5,9 @@ import { WorkPage } from '@/components/pages';
 
 export const metadata: Metadata = metadataFor('ar', {
   path: '/work/',
-  title: `${copy.ar.nav.work} — ${copy.ar.footer.name}`,
-  description: copy.ar.description,
+  title: copy.ar.pageMeta.work.title,
+  description: copy.ar.pageMeta.work.description,
+  keywords: copy.ar.pageMeta.work.keywords,
 });
 export default function Page() {
   return <WorkPage lang="ar" />;

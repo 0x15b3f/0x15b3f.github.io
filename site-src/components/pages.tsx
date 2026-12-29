@@ -4,7 +4,7 @@ import { bySlug, projects, projectCopy } from '../data/projects';
 import { services } from '../data/services';
 import Hero from './Hero';
 import Stage from './Stage';
-import { AboutBlock, ContactBlock, MoreWork, ProjectCards, SectionHead, StackBlock } from './blocks';
+import { AboutBlock, ContactBlock, MoreWork, ProjectCards, ProjectJsonLd, SectionHead, StackBlock, WorkJsonLd } from './blocks';
 import { RelatedArticles } from './Articles';
 
 export function HomePage({ lang }: { lang: Locale }) {
@@ -32,10 +32,11 @@ export function WorkPage({ lang }: { lang: Locale }) {
   const t = copy[lang];
   return (
     <>
+      <WorkJsonLd lang={lang} />
       <section className="page-head">
         <div className="wrap">
           <p className="eyebrow reveal">{`01 · ${t.work.title}`}</p>
-          <h1 className="reveal">{t.work.title}</h1>
+          <h1 className="reveal">{t.pageMeta.work.h1}</h1>
           <p className="lede reveal">{t.work.note}</p>
         </div>
       </section>
@@ -56,7 +57,7 @@ export function ServicesPage({ lang }: { lang: Locale }) {
       <section className="page-head">
         <div className="wrap">
           <p className="eyebrow reveal">{s.eyebrow}</p>
-          <h1 className="reveal">{s.title}</h1>
+          <h1 className="reveal">{copy[lang].pageMeta.services.h1}</h1>
           <p className="lede reveal">{s.lede}</p>
         </div>
       </section>
@@ -89,8 +90,15 @@ export function ServicesPage({ lang }: { lang: Locale }) {
 }
 
 export function AboutPage({ lang }: { lang: Locale }) {
+  const t = copy[lang];
   return (
     <>
+      <section className="page-head">
+        <div className="wrap">
+          <p className="eyebrow reveal">{t.nav.about}</p>
+          <h1 className="reveal">{t.pageMeta.about.h1}</h1>
+        </div>
+      </section>
       <AboutBlock lang={lang} index="01" />
       <StackBlock lang={lang} index="02" />
     </>
@@ -98,7 +106,18 @@ export function AboutPage({ lang }: { lang: Locale }) {
 }
 
 export function ContactPage({ lang }: { lang: Locale }) {
-  return <ContactBlock lang={lang} index="01" />;
+  const t = copy[lang];
+  return (
+    <>
+      <section className="page-head">
+        <div className="wrap">
+          <p className="eyebrow reveal">{t.nav.contact}</p>
+          <h1 className="reveal">{t.pageMeta.contact.h1}</h1>
+        </div>
+      </section>
+      <ContactBlock lang={lang} index="01" />
+    </>
+  );
 }
 
 export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) {
@@ -108,6 +127,7 @@ export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) 
   const t = copy[lang];
   return (
     <article className="wrap">
+      <ProjectJsonLd lang={lang} slug={project.slug} />
       <header className="p-hero">
         <a className="back" href={`${base(lang)}/work/`}>
           {t.projectPage.back}

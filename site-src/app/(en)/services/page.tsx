@@ -5,8 +5,9 @@ import { ServicesPage } from '@/components/pages';
 
 export const metadata: Metadata = metadataFor('en', {
   path: '/services/',
-  title: `${copy.en.nav.services} — ${copy.en.footer.name}`,
-  description: copy.en.description,
+  title: copy.en.pageMeta.services.title,
+  description: copy.en.pageMeta.services.description,
+  keywords: copy.en.pageMeta.services.keywords,
 });
 export default function Page() {
   return <ServicesPage lang="en" />;

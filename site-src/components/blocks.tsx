@@ -1,5 +1,5 @@
 import { copy, base, type Locale } from '../data/copy';
-import { projects, projectCopy } from '../data/projects';
+import { projects, projectCopy, bySlug } from '../data/projects';
 import { IconExternal, IconGithub } from './icons';
 
 export function SectionHead({ index, title, note }: { index: string; title: string; note?: string }) {
@@ -170,4 +170,62 @@ export function ContactBlock({ lang, index = '04' }: { lang: Locale; index?: str
       </div>
     </section>
   );
+}
+
+const ORIGIN = 'https://0x15b3f.github.io';
+
+/** Structured data for a project page: the work itself, and where it sits in the site. */
+export function ProjectJsonLd({ lang, slug }: { lang: Locale; slug: string }) {
+  const project = bySlug(slug);
+  if (!project) return null;
+  const c = projectCopy(project, lang);
+  const home = lang === 'ar' ? '/ar/' : '/';
+  const url = `${ORIGIN}${base(lang)}/projects/${project.slug}/`;
+  const otherUrl = `${ORIGIN}${lang === 'ar' ? '' : '/ar'}/projects/${project.slug}/`;
+  const person = lang === 'ar' ? 'إسماعيل محمد' : 'Ismail Mohamed';
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        name: `${c.title} — ${c.sub}`,
+        description: c.body[0],
+        url,
+        inLanguage: lang === 'ar' ? 'ar' : 'en',
+        author: { '@type': 'Person', name: person, url: `${ORIGIN}${home}` },
+        keywords: c.chips.join(', '),
+        image: project.card,
+        workTranslation: { '@type': 'CreativeWork', url: otherUrl, inLanguage: lang === 'ar' ? 'en' : 'ar' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: lang === 'ar' ? 'الرئيسية' : 'Home', item: `${ORIGIN}${home}` },
+          { '@type': 'ListItem', position: 2, name: copy[lang].work.title, item: `${ORIGIN}${base(lang)}/work/` },
+          { '@type': 'ListItem', position: 3, name: c.title, item: url },
+        ],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+/** The work index as a list, so search engines can read the set rather than guess it. */
+export function WorkJsonLd({ lang }: { lang: Locale }) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: lang === 'ar' ? 'أنظمة ومشاريع Laravel' : 'Laravel projects and systems',
+    numberOfItems: projects.length,
+    itemListElement: projects.map((project, i) => {
+      const c = projectCopy(project, lang);
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.title,
+        url: `${ORIGIN}${base(lang)}/projects/${project.slug}/`,
+      };
+    }),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

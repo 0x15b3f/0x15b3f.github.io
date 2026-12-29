@@ -5,8 +5,9 @@ import { AboutPage } from '@/components/pages';
 
 export const metadata: Metadata = metadataFor('ar', {
   path: '/about/',
-  title: `${copy.ar.nav.about} — ${copy.ar.footer.name}`,
-  description: copy.ar.description,
+  title: copy.ar.pageMeta.about.title,
+  description: copy.ar.pageMeta.about.description,
+  keywords: copy.ar.pageMeta.about.keywords,
 });
 export default function Page() {
   return <AboutPage lang="ar" />;

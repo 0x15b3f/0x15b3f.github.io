@@ -45,15 +45,18 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="eyebrow reveal" style={{ '--d': '60ms' } as React.CSSProperties}>
-              Software engineer · Dakahlia, Egypt
+              Laravel developer in Egypt · Dakahlia
             </p>
             <h1 className="reveal" style={{ '--d': '120ms' } as React.CSSProperties}>
               Ismail Mohamed
             </h1>
             <p className="lede reveal" style={{ '--d': '200ms' } as React.CSSProperties}>
-              I build Laravel systems that businesses actually run on: invoicing, stock, orders
-              and roles, with REST APIs for Flutter clients and the tests that keep the numbers
-              right.
+              I&apos;m a Laravel developer in Egypt. Most of my work is the boring part of a business:
+              the invoice that has to match the warehouse, the return a rep cannot print until an
+              admin approves it, the check that stops a branch manager opening another branch&apos;s
+              customers. Unglamorous, and it is most of what a company runs on. I write the API and
+              the admin screens, plus the tests that keep the totals honest. If the team needs a
+              phone app, I build the Flutter client too.
             </p>
             <p className="stackline reveal" style={{ '--d': '260ms' } as React.CSSProperties}>
               PHP · Laravel 12 · Livewire · MySQL · REST APIs · Flutter
@@ -145,7 +148,7 @@ export default function Home() {
               <span className="section-index">01</span> Selected work
             </h2>
             <p className="section-note">
-              Seven systems I designed and built. Client work stays private, so the links are the
+              Ten systems I designed and built. Client work stays private, so the links are the
               ones that can be opened.
             </p>
           </header>

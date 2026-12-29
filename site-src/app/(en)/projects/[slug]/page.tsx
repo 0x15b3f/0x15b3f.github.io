@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { bySlug, projects } from '../../../../data/projects';
 import { RelatedArticles } from '../../../../components/Articles';
 import { keywordsFor } from '../../../../data/keywords';
+import { ProjectJsonLd } from '../../../../components/blocks';
 
 type Params = { slug: string };
 
@@ -26,7 +27,14 @@ export async function generateMetadata({
     title: `${c.title} — ${c.sub}`,
     description,
     keywords: keywordsFor(project.slug, 'en', [c.title, c.sub, ...c.chips]),
-    alternates: { canonical: `/projects/${project.slug}/` },
+    alternates: {
+      canonical: `/projects/${project.slug}/`,
+      languages: {
+        en: `/projects/${project.slug}/`,
+        ar: `/ar/projects/${project.slug}/`,
+        'x-default': `/projects/${project.slug}/`,
+      },
+    },
     openGraph: {
       type: 'article',
       title: `${c.title} — ${c.sub}`,
@@ -44,6 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <article className="wrap">
+      <ProjectJsonLd lang="en" slug={project.slug} />
       <header className="p-hero">
         <a className="back" href="/#work">
           ← All work

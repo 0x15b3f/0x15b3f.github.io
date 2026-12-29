@@ -15,6 +15,8 @@ type Copy = {
   title: string;
   titleTemplate: string;
   description: string;
+  keywords: string[];
+  pageMeta: Record<'about' | 'services' | 'work' | 'contact', { title: string; h1: string; description: string; keywords: string[] }>;
   ogTitle: string;
   ogDescription: string;
   skip: string;
@@ -68,10 +70,50 @@ export const copy: Record<Locale, Copy> = {
     title: 'Ismail Mohamed — Software Engineer, PHP & Laravel',
     titleTemplate: '%s — Ismail Mohamed',
     description:
-      'Software engineer working in PHP and Laravel. Business systems for invoicing, inventory and orders, REST APIs for Flutter clients, and the tests behind them.',
+      'Laravel developer in Egypt. I build invoicing, inventory and order systems with Livewire and MySQL, REST APIs for Flutter apps, and the tests that keep the numbers right.',
+    keywords: [
+      'laravel developer egypt',
+      'backend engineer',
+      'php laravel developer',
+      'livewire developer',
+      'api development',
+      'flutter backend',
+      'inventory system developer',
+      'erp developer egypt',
+    ],
+    pageMeta: {
+      about: {
+        title: 'About — backend developer in Egypt',
+        h1: 'Backend developer in Egypt',
+        description:
+          'Backend engineer in Dakahlia, Egypt. Six years of PHP and Laravel: business systems, REST APIs for Flutter clients, and the database work behind both. I also teach programming.',
+        keywords: ['laravel developer egypt', 'backend engineer egypt', 'php developer', 'laravel', 'mysql', 'rest api'],
+      },
+      services: {
+        title: 'Laravel development services',
+        h1: 'Laravel development services',
+        description:
+          'Laravel work end to end: a business system from scratch, an API for a mobile app, taking over a codebase someone else wrote, and a security and correctness review.',
+        keywords: ['laravel development services', 'laravel developer egypt', 'api development', 'livewire', 'laravel security review', 'flutter backend'],
+      },
+      work: {
+        title: 'Laravel projects and systems',
+        h1: 'Laravel projects',
+        description:
+          'Ten systems I designed and built: invoicing and inventory for a dairy manufacturer, payment gateways for Egypt, a POS, a village services directory, and a PhpStorm theme.',
+        keywords: ['laravel projects', 'laravel portfolio', 'invoicing system', 'inventory system', 'payment gateway egypt', 'pos system'],
+      },
+      contact: {
+        title: 'Contact — freelance Laravel developer',
+        h1: 'Contact',
+        description:
+          'Email or WhatsApp about Laravel work: a new build, an API for a mobile app, or finishing a system someone else started. Based in Egypt, working remotely.',
+        keywords: ['hire laravel developer', 'laravel developer egypt', 'backend developer for hire', 'freelance laravel developer'],
+      },
+    },
     ogTitle: 'Ismail Mohamed — Software Engineer',
     ogDescription:
-      'Laravel systems for invoicing, inventory and orders. REST APIs, admin panels, tests and Flutter clients.',
+      'Business systems in Laravel: invoicing, inventory, orders. REST APIs, admin panels, tests and Flutter clients.',
     skip: 'Skip to content',
     nav: { services: 'Services', work: 'Work', articles: 'Articles', stack: 'Stack', about: 'About', contact: 'Contact' },
     navLabel: 'Sections',
@@ -82,8 +124,8 @@ export const copy: Record<Locale, Copy> = {
     openMenu: 'Open the section menu',
     closeMenu: 'Close the section menu',
     langSwitch: 'العربية',
-    eyebrow: 'Software engineer · Dakahlia, Egypt',
-    lede: 'I build Laravel systems that businesses actually run on: invoicing, stock, orders and roles, with REST APIs for Flutter clients and the tests that keep the numbers right.',
+    eyebrow: 'Laravel developer in Egypt · Dakahlia',
+    lede: 'I\u2019m a Laravel developer in Egypt. Most of my work is the boring part of a business: the invoice that has to match the warehouse, the return a rep cannot print until an admin approves it, the check that stops a branch manager opening another branch\u2019s customers. Unglamorous, and it is most of what a company runs on. I write the API and the admin screens, plus the tests that keep the totals honest. If the team needs a phone app, I build the Flutter client too.',
     stackline: 'PHP · Laravel 12 · Livewire · MySQL · REST APIs · Flutter',
     heroCta: { cv: 'Download CV', github: 'GitHub', email: 'Email' },
     portraitAlt: 'Ismail Mohamed, black and white portrait with arms crossed',
@@ -158,8 +200,8 @@ export const copy: Record<Locale, Copy> = {
     about: {
       title: 'About',
       paragraphs: [
-        `I work in PHP and Laravel, mostly on business software where the rules matter: invoices that have to add up, stock that has to balance, roles that must not leak. Since ${START_YEAR} I\u2019ve taken projects from schema to deployment: database design, API, admin panel, tests, security review. When the job needs a phone app, I build the Flutter client too.`,
-        'I also teach programming and artificial intelligence to preparatory and secondary students at iWeb, which is the fastest way to find out whether you really understand something. When there\u2019s a contest worth entering, I enter it.',
+        `PHP and Laravel is where I spend my working hours, and the jobs I take are the ones where a wrong number costs somebody money: an invoice that does not match the warehouse, a debt cleared twice, a branch manager who can see another branch\u2019s customers. Getting those right is most of the work and none of it is glamorous. I have been at it since ${START_YEAR}, from the database design through to the deploy, and I still run a security pass before anything goes live.`,
+        'Some evenings I teach programming and AI to school students at iWeb. Explaining a loop to a fifteen-year-old will tell you quickly whether you understood it. When a contest is worth entering, I enter it.',
       ],
       facts: [
         { label: 'Based in', value: 'Dakahlia, Egypt' },
@@ -206,10 +248,49 @@ export const copy: Record<Locale, Copy> = {
     title: 'إسماعيل محمد — مهندس برمجيات، PHP و Laravel',
     titleTemplate: '%s — إسماعيل محمد',
     description:
-      'مهندس برمجيات يعمل بـ PHP و Laravel. أنظمة أعمال للفواتير والمخزون والطلبات، وواجهات REST لتطبيقات Flutter، والاختبارات التي تحفظ الأرقام.',
+      'مطور Laravel في مصر. أبني أنظمة فواتير ومخزون وطلبات بـ Livewire و MySQL، وواجهات REST لتطبيقات Flutter، والاختبارات التي تحفظ الأرقام.',
+    keywords: [
+      'مطور لارافيل',
+      'مطور باك اند مصر',
+      'مطور php',
+      'لارافيل مصر',
+      'تطوير api',
+      'باك اند فلاتر',
+      'نظام إدارة مخزون',
+    ],
+    pageMeta: {
+      about: {
+        title: 'عني — مطور باك اند في مصر',
+        h1: 'مطور باك اند في مصر',
+        description:
+          'مطور باك اند في الدقهلية، مصر. ست سنوات في PHP و Laravel: أنظمة أعمال، وواجهات REST لتطبيقات Flutter، وقاعدة البيانات التي تحمل الاثنين. وأدرّس البرمجة أيضًا.',
+        keywords: ['مطور لارافيل', 'مطور باك اند مصر', 'مطور php', 'لارافيل', 'قواعد بيانات', 'واجهات api'],
+      },
+      services: {
+        title: 'خدمات تطوير Laravel',
+        h1: 'خدمات تطوير Laravel',
+        description:
+          'عمل Laravel من أوله إلى آخره: نظام أعمال من الصفر، أو API لتطبيق موبايل، أو استلام كود كتبه غيرك، أو مراجعة أمان وصحة حسابات.',
+        keywords: ['تطوير لارافيل', 'مطور لارافيل مصر', 'تطوير api', 'باك اند فلاتر', 'مراجعة أمان', 'livewire'],
+      },
+      work: {
+        title: 'أنظمة ومشاريع Laravel',
+        h1: 'مشاريع Laravel',
+        description:
+          'عشرة أنظمة صممتها وبنيتها: فواتير ومخزون لمصنع ألبان، وبوابات دفع لمصر، وكاشير، ودليل خدمات قرية، وخط PhpStorm.',
+        keywords: ['مشاريع لارافيل', 'أعمال لارافيل', 'نظام فواتير', 'إدارة مخزون', 'بوابة دفع مصر', 'نظام كاشير'],
+      },
+      contact: {
+        title: 'تواصل — مطور Laravel للعمل الحر',
+        h1: 'تواصل',
+        description:
+          'راسلني بالبريد أو واتساب للحديث عن عمل في Laravel: بناء جديد، أو API لتطبيق موبايل، أو إكمال نظام بدأه غيرك. من مصر، وأعمل عن بُعد.',
+        keywords: ['توظيف مطور لارافيل', 'مطور لارافيل مصر', 'مطور باك اند', 'عمل حر لارافيل'],
+      },
+    },
     ogTitle: 'إسماعيل محمد — مهندس برمجيات',
     ogDescription:
-      'أنظمة Laravel للفواتير والمخزون والطلبات. واجهات REST ولوحات تحكم واختبارات وتطبيقات Flutter.',
+      'أنظمة أعمال بـ Laravel: فواتير ومخزون وطلبات، وواجهات REST ولوحات تحكم واختبارات وتطبيقات Flutter.',
     skip: 'تخطَّ إلى المحتوى',
     nav: { services: 'الخدمات', work: 'أعمالي', articles: 'مقالات', stack: 'التقنيات', about: 'عني', contact: 'تواصل' },
     navLabel: 'الأقسام',
@@ -220,8 +301,8 @@ export const copy: Record<Locale, Copy> = {
     openMenu: 'فتح قائمة الأقسام',
     closeMenu: 'إغلاق قائمة الأقسام',
     langSwitch: 'EN',
-    eyebrow: 'مهندس برمجيات · الدقهلية، مصر',
-    lede: 'أبني أنظمة Laravel تعمل عليها شركات فعلًا: فواتير ومخزون وطلبات وصلاحيات، مع واجهات REST لتطبيقات Flutter، والاختبارات التي تحفظ الأرقام.',
+    eyebrow: 'مطور Laravel في مصر · الدقهلية',
+    lede: 'مطور Laravel في مصر. معظم شغلي هو الجزء الممل في الشركة: الفاتورة اللي لازم تطابق المخزن، والمرتجع اللي المندوب ما يقدرش يطبعه قبل موافقة الأدمن، والصلاحية اللي بتمنع مدير فرع من إنه يفتح عملاء فرع تاني. شغل مش لامع، لكنه معظم اللي الشركة ماشية بيه. أكتب الـ API وشاشات الإدارة، وأكتب الاختبارات اللي بتحفظ الإجماليات. ولو الفريق محتاج تطبيق موبايل، أبني عميل Flutter كمان.',
     stackline: 'PHP · Laravel 12 · Livewire · MySQL · REST APIs · Flutter',
     heroCta: { cv: 'تحميل السيرة', github: 'GitHub', email: 'البريد' },
     portraitAlt: 'إسماعيل محمد، صورة شخصية بالأبيض والأسود وذراعاه مضمومتان',
@@ -293,8 +374,8 @@ export const copy: Record<Locale, Copy> = {
     about: {
       title: 'عني',
       paragraphs: [
-        `أعمل بـ PHP و Laravel، وغالبًا على برمجيات أعمال تكون فيها القواعد هي المهم: فواتير يجب أن تُجمع صح، ومخزون يجب أن يتوازن، وصلاحيات لا يجب أن تتسرّب. منذ ${START_YEAR} آخذ المشاريع من المخطط إلى النشر: تصميم قاعدة البيانات، والـ API، ولوحة التحكم، والاختبارات، ومراجعة الأمان. وحين يحتاج العمل تطبيق موبايل، أبني عميل Flutter أيضًا.`,
-        'أدرّس كذلك البرمجة والذكاء الاصطناعي لطلاب الإعدادي والثانوي في iWeb، وهي أسرع طريقة لتعرف إن كنت تفهم الشيء فعلًا. وحين تظهر مسابقة تستحق، أشارك فيها.',
+        `أعمل بـ PHP و Laravel، والشغل اللي باخده هو اللي الرقم الغلط فيه بيكلّف حد فلوس: فاتورة مش مطابقة للمخزن، أو مديونية اتقفلت مرتين، أو مدير فرع شايف عملاء فرع تاني. ضبط الحاجات دي هو معظم الشغل، ومفيش فيه حاجة لامعة. من ${START_YEAR} وأنا في نفس الخط، من تصميم قاعدة البيانات لحد النشر، ولسه بعمل مراجعة أمان قبل ما أي حاجة تنزل.`,
+        'وبعض الأيام بدرّس برمجة وذكاء اصطناعي لطلاب مدارس في iWeb. إنك تشرح loop لطالب عنده خمسطاشر سنة هيقولك بسرعة إذا كنت فاهمها ولا لأ. ولو في مسابقة تستحق، بنزل فيها.',
       ],
       facts: [
         { label: 'المقر', value: 'الدقهلية، مصر' },

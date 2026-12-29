@@ -7,7 +7,7 @@ const t = copy.ar.articlesPage;
 
 export const metadata: Metadata = metadataFor('ar', {
   path: '/articles/',
-  title: `${t.eyebrow} — ${copy.ar.footer.name}`,
+  title: 'مقالات — ملاحظات من بناء أنظمة Laravel',
   description: t.lede,
   image: '/assets/og-articles.png',
   keywords: ['مقالات', 'لارافيل', 'php', 'livewire', 'mysql', 'نظام فواتير', 'إدارة المخزون', 'بوابات الدفع', 'برمجة', 'مطور برمجيات'],

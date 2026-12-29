@@ -5,8 +5,9 @@ import { ContactPage } from '@/components/pages';
 
 export const metadata: Metadata = metadataFor('ar', {
   path: '/contact/',
-  title: `${copy.ar.nav.contact} — ${copy.ar.footer.name}`,
-  description: copy.ar.description,
+  title: copy.ar.pageMeta.contact.title,
+  description: copy.ar.pageMeta.contact.description,
+  keywords: copy.ar.pageMeta.contact.keywords,
 });
 export default function Page() {
   return <ContactPage lang="ar" />;

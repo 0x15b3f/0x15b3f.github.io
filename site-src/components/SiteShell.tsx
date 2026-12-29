@@ -114,8 +114,18 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
     knowsAbout: ['PHP', 'Laravel', 'Livewire', 'MySQL', 'REST APIs', 'Flutter', 'Dart'],
   };
 
+  const siteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: lang === 'ar' ? 'إسماعيل محمد' : 'Ismail Mohamed',
+    url: `${SITE}${lang === 'ar' ? '/ar/' : '/'}`,
+    inLanguage: lang === 'ar' ? 'ar' : 'en',
+    author: { '@type': 'Person', name: lang === 'ar' ? 'إسماعيل محمد' : 'Ismail Mohamed', url: `${SITE}/` },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
       <a className="skip-link" href="#main">
         {t.skip}
       </a>
