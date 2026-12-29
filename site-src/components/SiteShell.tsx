@@ -40,6 +40,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const SITE = 'https://0x15b3f.github.io';
 
+/**
+ * The domain the site is served from. Local files under /assets are only served
+ * by this build, not by the github.io copy, so anything that has to be fetched
+ * by another server (the Open Graph image) is made absolute against it.
+ */
+export const LIVE_ORIGIN = 'https://0x15b3f.vercel.app';
+
 export function metadataFor(
   lang: Locale,
   page?: { path: string; title: string; description?: string; image?: string; keywords?: string[] },
@@ -55,7 +62,7 @@ export function metadataFor(
     'x-default': lang === 'ar' ? alt : self,
   };
 
-  const ogImage = img(page?.image ?? '/assets/ismail-800.jpg');
+  const ogImage = page?.image ? `${LIVE_ORIGIN}${page.image}` : img('/assets/ismail-800.jpg');
 
   return {
     metadataBase: new URL(SITE),

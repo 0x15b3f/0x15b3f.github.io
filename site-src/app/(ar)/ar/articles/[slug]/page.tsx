@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: c.metaDescription,
       publishedTime: article.date,
       locale: 'ar_EG',
-      images: [{ url: '/assets/og-articles.png' }],
+      images: [{ url: 'https://0x15b3f.vercel.app/assets/og-articles.png' }],
     },
   };
 }
