@@ -42,7 +42,7 @@ export const SITE = 'https://0x15b3f.github.io';
 
 export function metadataFor(
   lang: Locale,
-  page?: { path: string; title: string; description?: string; image?: string },
+  page?: { path: string; title: string; description?: string; image?: string; keywords?: string[] },
 ): Metadata {
   const t = copy[lang];
   const other: Locale = lang === 'ar' ? 'en' : 'ar';
@@ -61,6 +61,7 @@ export function metadataFor(
     metadataBase: new URL(SITE),
     title: page ? page.title : { default: t.title, template: t.titleTemplate },
     description: page?.description ?? t.description,
+    keywords: page?.keywords,
     authors: [{ name: 'Ismail Mohamed' }],
     alternates: { canonical: self, languages },
     icons: { icon: '/assets/favicon.svg' },
