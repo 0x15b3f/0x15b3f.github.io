@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cairo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Archivo, IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { CDN, img } from '../lib/cdn';
 
@@ -10,16 +10,15 @@ const inter = Inter({
   display: 'swap',
 });
 
-const instrumentSerif = Instrument_Serif({
+const displayFace = Archivo({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
+  weight: ['600', '700'],
   variable: '--font-display-serif',
   display: 'swap',
 });
 
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic'],
   weight: ['400', '600', '700'],
   variable: '--font-arabic',
   display: 'swap',
@@ -95,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-theme="dark"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${cairo.variable}`}
+      className={`${inter.variable} ${displayFace.variable} ${jetbrainsMono.variable} ${arabic.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
