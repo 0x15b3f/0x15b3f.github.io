@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { copy } from '@/data/copy';
 import { bySlug, projectCopy } from '@/data/projects';
 import { ProjectPageView, projectParams } from '@/components/pages';
+import { keywordsFor } from '@/data/keywords';
 
 type Params = { slug: string };
 
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: `${c.title} — ${c.sub}`,
     description: `${c.title} — ${c.sub}. ${c.body[0]}`.slice(0, 300),
+    keywords: keywordsFor(project.slug, 'ar', [c.title, c.sub, ...c.chips]),
     alternates: {
       canonical: '/ar/projects/' + project.slug + '/',
       languages: {

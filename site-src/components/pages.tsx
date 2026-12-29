@@ -5,6 +5,7 @@ import { services } from '../data/services';
 import Hero from './Hero';
 import Stage from './Stage';
 import { AboutBlock, ContactBlock, MoreWork, ProjectCards, SectionHead, StackBlock } from './blocks';
+import { RelatedArticles } from './Articles';
 
 export function HomePage({ lang }: { lang: Locale }) {
   const t = copy[lang];
@@ -152,6 +153,8 @@ export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) 
           </>
         ) : null}
 
+        {c.shots.length || c.screensLink ? (
+        <>
         <h2 id="screens">{t.projectPage.screens}</h2>
         {c.screensLink ? (
           <p className="note">
@@ -173,9 +176,13 @@ export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) 
           ))}
         </div>
         )}
+        </>
+        ) : null}
 
         {c.note ? <p className="note">{c.note}</p> : null}
       </div>
+
+      <RelatedArticles lang={lang} projectSlug={project.slug} />
     </article>
   );
 }

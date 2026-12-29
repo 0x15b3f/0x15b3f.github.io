@@ -20,6 +20,9 @@ const LOCAL_ONLY = new Set([
   '/assets/shots/saytar-home.jpg',
   '/assets/shots/saytar-speed.jpg',
   '/assets/shots/saytar-wifi.jpg',
+  '/assets/og-articles.png',
+  '/assets/shots/social-login-card.png',
+  '/assets/shots/egypt-payments-ports-card.png',
 ]);
 
 /** Map a public path to its Cloudinary URL, or return it unchanged. */

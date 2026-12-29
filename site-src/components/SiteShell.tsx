@@ -40,7 +40,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const SITE = 'https://0x15b3f.github.io';
 
-export function metadataFor(lang: Locale, page?: { path: string; title: string; description?: string }): Metadata {
+export function metadataFor(
+  lang: Locale,
+  page?: { path: string; title: string; description?: string; image?: string },
+): Metadata {
   const t = copy[lang];
   const other: Locale = lang === 'ar' ? 'en' : 'ar';
   const self = lang === 'ar' ? (page ? `/ar${page.path}` : '/ar/') : page ? page.path : '/';
@@ -51,6 +54,8 @@ export function metadataFor(lang: Locale, page?: { path: string; title: string; 
     'ar': lang === 'ar' ? self : alt,
     'x-default': lang === 'ar' ? alt : self,
   };
+
+  const ogImage = img(page?.image ?? '/assets/ismail-800.jpg');
 
   return {
     metadataBase: new URL(SITE),
@@ -65,13 +70,13 @@ export function metadataFor(lang: Locale, page?: { path: string; title: string; 
       title: page ? page.title : t.ogTitle,
       description: page?.description ?? t.ogDescription,
       locale: lang === 'ar' ? 'ar_EG' : 'en_US',
-      images: [{ url: img('/assets/ismail-800.jpg') }],
+      images: [{ url: ogImage }],
     },
     twitter: {
       card: 'summary_large_image',
       title: page ? page.title : t.ogTitle,
       description: page?.description ?? t.ogDescription,
-      images: [img('/assets/ismail-800.jpg')],
+      images: [ogImage],
     },
   };
 }

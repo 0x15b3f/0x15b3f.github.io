@@ -1,0 +1,45 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { articles, byArticleSlug } from '@/data/articles';
+import { ArticlePageView } from '@/components/Articles';
+
+type Params = { slug: string };
+
+export const dynamicParams = false;
+
+export function generateStaticParams(): Params[] {
+  return articles.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { slug } = await params;
+  const article = byArticleSlug(slug);
+  if (!article) return {};
+  const c = article.copy.en;
+  return {
+    title: `${c.title} — Ismail Mohamed`,
+    description: c.metaDescription,
+    keywords: article.keywords.en,
+    alternates: {
+      canonical: `/articles/${article.slug}/`,
+      languages: {
+        en: `/articles/${article.slug}/`,
+        ar: `/ar/articles/${article.slug}/`,
+        'x-default': `/articles/${article.slug}/`,
+      },
+    },
+    openGraph: {
+      type: 'article',
+      title: c.metaTitle,
+      description: c.metaDescription,
+      publishedTime: article.date,
+      images: [{ url: '/assets/og-articles.png' }],
+    },
+  };
+}
+
+export default async function Page({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  if (!byArticleSlug(slug)) notFound();
+  return <ArticlePageView lang="en" slug={slug} />;
+}

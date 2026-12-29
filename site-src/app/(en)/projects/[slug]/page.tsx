@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { bySlug, projects } from '../../../../data/projects';
+import { RelatedArticles } from '../../../../components/Articles';
+import { keywordsFor } from '../../../../data/keywords';
 
 type Params = { slug: string };
 
@@ -23,6 +25,7 @@ export async function generateMetadata({
   return {
     title: `${c.title} — ${c.sub}`,
     description,
+    keywords: keywordsFor(project.slug, 'en', [c.title, c.sub, ...c.chips]),
     alternates: { canonical: `/projects/${project.slug}/` },
     openGraph: {
       type: 'article',
@@ -91,6 +94,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </>
         ) : null}
 
+        {p.shots.length || p.screensLink ? (
+        <>
         <h2 id="screens">Screens</h2>
         {p.screensLink ? (
           <p className="note">
@@ -119,9 +124,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           ))}
         </div>
         )}
+        </>
+        ) : null}
 
         {p.note ? <p className="note">{p.note}</p> : null}
       </div>
+
+      <RelatedArticles lang="en" projectSlug={p.slug} />
     </article>
   );
 }

@@ -18,7 +18,7 @@ type Copy = {
   ogTitle: string;
   ogDescription: string;
   skip: string;
-  nav: { services: string; work: string; stack: string; about: string; contact: string };
+  nav: { services: string; work: string; articles: string; stack: string; about: string; contact: string };
   navLabel: string;
   cv: string;
   cvShort: string;
@@ -35,6 +35,7 @@ type Copy = {
   portraitNote: string;
   stats: { years: string; tests: string; repos: string; listings: string };
   work: { title: string; note: string; cardLabel: string };
+  articlesPage: { eyebrow: string; title: string; lede: string; read: string; note: string };
   moreWork: { title: string; items: { name: string; desc: string; href?: string }[]; note: string; noteLink: string };
   stack: { title: string; note: string; groups: { title: string; items: string[] }[] };
   about: {
@@ -57,6 +58,7 @@ type Copy = {
     contents: string;
     install: string;
     screens: string;
+    writing: string;
   };
 };
 
@@ -71,7 +73,7 @@ export const copy: Record<Locale, Copy> = {
     ogDescription:
       'Laravel systems for invoicing, inventory and orders. REST APIs, admin panels, tests and Flutter clients.',
     skip: 'Skip to content',
-    nav: { services: 'Services', work: 'Work', stack: 'Stack', about: 'About', contact: 'Contact' },
+    nav: { services: 'Services', work: 'Work', articles: 'Articles', stack: 'Stack', about: 'About', contact: 'Contact' },
     navLabel: 'Sections',
     cv: 'Download CV',
     cvShort: 'CV',
@@ -94,8 +96,15 @@ export const copy: Record<Locale, Copy> = {
     },
     work: {
       title: 'Selected work',
-      note: 'Eight systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
+      note: 'Ten systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
       cardLabel: 'Open the project page for',
+    },
+    articlesPage: {
+      eyebrow: 'Articles',
+      title: 'Writing',
+      lede: 'Notes from building the systems above: the rules that were hard to get right, the decisions behind them, and what I would do differently next time.',
+      read: 'Read the article',
+      note: 'Every article comes from a system I built and still maintain. The numbers in them are the numbers in the code, not estimates.',
     },
     moreWork: {
       title: 'More work',
@@ -189,6 +198,7 @@ export const copy: Record<Locale, Copy> = {
       contents: 'What is in it',
       install: 'Install',
       screens: 'Screens',
+      writing: 'Writing about it',
     },
   },
   ar: {
@@ -201,7 +211,7 @@ export const copy: Record<Locale, Copy> = {
     ogDescription:
       'أنظمة Laravel للفواتير والمخزون والطلبات. واجهات REST ولوحات تحكم واختبارات وتطبيقات Flutter.',
     skip: 'تخطَّ إلى المحتوى',
-    nav: { services: 'الخدمات', work: 'أعمالي', stack: 'التقنيات', about: 'عني', contact: 'تواصل' },
+    nav: { services: 'الخدمات', work: 'أعمالي', articles: 'مقالات', stack: 'التقنيات', about: 'عني', contact: 'تواصل' },
     navLabel: 'الأقسام',
     cv: 'تحميل السيرة الذاتية',
     cvShort: 'السيرة',
@@ -224,8 +234,15 @@ export const copy: Record<Locale, Copy> = {
     },
     work: {
       title: 'أعمال مختارة',
-      note: 'ثمانية أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
+      note: 'عشرة أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
       cardLabel: 'افتح صفحة مشروع',
+    },
+    articlesPage: {
+      eyebrow: 'مقالات',
+      title: 'كتابات',
+      lede: 'ملاحظات من بناء الأنظمة اللي فوق: القواعد اللي كان صعب ضبطها، والقرارات اللي وراها، واللي هعمله بشكل مختلف المرة الجاية.',
+      read: 'اقرا المقال',
+      note: 'كل مقال خارج من نظام بنيته ولسه بصيانته. والأرقام اللي فيه هي أرقام الكود، مش تقديرات.',
     },
     moreWork: {
       title: 'أعمال أخرى',
@@ -316,6 +333,7 @@ export const copy: Record<Locale, Copy> = {
       contents: 'ما يحتويه',
       install: 'التثبيت',
       screens: 'شاشات',
+      writing: 'مقالات عنه',
     },
   },
 };

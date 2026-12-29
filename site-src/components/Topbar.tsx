@@ -21,6 +21,7 @@ export default function Topbar({ lang = 'en' }: { lang?: Locale }) {
   const items = [
     { path: '/services/', label: t.nav.services },
     { path: '/work/', label: t.nav.work },
+    { path: '/articles/', label: t.nav.articles },
     { path: '/about/', label: t.nav.about },
     { path: '/contact/', label: t.nav.contact },
   ];
