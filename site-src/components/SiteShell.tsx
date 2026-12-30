@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { img } from '../lib/cdn';
 import { Cairo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import '../app/globals.css';
 import Topbar from './Topbar';
@@ -63,7 +62,7 @@ export function metadataFor(
     'x-default': lang === 'ar' ? alt : self,
   };
 
-  const ogImage = page?.image ? `${LIVE_ORIGIN}${page.image}` : img('/assets/ismail-800.jpg');
+  const ogImage = page?.image ? `${LIVE_ORIGIN}${page.image}` : '/og-image-v2.jpg';
 
   return {
     metadataBase: new URL(SITE),

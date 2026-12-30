@@ -53,14 +53,14 @@ export const metadata: Metadata = {
     title: 'Ismail Mohamed — Software Engineer',
     description:
       'Laravel systems for invoicing, inventory and orders. REST APIs, admin panels, tests and Flutter clients.',
-    images: [{ url: img('/assets/ismail-800.jpg') }],
+    images: [{ url: '/og-image-v2.jpg', width: 1200, height: 630, alt: 'Ismail Mohamed, software engineer, PHP and Laravel' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Ismail Mohamed — Software Engineer',
     description:
       'Laravel systems for invoicing, inventory and orders. REST APIs, admin panels, tests and Flutter clients.',
-    images: [img('/assets/ismail-800.jpg')],
+    images: ['/og-image-v2.jpg'],
   },
 };
 

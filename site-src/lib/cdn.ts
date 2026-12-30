@@ -32,8 +32,6 @@ const LOCAL_ONLY = new Set([
 /** Map a public path to its Cloudinary URL, or return it unchanged. */
 export function img(path: string): string {
   if (LOCAL_ONLY.has(path)) return path;
-  // me.png is a JPEG on disk, so Cloudinary stored it with a .jpg id.
-  if (path === '/me.png') return `${CDN}/me.jpg`;
   if (path.startsWith('/assets/') && /\.(jpe?g|png)$/i.test(path)) return `${CDN}${path}`;
   return path;
 }

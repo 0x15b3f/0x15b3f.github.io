@@ -61,8 +61,8 @@ export default function Hero({ lang }: { lang: Locale }) {
             </span>
             <div className="portrait-frame">
             <img
-              src={img('/assets/ismail-800.jpg')}
-              srcSet={`${img('/assets/ismail-400.jpg')} 400w, ${img('/assets/ismail-800.jpg')} 800w`}
+              src={img('/assets/ismail-800-v2.jpg')}
+              srcSet={`${img('/assets/ismail-400-v2.jpg')} 400w, ${img('/assets/ismail-800-v2.jpg')} 800w`}
               sizes="(min-width: 1000px) 400px, (min-width: 760px) 34vw, (min-width: 420px) 70vw, 82vw"
               width={800}
               height={1000}
