@@ -8,6 +8,10 @@ import type { Locale } from './copy';
  * what the page already says on its face.
  */
 export const projectKeywords: Record<string, Record<Locale, string[]>> = {
+  lawha: {
+    en: ['arabic admin panel', 'next.js admin dashboard', 'react admin template', 'rtl dashboard', 'arabic dashboard template', 'next.js starter kit'],
+    ar: ['لوحة إدارة عربية', 'قالب لوحة تحكم', 'لوحة تحكم Next.js', 'واجهة عربية rtl', 'ستارتر كيت', 'لوحة إدارة جاهزة'],
+  },
   durra: {
     en: [
       'invoicing system',

@@ -3,6 +3,7 @@ import { img } from '../lib/cdn';
 import { Cairo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import '../app/globals.css';
 import Topbar from './Topbar';
+import Loader from './Loader';
 import Footer from './Footer';
 import Reveal from './Reveal';
 import SwarmBuild from './SwarmBuild';
@@ -110,7 +111,7 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
     jobTitle: lang === 'ar' ? 'مهندس برمجيات' : 'Software Engineer',
     url: `${SITE}${lang === 'ar' ? '/ar/' : '/'}`,
     email: 'mailto:0x15b3f@gmail.com',
-    sameAs: ['https://github.com/0x15b3f', 'https://facebook.com/0x15b3f'],
+    sameAs: ['https://github.com/0x15b3f', 'https://facebook.com/0x15b3f', 'https://codeforces.com/profile/xrazerz'],
     knowsAbout: ['PHP', 'Laravel', 'Livewire', 'MySQL', 'REST APIs', 'Flutter', 'Dart'],
   };
 
@@ -126,6 +127,7 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
+      <Loader />
       <a className="skip-link" href="#main">
         {t.skip}
       </a>

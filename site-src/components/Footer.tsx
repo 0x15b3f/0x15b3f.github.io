@@ -33,6 +33,13 @@ export default function Footer({ lang = 'en' }: { lang?: Locale }) {
             </a>
           </li>
           <li>
+            <a href="https://codeforces.com/profile/xrazerz" rel="me noopener" target="_blank" aria-label="Codeforces" title="Codeforces">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
+                <path d="M4.5 7.5C5.328 7.5 6 8.172 6 9v10.5c0 .828-.672 1.5-1.5 1.5h-3C.673 21 0 20.328 0 19.5V9c0-.828.673-1.5 1.5-1.5h3zm9-4.5c.828 0 1.5.672 1.5 1.5v15c0 .828-.672 1.5-1.5 1.5h-3c-.827 0-1.5-.672-1.5-1.5v-15c0-.828.673-1.5 1.5-1.5h3zm9 7.5c.828 0 1.5.672 1.5 1.5v7.5c0 .828-.672 1.5-1.5 1.5h-3c-.828 0-1.5-.672-1.5-1.5V12c0-.828.672-1.5 1.5-1.5h3z" />
+              </svg>
+            </a>
+          </li>
+          <li>
             <a href="https://facebook.com/0x15b3f" rel="me noopener" aria-label="Facebook" title="Facebook">
               <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
                 <path d="M13.6 21.5v-8h2.7l.4-3.1h-3.1V8.4c0-.9.25-1.5 1.55-1.5h1.65V4.1a22 22 0 0 0-2.4-.12c-2.4 0-4.05 1.46-4.05 4.15v2.26H7.6V13.5h2.75v8h3.25Z" />

@@ -85,7 +85,7 @@ const personJsonLd = {
   jobTitle: 'Software Engineer',
   url: `${SITE}/`,
   email: 'mailto:0x15b3f@gmail.com',
-  sameAs: ['https://github.com/0x15b3f', 'https://facebook.com/0x15b3f'],
+  sameAs: ['https://github.com/0x15b3f', 'https://facebook.com/0x15b3f', 'https://codeforces.com/profile/xrazerz'],
   knowsAbout: ['PHP', 'Laravel', 'Livewire', 'MySQL', 'REST APIs', 'Flutter', 'Dart'],
 };
 

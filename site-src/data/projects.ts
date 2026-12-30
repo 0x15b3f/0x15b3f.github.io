@@ -876,6 +876,100 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    slug: 'lawha',
+    num: '11',
+    card: img('/assets/shots/lawha-dash.jpg'),
+    cardLink: { href: 'https://lawha-site-preview.vercel.app/', label: { en: 'Open the site', ar: 'افتح الموقع' } },
+    copy: {
+      en: {
+        kicker: 'Product',
+        title: 'Lawha',
+        alt: 'لوحة',
+        sub: 'Arabic admin panel for Next.js and React',
+        chips: ['Next.js', 'React', 'Arabic and English', 'Light and dark'],
+        links: [
+          { label: 'Visit the site', href: 'https://lawha-site-preview.vercel.app/', external: true },
+        ],
+        body: [
+          'Lawha is a finished Arabic admin panel rather than a starter you fill in yourself. Fourteen screens ship ready: sign-in, dashboard, products, categories, subcategories, orders, the order page, articles, users, roles, media library, activity log, trash and settings.',
+          'The interface is built on logical direction properties, so the same markup runs right to left and left to right without edits, and the numbers in a column line up under each other. Light and dark come from one set of variables in two versions: backgrounds, surfaces, borders and states.',
+          'The dashboard is computed from the orders and products tables, not drawn by hand: four metrics, a seven-day revenue chart, orders by status, the latest orders, the top products and recent activity. Name, logo, favicon, fonts and colours live in one file, so changing the name reaches the sidebar, the sign-in screen and the page title.',
+        ],
+        contents: [
+          'Fourteen screens: sign-in, dashboard, products, categories, subcategories, orders, order page, articles, users, roles, media library, activity log, trash, settings',
+          'Arabic and English, right to left without changes',
+          'Light and dark from one set of variables',
+          'Roles and permissions per screen and per action, with impersonation for admins',
+          'CSV and JSON export, CSV import, and a trash with restore',
+          'A live component library with the code under each component',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/lawha-dash.jpg'),
+            alt: 'Lawha dashboard in Arabic and light: four metrics, a seven-day revenue chart and the latest orders',
+            caption: 'Dashboard, Arabic, light: four metrics, the seven-day revenue chart, orders by status and the latest orders',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/lawha-products-dark.jpg'),
+            alt: 'Lawha products table in Arabic and dark: search, filters, sorting and export',
+            caption: 'Products, Arabic, dark: the same table on the dark tokens, with search, filters, sorting and export',
+          },
+          {
+            src: img('/assets/shots/lawha-login.jpg'),
+            alt: 'Lawha sign-in screen with the panel logo, its name and the demo admin account',
+            caption: 'Sign-in: the panel logo and name, with the demo admin account written under the form',
+          },
+        ],
+        note: 'Next.js and React are available now. Vue, Nuxt, Laravel and Django follow.',
+        cardAlt: 'Lawha dashboard, Arabic and light, with the metrics, the revenue chart and the latest orders',
+      },
+      ar: {
+        kicker: 'منتج',
+        title: 'لوحة',
+        alt: 'Lawha',
+        sub: 'لوحة إدارة عربية على Next.js وReact',
+        chips: ['Next.js', 'React', 'عربي وإنجليزي', 'فاتح وداكن'],
+        links: [
+          { label: 'زيارة الموقع', href: 'https://lawha-site-preview.vercel.app/', external: true },
+        ],
+        body: [
+          'لوحة لوحة إدارة عربية جاهزة، مش ستارتر تكمّله بنفسك. أربع عشرة شاشة بتنزل جاهزة: تسجيل الدخول، ولوحة المعلومات، والمنتجات، والأقسام، والأقسام الفرعية، والطلبات، وصفحة الطلب، والمقالات، والمستخدمون، والأدوار، ومكتبة الوسائط، وسجل النشاط، وسلة المحذوفات، والإعدادات.',
+          'الواجهة مبنية على خصائص الاتجاه المنطقية، فنفس الماركب بيمشي من اليمين للشمال ومن الشمال لليمين من غير تعديل، وأرقام الأعمدة مصفوفة تحت بعضها. والوضعان الفاتح والداكن من مجموعة متغيرات واحدة بنسختين: خلفيات وأسطح وحدود وحالات.',
+          'ولوحة المعلومات محسوبة من جداول الطلبات والمنتجات، مش مرسومة بإيد: أربعة مؤشرات، ومخطط للإيرادات على سبعة أيام، وتوزيع الطلبات على الحالات، وآخر الطلبات، وأفضل المنتجات، وسجل النشاط. والاسم والشعار والأيقونة والخطوط والألوان في ملف واحد، فتغيير الاسم يوصل للشريط الجانبي وشاشة الدخول وعنوان الصفحة.',
+        ],
+        contents: [
+          'أربع عشرة شاشة: تسجيل الدخول، لوحة المعلومات، المنتجات، الأقسام، الأقسام الفرعية، الطلبات، صفحة الطلب، المقالات، المستخدمون، الأدوار، مكتبة الوسائط، سجل النشاط، سلة المحذوفات، الإعدادات',
+          'عربي وإنجليزي، من اليمين إلى الشمال دون تعديل',
+          'فاتح وداكن من مجموعة متغيرات واحدة',
+          'أدوار وصلاحيات لكل شاشة وكل عملية، وانتحال مستخدم للمشرف',
+          'تصدير CSV وJSON واستيراد CSV، وسلة محذوفات مع الاسترجاع',
+          'مكتبة مكوّنات حية، وتحت كل مكوّن الكود الخاص به بزرار نسخ',
+        ],
+        shots: [
+          {
+            src: img('/assets/shots/lawha-dash.jpg'),
+            alt: 'لوحة المعلومات في لوحة، عربي وفاتح: أربعة مؤشرات ومخطط الإيرادات وآخر الطلبات',
+            caption: 'لوحة المعلومات، عربي، فاتح: أربعة مؤشرات، ومخطط الإيرادات على سبعة أيام، وتوزيع الحالات، وآخر الطلبات',
+            wide: true,
+          },
+          {
+            src: img('/assets/shots/lawha-products-dark.jpg'),
+            alt: 'جدول المنتجات في لوحة، عربي وغامق: بحث وفلاتر وترتيب وتصدير',
+            caption: 'المنتجات، عربي، غامق: نفس الجدول على التوكنز الغامقة، ببحث وفلاتر وترتيب وتصدير',
+          },
+          {
+            src: img('/assets/shots/lawha-login.jpg'),
+            alt: 'شاشة الدخول في لوحة، بلوجو اللوحة واسمها وحساب الأدمن التجريبي',
+            caption: 'شاشة الدخول: لوجو اللوحة واسمها، وحساب الأدمن التجريبي مكتوب تحت الفورم',
+          },
+        ],
+        note: 'Next.js وReact متاحان الآن، وVue وNuxt وLaravel وDjango بعدهم.',
+        cardAlt: 'لوحة المعلومات في لوحة، عربي وفاتح، بالمؤشرات ومخطط الإيرادات وآخر الطلبات',
+      },
+    },
+  },
 ];
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);

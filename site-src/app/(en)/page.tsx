@@ -3,7 +3,6 @@ import { projects } from '../../data/projects';
 import { img } from '../../lib/cdn';
 import Orbits from '../../components/Orbits';
 import EyeMark from '../../components/EyeMark';
-import Loader from '../../components/Loader';
 import StatCards from '../../components/StatCards';
 import Stage from '../../components/Stage';
 import { START_YEAR } from '../../lib/site';
@@ -40,7 +39,6 @@ const moreWork: { name: string; desc: string; href?: string }[] = [
 export default function Home() {
   return (
     <>
-      <Loader />
       <section className="hero" id="top">
         <div className="wrap hero-grid">
           <div className="hero-copy">
@@ -148,7 +146,7 @@ export default function Home() {
               <span className="section-index">01</span> Selected work
             </h2>
             <p className="section-note">
-              Ten systems I designed and built. Client work stays private, so the links are the
+              Eleven systems I designed and built. Client work stays private, so the links are the
               ones that can be opened.
             </p>
           </header>

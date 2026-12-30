@@ -23,6 +23,10 @@ const LOCAL_ONLY = new Set([
   '/assets/og-articles.png',
   '/assets/shots/social-login-card.png',
   '/assets/shots/egypt-payments-ports-card.png',
+  // Added 30 December 2026: the three Lawha screens, captured from the live site.
+  '/assets/shots/lawha-dash.jpg',
+  '/assets/shots/lawha-products-dark.jpg',
+  '/assets/shots/lawha-login.jpg',
 ]);
 
 /** Map a public path to its Cloudinary URL, or return it unchanged. */

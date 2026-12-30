@@ -100,7 +100,7 @@ export const copy: Record<Locale, Copy> = {
         title: 'Laravel projects and systems',
         h1: 'Laravel projects',
         description:
-          'Ten systems I designed and built: invoicing and inventory for a dairy manufacturer, payment gateways for Egypt, a POS, a village services directory, and a PhpStorm theme.',
+          'Eleven systems I designed and built: an Arabic admin panel for Next.js, invoicing and inventory for a dairy manufacturer, payment gateways for Egypt, a POS, and a village services directory.',
         keywords: ['laravel projects', 'laravel portfolio', 'invoicing system', 'inventory system', 'payment gateway egypt', 'pos system'],
       },
       contact: {
@@ -138,7 +138,7 @@ export const copy: Record<Locale, Copy> = {
     },
     work: {
       title: 'Selected work',
-      note: 'Ten systems I designed and built. Client work stays private, so the links are the ones that can be opened.',
+      note: 'Eleven systems I designed and built. Client work stays private, so the links here are the ones that can be opened.',
       cardLabel: 'Open the project page for',
     },
     articlesPage: {
@@ -277,7 +277,7 @@ export const copy: Record<Locale, Copy> = {
         title: 'أنظمة ومشاريع Laravel',
         h1: 'مشاريع Laravel',
         description:
-          'عشرة أنظمة صممتها وبنيتها: فواتير ومخزون لمصنع ألبان، وبوابات دفع لمصر، وكاشير، ودليل خدمات قرية، وخط PhpStorm.',
+          'أحد عشر نظامًا صممتها وبنيتها: لوحة إدارة عربية على Next.js، وفواتير ومخزون لمصنع ألبان، وبوابات دفع لمصر، وكاشير، ودليل خدمات قرية.',
         keywords: ['مشاريع لارافيل', 'أعمال لارافيل', 'نظام فواتير', 'إدارة مخزون', 'بوابة دفع مصر', 'نظام كاشير'],
       },
       contact: {
@@ -315,7 +315,7 @@ export const copy: Record<Locale, Copy> = {
     },
     work: {
       title: 'أعمال مختارة',
-      note: 'عشرة أنظمة صممتها وبنيتها. أعمال العملاء تبقى خاصة، فما هنا هو الروابط التي يمكن فتحها.',
+      note: 'أحد عشر نظامًا صممتها وبنيتها. أعمال العملاء تبقى خاصة، فالمعروض هنا هو الروابط اللي تنفع تفتحها.',
       cardLabel: 'افتح صفحة مشروع',
     },
     articlesPage: {
