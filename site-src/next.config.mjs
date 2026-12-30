@@ -1,4 +1,4 @@
-// deploy-check: git-linked auto-deploy verification
+// Deploys are built by Vercel's Git integration (project x15b3f, branch main).
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
