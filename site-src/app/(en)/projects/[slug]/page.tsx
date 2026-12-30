@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { bySlug, projects } from '../../../../data/projects';
-import { RelatedArticles } from '../../../../components/Articles';
+import { RelatedArticles, RelatedProjects } from '../../../../components/Articles';
 import { keywordsFor } from '../../../../data/keywords';
 import { ProjectJsonLd } from '../../../../components/blocks';
 
@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     <article className="wrap">
       <ProjectJsonLd lang="en" slug={project.slug} />
       <header className="p-hero">
-        <a className="back" href="/#work">
+        <a className="back" href="/work/">
           ← All work
         </a>
         <p className="eyebrow">
@@ -139,6 +139,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         {p.note ? <p className="note">{p.note}</p> : null}
       </div>
 
+      <RelatedProjects lang="en" slug={p.slug} />
       <RelatedArticles lang="en" projectSlug={p.slug} />
     </article>
   );

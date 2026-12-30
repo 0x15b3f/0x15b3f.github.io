@@ -972,5 +972,19 @@ export const projects: Project[] = [
   },
 ];
 
+export const relatedProjects: Record<string, string[]> = {
+  durra: ['cashier', 'lawha'],
+  tera: ['nadah', 'masmouh'],
+  nadah: ['tera', 'saytar'],
+  'phpstorm-theme': ['laravel-social-login', 'laravel-egypt-payments'],
+  'laravel-egypt-payments': ['cashier', 'egypt-payments-ports'],
+  saytar: ['tera', 'nadah'],
+  cashier: ['durra', 'laravel-egypt-payments'],
+  masmouh: ['tera', 'laravel-social-login'],
+  'laravel-social-login': ['laravel-egypt-payments', 'egypt-payments-ports'],
+  'egypt-payments-ports': ['laravel-egypt-payments', 'laravel-social-login'],
+  lawha: ['durra', 'cashier'],
+};
+
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
 export const projectCopy = (project: Project, lang: Locale) => project.copy[lang];

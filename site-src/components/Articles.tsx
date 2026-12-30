@@ -1,7 +1,7 @@
 import { copy, base, type Locale } from '../data/copy';
 import { SITE } from './SiteShell';
 import { articles, articleCopy, articlesForProject, byArticleSlug, type ArticleBlock } from '../data/articles';
-import { bySlug, projectCopy } from '../data/projects';
+import { bySlug, projectCopy, relatedProjects } from '../data/projects';
 
 function Block({ block }: { block: ArticleBlock }) {
   if (block.kind === 'h2') return <h2>{block.text}</h2>;
@@ -146,3 +146,27 @@ export function RelatedArticles({ lang, projectSlug }: { lang: Locale; projectSl
 }
 
 export const articleParams = () => articles.map((a) => ({ slug: a.slug }));
+
+export function RelatedProjects({ lang, slug }: { lang: Locale; slug: string }) {
+  const list = (relatedProjects[slug] ?? []).flatMap((s) => {
+    const p = bySlug(s);
+    return p ? [p] : [];
+  });
+  if (!list.length) return null;
+  return (
+    <div className="more">
+      <h3 className="more-title">{lang === 'ar' ? 'مشاريع ذات صلة' : 'Related projects'}</h3>
+      <ul className="more-list">
+        {list.map((project) => {
+          const c = projectCopy(project, lang);
+          return (
+            <li key={project.slug}>
+              <a href={`${base(lang)}/projects/${project.slug}/`}>{c.title}</a>
+              <span className="more-desc">{c.sub}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

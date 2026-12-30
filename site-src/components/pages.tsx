@@ -5,7 +5,7 @@ import { services } from '../data/services';
 import Hero from './Hero';
 import Stage from './Stage';
 import { AboutBlock, ContactBlock, MoreWork, ProjectCards, ProjectJsonLd, SectionHead, StackBlock, WorkJsonLd } from './blocks';
-import { RelatedArticles } from './Articles';
+import { RelatedArticles, RelatedProjects } from './Articles';
 
 export function HomePage({ lang }: { lang: Locale }) {
   const t = copy[lang];
@@ -17,9 +17,11 @@ export function HomePage({ lang }: { lang: Locale }) {
         <div className="wrap">
           <SectionHead index="01" title={t.work.title} note={t.work.note} />
           <ProjectCards lang={lang} />
-          <p className="page-more">
-            <a href={`${base(lang)}/work/`}>{t.work.title} {lang === 'ar' ? '←' : '→'}</a>
-          </p>
+          <div className="home-more">
+            <a className="btn" href={`${base(lang)}/work/`}>
+              {lang === 'ar' ? 'كل المشاريع' : 'All projects'} {lang === 'ar' ? '←' : '→'}
+            </a>
+          </div>
         </div>
       </section>
       <StackBlock lang={lang} index="02" />
@@ -202,6 +204,7 @@ export function ProjectPageView({ lang, slug }: { lang: Locale; slug: string }) 
         {c.note ? <p className="note">{c.note}</p> : null}
       </div>
 
+      <RelatedProjects lang={lang} slug={project.slug} />
       <RelatedArticles lang={lang} projectSlug={project.slug} />
     </article>
   );

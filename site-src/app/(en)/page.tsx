@@ -203,6 +203,12 @@ export default function Home() {
             })}
           </div>
 
+          <div className="home-more">
+            <a className="btn" href="/work/">
+              All projects →
+            </a>
+          </div>
+
           <div className="more reveal">
             <h3 className="more-title">More work</h3>
             <ul className="more-list">
