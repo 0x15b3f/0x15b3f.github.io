@@ -1,3 +1,4 @@
+// deploy-check: git-linked auto-deploy verification
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
