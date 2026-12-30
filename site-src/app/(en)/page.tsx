@@ -119,7 +119,7 @@ export default function Home() {
                 height={1000}
                 fetchPriority="high"
                 decoding="async"
-                alt="Ismail Mohamed, black and white portrait with arms crossed"
+                alt="Ismail Mohamed, colour portrait with arms crossed"
               />
             </div>
             <Orbits />

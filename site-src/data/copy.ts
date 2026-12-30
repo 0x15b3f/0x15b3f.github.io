@@ -128,7 +128,7 @@ export const copy: Record<Locale, Copy> = {
     lede: 'I\u2019m a Laravel developer in Egypt. Most of my work is the boring part of a business: the invoice that has to match the warehouse, the return a rep cannot print until an admin approves it, the check that stops a branch manager opening another branch\u2019s customers. Unglamorous, and it is most of what a company runs on. I write the API and the admin screens, plus the tests that keep the totals honest. If the team needs a phone app, I build the Flutter client too.',
     stackline: 'PHP · Laravel 12 · Livewire · MySQL · REST APIs · Flutter',
     heroCta: { cv: 'Download CV', github: 'GitHub', email: 'Email' },
-    portraitAlt: 'Ismail Mohamed, black and white portrait with arms crossed',
+    portraitAlt: 'Ismail Mohamed, colour portrait with arms crossed',
     portraitNote: 'Open to backend work',
     stats: {
       years: 'years writing PHP and Laravel for real users, not demos',
@@ -305,7 +305,7 @@ export const copy: Record<Locale, Copy> = {
     lede: 'مطور Laravel في مصر. معظم شغلي هو الجزء الممل في الشركة: الفاتورة اللي لازم تطابق المخزن، والمرتجع اللي المندوب ما يقدرش يطبعه قبل موافقة الأدمن، والصلاحية اللي بتمنع مدير فرع من إنه يفتح عملاء فرع تاني. شغل مش لامع، لكنه معظم اللي الشركة ماشية بيه. أكتب الـ API وشاشات الإدارة، وأكتب الاختبارات اللي بتحفظ الإجماليات. ولو الفريق محتاج تطبيق موبايل، أبني عميل Flutter كمان.',
     stackline: 'PHP · Laravel 12 · Livewire · MySQL · REST APIs · Flutter',
     heroCta: { cv: 'تحميل السيرة', github: 'GitHub', email: 'البريد' },
-    portraitAlt: 'إسماعيل محمد، صورة شخصية بالأبيض والأسود وذراعاه مضمومتان',
+    portraitAlt: 'إسماعيل محمد، صورة شخصية ملوّنة وذراعاه مضمومتان',
     portraitNote: 'متاح للعمل في تطوير الأنظمة',
     stats: {
       years: 'سنوات في كتابة PHP و Laravel لمستخدمين حقيقيين، لا لعروض تجريبية',
