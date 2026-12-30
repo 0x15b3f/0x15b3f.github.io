@@ -172,7 +172,7 @@ export function ContactBlock({ lang, index = '04' }: { lang: Locale; index?: str
   );
 }
 
-const ORIGIN = 'https://0x15b3f.github.io';
+const ORIGIN = 'https://0x15b3f.vercel.app';
 
 /** Structured data for a project page: the work itself, and where it sits in the site. */
 export function ProjectJsonLd({ lang, slug }: { lang: Locale; slug: string }) {

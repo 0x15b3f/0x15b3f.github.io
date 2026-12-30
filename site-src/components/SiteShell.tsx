@@ -39,7 +39,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-export const SITE = 'https://0x15b3f.github.io';
+export const SITE = 'https://0x15b3f.vercel.app';
 
 /**
  * The domain the site is served from. Local files under /assets are only served
