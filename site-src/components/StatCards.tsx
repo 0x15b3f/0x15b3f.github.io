@@ -16,8 +16,10 @@ export default async function StatCards({ lang }: { lang: Locale }) {
         {stats.map((stat) => (
           <div className="stat" key={stat.label}>
             <span className="stat-num">
-              <span className="stat-plus" aria-hidden="true">+</span>
-              <span className="stat-value">{stat.num}</span>
+              <bdi dir="ltr">
+                <span className="stat-plus" aria-hidden="true">+</span>
+                <span className="stat-value">{stat.num}</span>
+              </bdi>
             </span>
             <span className="stat-label">{stat.label}</span>
           </div>

@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Cairo, Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import '../app/globals.css';
 import Topbar from './Topbar';
 import Loader from './Loader';
@@ -7,36 +6,6 @@ import Footer from './Footer';
 import Reveal from './Reveal';
 import SwarmBuild from './SwarmBuild';
 import { copy, dir, type Locale } from '../data/copy';
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-display-serif',
-  display: 'swap',
-});
-
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-arabic',
-  display: 'swap',
-  preload: false,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-});
 
 export const SITE = 'https://0x15b3f.vercel.app';
 

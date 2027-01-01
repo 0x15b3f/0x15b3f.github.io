@@ -1,6 +1,7 @@
 import { copy, base, type Locale } from '../data/copy';
 import { projects, projectCopy, bySlug } from '../data/projects';
 import { IconExternal, IconGithub } from './icons';
+import StackLogos from './StackLogos';
 
 export function SectionHead({ index, title, note }: { index: string; title: string; note?: string }) {
   return (
@@ -100,6 +101,7 @@ export function StackBlock({ lang, index = '02' }: { lang: Locale; index?: strin
     <section className="section" id="stack">
       <div className="wrap">
         <SectionHead index={index} title={s.title} note={s.note} />
+        <StackLogos />
         <div className="stack-grid">
           {s.groups.map((group) => (
             <div className="stack-group reveal" key={group.title}>

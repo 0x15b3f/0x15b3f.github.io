@@ -20,7 +20,7 @@ export default function Hero({ lang }: { lang: Locale }) {
             {t.lede}
           </p>
           <p className="stackline reveal" style={{ '--d': '260ms' } as React.CSSProperties}>
-            {t.stackline}
+            <bdi>{t.stackline}</bdi>
           </p>
           <div className="cta reveal" style={{ '--d': '320ms' } as React.CSSProperties}>
             <a className="btn btn-primary" href="/assets/ismail-mohamed-cv.pdf" download="Ismail-Mohamed-CV.pdf">
